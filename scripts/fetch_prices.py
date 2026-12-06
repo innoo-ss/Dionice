@@ -274,7 +274,8 @@ def main():
             print(f"Nema podataka za {s['naziv']} ({s['tv']})", file=sys.stderr)
             rec = {"greska": "Podaci trenutno nisu dostupni"}
         rec.update({"naziv": s["naziv"], "oznaka": s["oznaka"], "burza": s["burza"],
-                    "odabrao_agent": bool(s.get("odabrao_agent"))})
+                    "odabrao_agent": bool(s.get("odabrao_agent")),
+                    "opis": s.get("opis"), "razlog_odabira": s.get("razlog_odabira")})
         records.append(rec)
 
     records = rank(records)

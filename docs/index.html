@@ -148,6 +148,17 @@
   .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
   .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin: 4px 0 8px; }
   .empty { color: var(--text-2); padding: 26px 0; text-align: center; border: 1px dashed var(--border); border-radius: 10px; }
+  .about { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  .about-box { background: linear-gradient(135deg, rgba(51,140,237,.10), rgba(152,135,239,.08)); border: 1px solid #2c3850; border-radius: 12px; padding: 14px 16px; }
+  .about-box.pick-box { background: linear-gradient(135deg, rgba(210,142,5,.13), rgba(226,77,139,.07)); border-color: rgba(210,142,5,.45); }
+  .about-box h3 { font-size: 13px; color: var(--text-2); font-weight: 600; margin-bottom: 4px; }
+  .about-box p { margin: 0; font-size: 14px; }
+  .visibility { display: none; margin: 0 0 14px; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+  .visibility.open { display: block; }
+  .vis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; margin-top: 10px; }
+  .vis-grid label { display: flex; gap: 8px; align-items: center; cursor: pointer; padding: 3px 0; }
+  .vis-grid input { accent-color: var(--blue); width: 16px; height: 16px; }
+  .hidden-note { color: var(--text-2); font-size: 12px; }
   [data-tip] { cursor: help; }
   th[data-tip] { text-decoration: underline dotted rgba(154,164,182,.6); text-underline-offset: 3px; }
   .tile .lbl[data-tip] { text-decoration: underline dotted rgba(154,164,182,.6); text-underline-offset: 3px; }
@@ -182,7 +193,15 @@
         <button data-f="ZSE" aria-pressed="false">Zagrebačka burza</button>
         <button data-f="strane" aria-pressed="false">Strane</button>
         <button data-f="agent" aria-pressed="false">★ Izbor agenta</button>
+        <button id="vis-btn" aria-expanded="false">⚙ Prikaz dionica</button>
       </div>
+    </div>
+    <div class="visibility" id="vis-panel">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+        <div><b>Koje dionice prikazati na početnoj stranici</b><div class="hidden-note">Odabir se pamti u ovom pregledniku. Skrivene dionice i dalje se prate i ocjenjuju; rang ostaje isti.</div></div>
+        <div class="controls"><button id="vis-all">Prikaži sve</button><button id="vis-none">Sakrij sve</button></div>
+      </div>
+      <div class="vis-grid" id="vis-grid"></div>
     </div>
     <div class="table-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <p class="legend-note">
@@ -232,6 +251,18 @@ const dshort = d => new Date(d).toLocaleDateString("hr-HR", { day: "numeric", mo
 
 let stocks = [], spark = {}, news = [], newsMeta = null;
 let sortKey = "ocjena", sortDir = -1, marketFilter = "sve", showAll = false;
+let hidden = new Set(JSON.parse(localStorage.getItem("skriveneDionice") || "[]"));
+const saveHidden = () => localStorage.setItem("skriveneDionice", JSON.stringify([...hidden]));
+function renderVisPanel() {
+  document.getElementById("vis-grid").innerHTML = stocks.slice().sort((a, b) => a.naziv.localeCompare(b.naziv, "hr")).map(s =>
+    `<label><input type="checkbox" data-o="${esc(s.oznaka)}" ${hidden.has(s.oznaka) ? "" : "checked"}> ${esc(s.naziv)} <span class="muted" style="font-size:12px">${esc(s.oznaka)}</span></label>`).join("");
+  document.querySelectorAll("#vis-grid input").forEach(i => i.onchange = () => {
+    i.checked ? hidden.delete(i.dataset.o) : hidden.add(i.dataset.o); saveHidden(); refreshHome();
+  });
+  const n = [...hidden].filter(o => stocks.some(s => s.oznaka === o)).length;
+  document.getElementById("vis-btn").textContent = n ? `⚙ Prikaz dionica (${n} skriveno)` : "⚙ Prikaz dionica";
+}
+function refreshHome() { renderTable(); renderNews(); renderVisPanel(); }
 
 /* ---------- kratka objašnjenja pokazatelja ---------- */
 const TIPS = {
@@ -337,6 +368,7 @@ function renderTable() {
     `<th class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}" data-k="${c.nosort ? "" : c.k}"${tipAttr(c.t)}>${c.t}${sortKey === c.k ? `<span class="arrow">${sortDir < 0 ? "▼" : "▲"}</span>` : ""}</th>`
   ).join("") + "</tr>";
   const rows = stocks
+    .filter(s => !hidden.has(s.oznaka))
     .filter(s => marketFilter === "sve" || (marketFilter === "ZSE" ? s.burza === "ZSE" : marketFilter === "agent" ? s.odabrao_agent : s.burza !== "ZSE"))
     .map(s => ({ ...s, poz52: s.min_52t != null && s.max_52t != null && s.cijena != null ? (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) : null }))
     .sort((a, b) => {
@@ -346,6 +378,7 @@ function renderTable() {
       if (y == null) return -1;
       return (typeof x === "string" ? x.localeCompare(y, "hr") : x - y) * sortDir;
     });
+  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="${COLS.length}" class="left muted" style="padding:20px">Nema dionica za prikaz. Uključi ih u „⚙ Prikaz dionica”.</td></tr>`; return; }
   tbody.innerHTML = rows.map(s => s.greska
     ? `<tr class="err" data-o="${esc(s.oznaka)}"><td class="sticky-col">–</td><td class="left sticky-col2"><div class="name">${esc(s.naziv)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div></td><td colspan="${COLS.length - 2}" class="left">${esc(s.greska)}</td></tr>`
     : `<tr data-o="${esc(s.oznaka)}">` + COLS.map(c => `<td class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}">${c.r(s)}</td>`).join("") + "</tr>"
@@ -383,13 +416,19 @@ const newsItems = list => list.length ? list.map(n => `
   </li>`).join("") : '<li><div></div><div class="muted">Nema novih vijesti u zadnjih 36 sati.</div></li>';
 function renderNews() {
   const f = document.getElementById("news-filter").value;
-  const list = news.filter(n => !f || n.oznaka === f);
+  const list = news.filter(n => !hidden.has(n.oznaka) && (!f || n.oznaka === f));
   document.getElementById("news").innerHTML = newsItems(showAll ? list : list.slice(0, 25));
   const more = document.getElementById("news-more");
   more.hidden = showAll || list.length <= 25;
   more.textContent = `Prikaži sve vijesti (${list.length})`;
 }
 document.getElementById("news-filter").onchange = renderNews;
+document.getElementById("vis-btn").onclick = () => {
+  const p = document.getElementById("vis-panel"), open = p.classList.toggle("open");
+  document.getElementById("vis-btn").setAttribute("aria-expanded", open);
+};
+document.getElementById("vis-all").onclick = () => { hidden.clear(); saveHidden(); refreshHome(); };
+document.getElementById("vis-none").onclick = () => { stocks.forEach(s => hidden.add(s.oznaka)); saveHidden(); refreshHome(); };
 document.getElementById("news-more").onclick = () => { showAll = true; renderNews(); };
 
 /* ---------- grafovi (SVG) ---------- */
@@ -527,6 +566,10 @@ async function renderDetail(code) {
           <div style="text-align:right">${s.valuta && s.valuta !== "EUR" ? `<span class="muted">${fmt(s.cijena)} ${esc(s.valuta)} · </span>` : ""}${pct(s.promjena_1d)} <span class="muted">danas</span></div>
         </div>
       </div>
+      <div class="about">
+        ${s.opis ? `<div class="about-box"><h3>O tvrtki</h3><p>${esc(s.opis)}</p></div>` : ""}
+        ${s.odabrao_agent ? `<div class="about-box pick-box"><h3>★ Zašto ju je agent odabrao</h3><p>${esc(s.razlog_odabira || "Dodana kao dionica s izrazito visokom ocjenom u odnosu na ostale.")}</p></div>` : ""}
+      </div>
       <div class="tiles" style="margin-top:16px">${tiles.map(([l, val, h]) => `<div class="tile"><div class="lbl"${tipAttr(l)}>${l}</div><div class="val">${val}</div><div class="hint">${h}</div></div>`).join("")}</div>
     </section>
     <section>
@@ -598,7 +641,7 @@ Promise.all([
   if (p) {
     stocks = p.dionice; spark = p.povijest || {};
     document.getElementById("updated").textContent = `Cijene ažurirane: ${when(p.azurirano)} · ${stocks.length} dionica`;
-    renderTable();
+    renderTable(); renderVisPanel(); renderNews();
     const sel = document.getElementById("news-filter");
     stocks.slice().sort((a, b) => a.naziv.localeCompare(b.naziv, "hr")).forEach(s => sel.add(new Option(s.naziv, s.oznaka)));
   } else {

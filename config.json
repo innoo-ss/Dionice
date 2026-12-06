@@ -13,7 +13,8 @@
           "Adris dionica"
         ],
         "en": []
-      }
+      },
+      "opis": "Hrvatska holding grupa s tri glavna područja: turizam (Maistra), osiguranje (Croatia osiguranje) i zdrava hrana (Cromaris). Ovo je povlaštena dionica, koja obično nosi višu dividendu od redovne."
     },
     {
       "naziv": "Končar - Elektroindustrija",
@@ -29,7 +30,8 @@
         "en": [
           "Koncar Croatia"
         ]
-      }
+      },
+      "opis": "Najveći hrvatski proizvođač elektroenergetske opreme: transformatori, generatori i oprema za mreže i obnovljive izvore, uz tramvaje i vlakove. Većinu prihoda ostvaruje izvozom, a raste zbog ulaganja u elektroenergetske mreže u Europi."
     },
     {
       "naziv": "Dalekovod",
@@ -42,7 +44,8 @@
           "Dalekovod"
         ],
         "en": []
-      }
+      },
+      "opis": "Hrvatska inženjerska i građevinska tvrtka za elektroenergetsku infrastrukturu: dalekovode, trafostanice te telekomunikacijsku i prometnu infrastrukturu, u Hrvatskoj i inozemstvu."
     },
     {
       "naziv": "Atlantic Grupa",
@@ -55,7 +58,8 @@
           "Atlantic Grupa"
         ],
         "en": []
-      }
+      },
+      "opis": "Hrvatski proizvođač i distributer robe široke potrošnje. Poznate marke su Argeta, Cedevita, Barcaffe, Grand kafa i Smoki, a tvrtka je i velik distributer u regiji."
     },
     {
       "naziv": "Podravka",
@@ -68,7 +72,8 @@
           "Podravka"
         ],
         "en": []
-      }
+      },
+      "opis": "Hrvatska prehrambena tvrtka (Vegeta, juhe, Lino, mesni proizvodi) koja preko Belupa posluje i u farmaceutskoj industriji."
     },
     {
       "naziv": "Zagrebačka banka",
@@ -82,7 +87,8 @@
           "Zaba"
         ],
         "en": []
-      }
+      },
+      "opis": "Najveća banka u Hrvatskoj, članica talijanske grupe UniCredit. Pruža usluge građanima, poduzećima i investicijsko bankarstvo."
     },
     {
       "naziv": "Bosqar Invest",
@@ -95,7 +101,8 @@
           "Bosqar"
         ],
         "en": []
-      }
+      },
+      "opis": "Hrvatska investicijska grupa nastala iz poslovanja s ljudskim potencijalima i zapošljavanjem (Meritus), koja se preuzimanjima širi i u druge djelatnosti."
     },
     {
       "naziv": "NVIDIA",
@@ -109,7 +116,8 @@
           "NVIDIA stock",
           "Nvidia"
         ]
-      }
+      },
+      "opis": "Vodeći svjetski proizvođač grafičkih procesora i čipova za umjetnu inteligenciju. Njezini čipovi i programska platforma CUDA temelj su većine podatkovnih centara za treniranje AI modela."
     },
     {
       "naziv": "Palantir",
@@ -123,7 +131,8 @@
           "Palantir stock",
           "Palantir"
         ]
-      }
+      },
+      "opis": "Američka softverska tvrtka za analizu velikih količina podataka i AI platforme (Gotham, Foundry, AIP). Korisnici su vlade, vojske i velike tvrtke."
     },
     {
       "naziv": "Anthropic",
@@ -137,7 +146,8 @@
           "Anthropic stock",
           "Anthropic"
         ]
-      }
+      },
+      "opis": "Američka tvrtka za umjetnu inteligenciju koja razvija Claude modele. Na burzi je od studenog 2026. (Nasdaq: ANT)."
     },
     {
       "naziv": "Cheniere Energy",
@@ -150,7 +160,8 @@
         "en": [
           "Cheniere Energy"
         ]
-      }
+      },
+      "opis": "Najveći izvoznik ukapljenog prirodnog plina (LNG) iz SAD-a, s terminalima Sabine Pass i Corpus Christi. Većinu plina prodaje dugoročnim ugovorima kupcima u Europi i Aziji."
     },
     {
       "naziv": "Mercedes-Benz Group",
@@ -164,7 +175,8 @@
           "Mercedes-Benz Group",
           "Mercedes-Benz stock"
         ]
-      }
+      },
+      "opis": "Njemački proizvođač premium osobnih automobila i dostavnih vozila (Mercedes-Benz, Mercedes-AMG, Maybach)."
     },
     {
       "naziv": "Palo Alto Networks",
@@ -179,7 +191,9 @@
           "Palo Alto Networks stock",
           "Palo Alto Networks"
         ]
-      }
+      },
+      "opis": "Jedna od najvećih svjetskih tvrtki za kibernetičku sigurnost: vatrozidi, zaštita oblaka i mreža te sigurnosne platforme s umjetnom inteligencijom za velike tvrtke.",
+      "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana)."
     },
     {
       "naziv": "Cloudflare",
@@ -194,7 +208,9 @@
           "Cloudflare stock",
           "Cloudflare"
         ]
-      }
+      },
+      "opis": "Globalna mreža koja ubrzava i štiti internetske stranice i aplikacije (CDN, zaštita od DDoS napada, Zero Trust). Sve više nudi i računalstvo na rubu mreže te usluge za AI.",
+      "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana)."
     },
     {
       "naziv": "SharkNinja",
@@ -209,7 +225,9 @@
           "SharkNinja stock",
           "SharkNinja"
         ]
-      }
+      },
+      "opis": "Američki proizvođač malih kućanskih aparata: usisavači i čistači (Shark), kuhinjski aparati poput friteza na vrući zrak (Ninja) te uređaji za njegu kose.",
+      "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana)."
     },
     {
       "naziv": "Genmab",
@@ -223,7 +241,9 @@
         "en": [
           "Genmab"
         ]
-      }
+      },
+      "opis": "Danska biotehnološka tvrtka koja razvija lijekove na bazi protutijela, najviše za liječenje raka. Njezina tehnologija stoji iza lijeka Darzalex, od čije prodaje dobiva naknade.",
+      "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana)."
     },
     {
       "naziv": "Allegro.eu",
@@ -238,7 +258,9 @@
           "Allegro.eu",
           "Allegro stock"
         ]
-      }
+      },
+      "opis": "Najveća platforma za online trgovinu u Poljskoj, koja se širi u druge zemlje srednje Europe.",
+      "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana)."
     }
   ],
   "rangiranje": {
