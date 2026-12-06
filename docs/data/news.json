@@ -1,20 +1,6 @@
 {
- "azurirano": "2026-12-06T17:34+00:00",
+ "azurirano": "2026-12-06T17:35+00:00",
  "vijesti": [
-  {
-   "naslov": "NVIDIA (NVDA): Record Revenue, Leadership Turmoil, and a Falling Entry Price",
-   "izvor": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOM0t6MGZyTzNVUUlabTNEc0Q4NWxTd0ljaHQ3amxqd3ZPVjd3b1pDMmhwYnNDS3QzdTZfOEJXZWFZYTdnek5TNFo0dnJVN0RfbklmX29oMVRIY2FMSXJmelBDUFV1TVpqXzFlLU12dzdFcFpSYjQyNkRoQWxkRW9YZ21KMTg4Mkhha1hEbTVXdWxGRzJBZkN3NlMxbkJtNVdFRDRGZQ?oc=5",
-   "objavljeno": "2026-12-06T15:51+00:00",
-   "jezik": "en",
-   "oznaka": "NVDA",
-   "kompanija": "NVIDIA",
-   "vaznost": 9,
-   "smjer": "neutralno",
-   "kategorija": "Rezultati",
-   "sazetak": "",
-   "ocijenio": "ključne riječi"
-  },
   {
    "naslov": "Brooklyn art space faces outrage over hosting holiday party for Palantir; non-profit organisation admits,",
    "izvor": "The Times of India",
@@ -39,20 +25,6 @@
    "kompanija": "Mercedes-Benz Group",
    "vaznost": 9,
    "smjer": "negativno",
-   "kategorija": "Rezultati",
-   "sazetak": "",
-   "ocijenio": "ključne riječi"
-  },
-  {
-   "naslov": "Palantir Stock Forecast: PLTR Breakout Eyes $173.89 After 93% Revenue Growth",
-   "izvor": "TradingKey",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRmNDZHJUQUttdjZFVENNd2dYTUhONkxNdFZVV2tkenVWRURtb0dOdkxVbzNLTHdxRFZ6ZWZ5RmE4YzdER3ozMVJwaE9WMFBId3J4SEpPU0psQmN2czJ0ai1jRnhWLVVkMUtldzB4WW45NDQ0Nlo0SGFkNlFRZHJjSDdaSVF3Sy1aUHpybFlHVFlCRnYyUlJkcHBqd0V1WFNCRDVhUENtVTl2QldnaVphTUt3VUVILVBNUFJ3X1FZLVdiTjNtQmtPemlyVC0?oc=5",
-   "objavljeno": "2026-12-05T13:40+00:00",
-   "jezik": "en",
-   "oznaka": "PLTR",
-   "kompanija": "Palantir",
-   "vaznost": 9,
-   "smjer": "neutralno",
    "kategorija": "Rezultati",
    "sazetak": "",
    "ocijenio": "ključne riječi"
@@ -179,6 +151,20 @@
    "kompanija": "Mercedes-Benz Group",
    "vaznost": 6,
    "smjer": "neutralno",
+   "kategorija": "Ugovor",
+   "sazetak": "",
+   "ocijenio": "ključne riječi"
+  },
+  {
+   "naslov": "Palantir Stock Surges 7.7% as TITAN and PwC AI Deals Put $188 in Focus",
+   "izvor": "TradingKey",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU0NiSldjU2N0MWFtUXJBa2RHSFhEZlJLM2YzNVpILUxnMzdEenR5WmN4WEpIdE9BVVJ3MWE0Qkpja1lDVFVHbTNYczRjcGozVHFZUXg3MXNQM2wxTDh0dlpnTjloV19XOElHR1NkWExTenFGUXZSRjhIcklWdlItdzJIY3RJUHY0cUhyRXJRdzBXN2x6Rlg2Zm56c2xXajdRdUxNYXdvUmM5OGp3ajZGQ2RKRUN5VjJnczVJ?oc=5",
+   "objavljeno": "2026-12-06T01:38+00:00",
+   "jezik": "en",
+   "oznaka": "PLTR",
+   "kompanija": "Palantir",
+   "vaznost": 6,
+   "smjer": "pozitivno",
    "kategorija": "Ugovor",
    "sazetak": "",
    "ocijenio": "ključne riječi"
@@ -408,20 +394,6 @@
    "ocijenio": "ključne riječi"
   },
   {
-   "naslov": "Warren Buffett's Rule on Key-Person Risk and What It Says About Nvidia Stock",
-   "izvor": "The Motley Fool",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOGxKbE1VazN3bTlpTDF0Rm9nbXZrNjRyRGthOHYydHVQZ0dXRF9Jc0JqVDNnVVluTEhhWHN4eDgzdHVnSF9TUk1yYWpjR3oxdGxJU1VnUzZLT3RPQzJ3TWNFelVTMTk0cUVuRkltRWJycmlPeFpaMmZYM2I1QVM0a2JUcm5RLUJyd3JyYkZ3Y3Q2UHMzMkxuTWMxQk9FT3FlUFlUbXRMZ2U4SWVZTmN1dmtidmJaNDlvT0E?oc=5",
-   "objavljeno": "2026-12-06T16:06+00:00",
-   "jezik": "en",
-   "oznaka": "NVDA",
-   "kompanija": "NVIDIA",
-   "vaznost": 3,
-   "smjer": "neutralno",
-   "kategorija": "Ostalo",
-   "sazetak": "",
-   "ocijenio": "ključne riječi"
-  },
-  {
    "naslov": "Will Anthropic Mint Cash or Torch It? Wall Street Can’t Agree.",
    "izvor": "The Information",
    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcjRPNjAwLUpoM0tvekZuYm1zaG9HNTU4UGhVYzZQdXNXbnVxY1BFSEFGYV9BMTBQSUJYQVFyakVpZGNRODc5YVRmMHMzWTR0dmtmclV3ZjZ5aEFiOU52T1BCMzFKc1czZGg3Yi16WWlQd1NwRGp1MEVVd0Z4c0ZzUTd2V016bmYxOVRLcmlCd242MGF5X1E?oc=5",
@@ -492,10 +464,10 @@
    "ocijenio": "ključne riječi"
   },
   {
-   "naslov": "Nvidia's Q-10 Report Is Late. Here's What You Need to Know.",
-   "izvor": "Nasdaq",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNZGhLMVhaaGxuU3VYRmJrc2xCYllESjlsTU5fOC1rU3ptQ1VEZTQxVERQMUVGMjljYzVVS0lkbGMxV01OS1VFM3ZGZS0tWXRMN192T0stMmtsSkE1VFFzN2g4MnhIN2RZTzVJZ2wtNUlPVV9rWGhiMjNOcXA2dkRfZm9jRkJqcVRF?oc=5",
-   "objavljeno": "2026-12-06T15:25+00:00",
+   "naslov": "Nvidia Stock Gets a New Space Story with SpaceX",
+   "izvor": "Barchart.com",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUzZFMnd0WTFLZm84VlRwVDZweklfUUwtSkZITEt5Zm1DT1dYYVQ4TWR0UnYyTkNwVWFfZ1JHaWFvZ0VwRXRjcTJ4QXdLLU54ajZ3ZFVpdGI5ZXJKekM4bWtlQlNpMlFjUE1LcnREa3U5N3JKdW1QUFA0QXhheXpkVzdYeWEwcHdnYlM3NThoV0kwTHdhVnc?oc=5",
+   "objavljeno": "2026-12-06T15:24+00:00",
    "jezik": "en",
    "oznaka": "NVDA",
    "kompanija": "NVIDIA",
@@ -506,10 +478,10 @@
    "ocijenio": "ključne riječi"
   },
   {
-   "naslov": "Nvidia Stock Gets a New Space Story with SpaceX",
-   "izvor": "Barchart.com",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUzZFMnd0WTFLZm84VlRwVDZweklfUUwtSkZITEt5Zm1DT1dYYVQ4TWR0UnYyTkNwVWFfZ1JHaWFvZ0VwRXRjcTJ4QXdLLU54ajZ3ZFVpdGI5ZXJKekM4bWtlQlNpMlFjUE1LcnREa3U5N3JKdW1QUFA0QXhheXpkVzdYeWEwcHdnYlM3NThoV0kwTHdhVnc?oc=5",
-   "objavljeno": "2026-12-06T15:24+00:00",
+   "naslov": "Nvidia's Q-10 Report Is Late. Here's What You Need to Know.",
+   "izvor": "The Motley Fool",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOenpXUFpOMjM4S0F0T2VUWlMzYk50OGNHMVBsZncwMGhHN2wya0VxV3dWSF9DYVduTkZLTnVZYk84bHN5VmY2ZnVrbncwLUJYdnk1WXl0NFNSbjI4Q3dnLTFucnoxNVZUSGZKbWFvdjdId2VrOV9zMnN0clNaalNJc2lIcEZXdWJQUXFWYWRYUmJkdWh1UG91V2NrS0VCN0FEelE?oc=5",
+   "objavljeno": "2026-12-06T15:05+00:00",
    "jezik": "en",
    "oznaka": "NVDA",
    "kompanija": "NVIDIA",
@@ -646,6 +618,20 @@
    "ocijenio": "ključne riječi"
   },
   {
+   "naslov": "Nvidia’s Massive Investment Portfolio Is Really a Bet on 4 Companies",
+   "izvor": "Nasdaq",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmpaR1lRakhxRGpWbGJtd1lMcXM4anlfOHB2SjQ5c0xUdjQ3WWdXOURuejg0N1hvNTRtOWJBcmd1VWR2UXd4QVJUWDg4bUJUMWZOX09iMHduMXZ1WUs0aEozNjQwNWMxeW5CdUw4NkhxUmRUQnhKZzdNXzRoYThpOUtfNHFYRlhHUURQTTNRakYxd3drS3c?oc=5",
+   "objavljeno": "2026-12-06T10:48+00:00",
+   "jezik": "en",
+   "oznaka": "NVDA",
+   "kompanija": "NVIDIA",
+   "vaznost": 3,
+   "smjer": "neutralno",
+   "kategorija": "Ostalo",
+   "sazetak": "",
+   "ocijenio": "ključne riječi"
+  },
+  {
    "naslov": "Anthropic vs. Alphabet: Which Is the Better AI Stock to Own for the Next 5 Years?",
    "izvor": "The Motley Fool",
    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObUEtMnpmVHVKNFJVbmNqNHNrU3NQUmpkMXpRVE0yemZPXzAzZTctSlB6UTVmNkRWT3NkRktXTUZreGxMQUVMQjd1OVd6MnpXNHp1bndEUmUxb09JREs1aF9rRi1QSXlva1A4cGNyX2NiX0x6WUdoM21ZcEdXaDBZX2xQbVFXT2R0TjdnZ09ETGxUZW9vVFNBZnFjdDNCVWdHU0JaclEtME9ZdXg0QVc4bV91YkF5VlBESE9hSHVR?oc=5",
@@ -711,6 +697,20 @@
    "kompanija": "NVIDIA",
    "vaznost": 3,
    "smjer": "neutralno",
+   "kategorija": "Ostalo",
+   "sazetak": "",
+   "ocijenio": "ključne riječi"
+  },
+  {
+   "naslov": "Nasdaq Rises as Markets Continue to Stabilize",
+   "izvor": "WSJ",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX2M0eTNiWjc2eFRlLUdBeXlVQzVkOWxucU5CY3Q2a204V0h1ZlhpdFZERVFqdEVOSEpSeElKQ0hYNFQ3NUZXdkt0MUZzYmlRUF9QZUpwV0RlcG1xM09tZ3BJQXV4X2wtazB3WWxBZ3ctWU93Ul9aYnV2bHhGUlVSLXZiMGFSdmVlZERBZUI0YXpPWUZod1dyUU54WVktTlN1Sm9PQnVQVDdsQjY1VkE?oc=5",
+   "objavljeno": "2026-12-06T08:46+00:00",
+   "jezik": "en",
+   "oznaka": "NVDA",
+   "kompanija": "NVIDIA",
+   "vaznost": 3,
+   "smjer": "pozitivno",
    "kategorija": "Ostalo",
    "sazetak": "",
    "ocijenio": "ključne riječi"
