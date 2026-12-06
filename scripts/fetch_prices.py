@@ -49,6 +49,7 @@ TV_FIELDS = {
     "beta_1_year": "beta",
     "Recommend.All": "tehnicka_preporuka",
     "sector": "sektor",
+    "fundamental_currency_code": "valuta_fundamenta",
 }
 
 
@@ -285,7 +286,9 @@ def main():
         k = 1.0 if val == "EUR" else (1 / tecaji[val] if val in tecaji else None)
         r["eur_tecaj"] = k
         r["cijena_eur"] = r["cijena"] * k if k and r.get("cijena") is not None else None
-        r["trzisna_kap_eur"] = r["trzisna_kap"] * k if k and r.get("trzisna_kap") is not None else None
+        fval = r.get("valuta_fundamenta") or val
+        kf = 1.0 if fval == "EUR" else (1 / tecaji[fval] if fval in tecaji else None)
+        r["trzisna_kap_eur"] = r["trzisna_kap"] * kf if kf and r.get("trzisna_kap") is not None else None
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
