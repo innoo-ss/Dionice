@@ -21,7 +21,7 @@
      "vijesti": {"hr": [], "en": ["Palantir stock", "Palantir"]}},
     {"naziv": "Anthropic", "oznaka": "ANT", "burza": "NASDAQ", "tv": "NASDAQ:ANT", "yahoo": "ANT",
      "vijesti": {"hr": [], "en": ["Anthropic stock", "Anthropic"]}},
-    {"naziv": "Cheniere Energy", "oznaka": "LNG", "burza": "NYSE", "tv": "AMEX:LNG", "yahoo": "LNG",
+    {"naziv": "Cheniere Energy", "oznaka": "LNG", "burza": "NYSE", "tv": "NYSE:LNG", "yahoo": "LNG",
      "vijesti": {"hr": [], "en": ["Cheniere Energy"]}},
     {"naziv": "Mercedes-Benz Group", "oznaka": "MBG", "burza": "XETRA", "tv": "XETR:MBG", "yahoo": "MBG.DE",
      "vijesti": {"hr": [], "en": ["Mercedes-Benz Group", "Mercedes-Benz stock"]}}
