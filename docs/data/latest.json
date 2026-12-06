@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-06T12:29+00:00",
+ "azurirano": "2026-12-06T12:32+00:00",
  "dionice": [
   {
    "cijena": 262.71,
@@ -27,6 +27,7 @@
    "beta": 1.1375779,
    "tehnicka_preporuka": 0.5575757575757576,
    "sektor": "Consumer Durables",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "SharkNinja",
    "oznaka": "SN",
@@ -65,6 +66,7 @@
    "beta": 0.95262116,
    "tehnicka_preporuka": 0.5121212121212121,
    "sektor": "Technology Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Palo Alto Networks",
    "oznaka": "PANW",
@@ -103,6 +105,7 @@
    "beta": 1.1264564,
    "tehnicka_preporuka": 0.5121212121212121,
    "sektor": "Health Technology",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Genmab",
    "oznaka": "GMAB",
@@ -113,7 +116,7 @@
    "rang": 3,
    "eur_tecaj": 0.1338132769533393,
    "cijena_eur": 558.5366180032382,
-   "trzisna_kap_eur": 4833643276.085748
+   "trzisna_kap_eur": 33443477054.45459
   },
   {
    "cijena": 70.1,
@@ -141,6 +144,7 @@
    "beta": 0.6852606,
    "tehnicka_preporuka": 0.3090909090909091,
    "sektor": "Retail Trade",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Allegro.eu",
    "oznaka": "ALE",
@@ -151,7 +155,7 @@
    "rang": 4,
    "eur_tecaj": 0.22476961114857272,
    "cijena_eur": 15.756349741514946,
-   "trzisna_kap_eur": 3833007078.8956556
+   "trzisna_kap_eur": 15788397827.985159
   },
   {
    "cijena": 384.01,
@@ -179,6 +183,7 @@
    "beta": 0.930125,
    "tehnicka_preporuka": 0.5121212121212121,
    "sektor": "Technology Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Cloudflare",
    "oznaka": "NET",
@@ -217,6 +222,7 @@
    "beta": -0.32079756,
    "tehnicka_preporuka": 0.35454545454545455,
    "sektor": "Industrial Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Cheniere Energy",
    "oznaka": "LNG",
@@ -255,6 +261,7 @@
    "beta": null,
    "tehnicka_preporuka": 0.3333333333333333,
    "sektor": "Technology Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Anthropic",
    "oznaka": "ANT",
@@ -293,6 +300,7 @@
    "beta": null,
    "tehnicka_preporuka": 0.603030303030303,
    "sektor": "Producer Manufacturing",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Končar - Elektroindustrija",
    "oznaka": "KOEI",
@@ -303,7 +311,7 @@
    "rang": 8,
    "eur_tecaj": 1.0,
    "cijena_eur": 1180.0,
-   "trzisna_kap_eur": 3248726037.1071997
+   "trzisna_kap_eur": 3007801163.880381
   },
   {
    "cijena": 110,
@@ -331,6 +339,7 @@
    "beta": null,
    "tehnicka_preporuka": 0.49090909090909096,
    "sektor": "Finance",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Adris grupa (povlaštena)",
    "oznaka": "ADRS2",
@@ -341,7 +350,7 @@
    "rang": 9,
    "eur_tecaj": 1.0,
    "cijena_eur": 110.0,
-   "trzisna_kap_eur": 2517573260.7999997
+   "trzisna_kap_eur": 2330870531.2471066
   },
   {
    "cijena": 177.92,
@@ -369,6 +378,7 @@
    "beta": 2.4749193,
    "tehnicka_preporuka": 0.1515151515151515,
    "sektor": "Technology Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Palantir",
    "oznaka": "PLTR",
@@ -407,6 +417,7 @@
    "beta": null,
    "tehnicka_preporuka": 0.4666666666666667,
    "sektor": "Consumer Non-Durables",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Atlantic Grupa",
    "oznaka": "ATGR",
@@ -417,7 +428,7 @@
    "rang": 11,
    "eur_tecaj": 1.0,
    "cijena_eur": 55.0,
-   "trzisna_kap_eur": 793003061.0112
+   "trzisna_kap_eur": 734194112.5925376
   },
   {
    "cijena": 14.6,
@@ -445,6 +456,7 @@
    "beta": null,
    "tehnicka_preporuka": -0.02121212121212121,
    "sektor": "Industrial Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Dalekovod",
    "oznaka": "DLKV",
@@ -455,7 +467,7 @@
    "rang": 12,
    "eur_tecaj": 1.0,
    "cijena_eur": 14.6,
-   "trzisna_kap_eur": 651333679.3599999
+   "trzisna_kap_eur": 603030903.9533376
   },
   {
    "cijena": 22.6,
@@ -483,6 +495,7 @@
    "beta": null,
    "tehnicka_preporuka": -0.4666666666666667,
    "sektor": "Finance",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Zagrebačka banka",
    "oznaka": "ZABA",
@@ -493,7 +506,7 @@
    "rang": 13,
    "eur_tecaj": 1.0,
    "cijena_eur": 22.6,
-   "trzisna_kap_eur": 7824947393.286399
+   "trzisna_kap_eur": 7244650859.444865
   },
   {
    "cijena": 28.2,
@@ -521,6 +534,7 @@
    "beta": null,
    "tehnicka_preporuka": -0.1090909090909091,
    "sektor": "Commercial Services",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Bosqar Invest",
    "oznaka": "BSQR",
@@ -531,7 +545,7 @@
    "rang": 14,
    "eur_tecaj": 1.0,
    "cijena_eur": 28.2,
-   "trzisna_kap_eur": 536754347.66719997
+   "trzisna_kap_eur": 496948752.58513093
   },
   {
    "cijena": 144,
@@ -559,6 +573,7 @@
    "beta": null,
    "tehnicka_preporuka": -0.2424242424242424,
    "sektor": "Consumer Non-Durables",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Podravka",
    "oznaka": "PODR",
@@ -569,7 +584,7 @@
    "rang": 15,
    "eur_tecaj": 1.0,
    "cijena_eur": 144.0,
-   "trzisna_kap_eur": 1092446812.6207998
+   "trzisna_kap_eur": 1011431175.4659752
   },
   {
    "cijena": 37.48,
@@ -597,6 +612,7 @@
    "beta": 0.7781454,
    "tehnicka_preporuka": -0.4666666666666667,
    "sektor": "Consumer Durables",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "Mercedes-Benz Group",
    "oznaka": "MBG",
@@ -607,7 +623,7 @@
    "rang": 16,
    "eur_tecaj": 1.0,
    "cijena_eur": 37.48,
-   "trzisna_kap_eur": 39034543515.967995
+   "trzisna_kap_eur": 36139749575.00971
   },
   {
    "cijena": 138.81,
@@ -635,6 +651,7 @@
    "beta": 2.1887221,
    "tehnicka_preporuka": -0.4666666666666667,
    "sektor": "Electronic Technology",
+   "valuta_fundamenta": "USD",
    "izvor": "TradingView",
    "naziv": "NVIDIA",
    "oznaka": "NVDA",
