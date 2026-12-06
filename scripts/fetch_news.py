@@ -141,14 +141,14 @@ Vijesti:
 # ---------- Rangiranje: ključne riječi (rezerva) ----------
 
 KEYWORDS = [
-    (9, r"rezultat|dobit|gubitak|prihod|earnings|revenue|profit|loss|guidance|smjernic|quarter|kvartal|tromjeseč"),
-    (9, r"preuzim|akvizic|spajanj|acquisi|merger|takeover|buyout"),
-    (8, r"dividend|dokapital|ipo|split|buyback|otkup dionic|share offering"),
-    (8, r"istrag|tužb|kazn|lawsuit|probe|investigation|sec |antitrust|regulat|sankcij|tariff|carin"),
-    (7, r"uprav|ceo|direktor|predsjednik uprave|resign|ostavk|imenovan"),
-    (6, r"ugovor|narudžb|contract|deal|order|partnership|partnerstv|investic"),
-    (6, r"upgrade|downgrade|price target|ciljana cijena|preporuk|rating|analyst"),
-    (5, r"chip|gpu|model|launch|proizvod|tvornic|plant|lng"),
+    ("Rezultati", 9, r"rezultat|dobit|gubitak|prihod|earnings|revenue|profit|loss|guidance|smjernic|quarter|kvartal|tromjeseč"),
+    ("Akvizicija", 9, r"preuzim|akvizic|spajanj|acquisi|merger|takeover|buyout"),
+    ("Kapital/dividenda", 8, r"dividend|dokapital|ipo|split|buyback|otkup dionic|share offering"),
+    ("Regulativa/sud", 8, r"istrag|tužb|kazn|lawsuit|probe|investigation|sec |antitrust|regulat|sankcij|tariff|carin"),
+    ("Uprava", 7, r"uprav|ceo|direktor|predsjednik uprave|resign|ostavk|imenovan"),
+    ("Ugovor", 6, r"ugovor|narudžb|contract|deal|order|partnership|partnerstv|investic"),
+    ("Analitičari", 6, r"upgrade|downgrade|price target|ciljana cijena|preporuk|rating|analyst"),
+    ("Proizvod", 5, r"chip|gpu|model|launch|proizvod|tvornic|plant|lng"),
 ]
 NEG = r"pad|gubit|tužb|kazn|istrag|ostavk|downgrade|loss|fall|drop|cut|probe|lawsuit|plunge|slump|miss"
 POS = r"rast|dobit|rekord|ugovor|upgrade|beat|surge|jump|rise|record|win|raste"
@@ -159,9 +159,9 @@ def rank_with_keywords(items):
         t = it["naslov"].lower()
         score = 3
         cat = "Ostalo"
-        for w, pat in KEYWORDS:
+        for name, w, pat in KEYWORDS:
             if re.search(pat, t) and w > score:
-                score, cat = w, pat.split("|")[0].capitalize()
+                score, cat = w, name
         neg, pos = bool(re.search(NEG, t)), bool(re.search(POS, t))
         it.update(vaznost=score, smjer="negativno" if neg and not pos else "pozitivno" if pos and not neg else "neutralno",
                   kategorija=cat, sazetak="", ocijenio="ključne riječi")
