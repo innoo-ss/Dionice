@@ -116,6 +116,17 @@
   .medal { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-weight: 700; font-size: 12px; color: #0a0c11; }
   .score { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-weight: 600; }
   .score-bar { width: 80px; height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+  .score-bar.kv span { background: linear-gradient(90deg, #4b3bb0, var(--violet) 60%, #c9bff8); }
+  .inv { display: inline-flex; gap: 3px; }
+  .inv b { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 3px; border-radius: 5px; font-size: 10px; font-weight: 700; border: 1px solid var(--border); color: var(--text-2); }
+  .inv b.da { background: rgba(10,172,35,.18); border-color: rgba(10,172,35,.65); color: var(--text); }
+  .inv b.nn { border-style: dashed; opacity: .55; }
+  .inv-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .inv-card.da { border-color: rgba(10,172,35,.6); box-shadow: inset 0 0 0 1px rgba(10,172,35,.2); }
+  .inv-card .st { font-size: 12px; font-weight: 700; }
+  .inv-card .st.da { color: var(--good); }
+  .inv-card .phil { color: var(--text-2); font-size: 12px; margin: 2px 0 8px; }
+  .inv-card .u { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; font-size: 12px; padding: 2px 0; }
   .score-bar.val span { background: linear-gradient(90deg, #00695a, var(--aqua) 60%, #6fe0c6); }
   .score-bar span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, #1757ac, var(--blue) 60%, #84b9f3); }
   .chg::before { font-size: 9px; margin-right: 3px; vertical-align: 1px; }
@@ -213,7 +224,7 @@
         <h2>Rang dionica</h2>
         <div class="sub">Dvije ocjene (0–100): <b>momentum</b> (kako se cijena kreće) i <b>vrijednost</b> (je li tvrtka dobra i povoljna). Klikni redak za detalje.</div>
         <div class="controls" id="rank-by" style="margin-top:10px"><span class="muted" style="align-self:center;font-size:12px">Rangiraj po:</span>
-          <button data-r="ocjena" aria-pressed="true">Momentumu</button><button data-r="ocjena_vrijednosti" aria-pressed="false">Vrijednosti</button></div>
+          <button data-r="ocjena" aria-pressed="true">Momentumu</button><button data-r="ocjena_vrijednosti" aria-pressed="false">Vrijednosti</button><button data-r="ocjena_kvalitete" aria-pressed="false">Kvaliteti</button><button data-r="broj_filtara" aria-pressed="false">Filtrima investitora</button></div>
       </div>
       <div class="controls" id="market-filter">
         <button data-f="sve" aria-pressed="true">Sve</button>
@@ -240,9 +251,11 @@
     </div>
     <div class="table-wrap" id="table-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <p class="legend-note">
+      <b>Kvaliteta</b> uspoređuje ROE, povrat na uloženi kapital, ROA, bruto i neto maržu, maržu slobodnog novčanog toka i zaduženost.
+      <b>Investitori</b> pokazuje koje dionice prolaze pojednostavljene kriterije Grahama, Buffetta, Lyncha, Greenblatta, O'Neila i Templetona (detalji u prikazu dionice).
       <b>Momentum</b> uspoređuje praćene dionice međusobno po prinosu kroz 1 tjedan (10 %), 1 mjesec (20 %), 3 mjeseca (25 %), 6 mjeseci (20 %), 1 godinu (15 %) i trendu (10 %).
       <b>Vrijednost</b> ih uspoređuje po vrednovanju (35 %: P/E, P/E prema prognozi, P/S, P/B, EV/EBITDA), rastu (25 %: prihodi i dobit, ostvareni i prognozirani), profitabilnosti (20 %: neto marža, ROE, slobodni novčani tok), financijskoj snazi (10 %: zaduženost, likvidnost) i prognozama analitičara (10 %: ciljna cijena, preporuka).
-      <b>★ Izbor agenta</b> su dionice koje je agent dodao: pet po ocjeni momenta (iznad 95 u odnosu na prvotne dionice) i pet po ocjeni vrijednosti (najviše od 1500 pretraženih).
+
       <b>RSI</b> iznad 70 često znači pregrijanost, ispod 30 preprodanost. <b>Tehnički signal</b> je zbirni pokazatelj TradingViewa (−1 jaka prodaja, +1 jaka kupnja).
     </p>
   </section>
@@ -305,6 +318,9 @@ function refreshHome() { renderTable(); renderNews(); renderVisPanel(); }
 const TIPS = {
   "#": "Mjesto na rang-listi prema odabranoj ocjeni (momentum ili vrijednost).",
   "Momentum": "Ocjena 0–100: koliko dobro cijena raste u odnosu na ostale praćene dionice.",
+  "Kvaliteta": "Ocjena 0–100: koliko je tvrtka profitabilna (ROE, ROIC, marže), stvara li novac i je li malo zadužena, u odnosu na ostale.",
+  "Investitori": "Zadovoljava li dionica pojednostavljene kriterije poznatih investitora. Zeleno = prolazi. G Graham, B Buffett, L Lynch, Gr Greenblatt, O O'Neil, T Templeton.",
+  "PEG": "P/E podijeljen s rastom dobiti (Peter Lynch). Ispod 1 = rast je jeftino plaćen.",
   "Vrijednost": "Ocjena 0–100: koliko je tvrtka povoljna, profitabilna, rastuća i financijski zdrava u odnosu na ostale.",
   "Rang (momentum)": "Mjesto na rang-listi prema ocjeni momenta.",
   "Rang (vrijednost)": "Mjesto na rang-listi prema ocjeni vrijednosti.",
@@ -343,6 +359,7 @@ const TIPS = {
   "P/E": "Cijena / dobit: koliko eura plaćaš za 1 euro godišnje dobiti. Niže = jeftinije.",
   "P/B": "Cijena / knjigovodstvena vrijednost: cijena u odnosu na neto imovinu tvrtke.",
   "EPS": "Dobit po dionici u zadnjih 12 mjeseci.",
+  "Dividenda": "Isplaćuje li tvrtka dividendu i koliko je iznosila zadnja isplata po dionici (u EUR, s datumom).",
   "Div. prinos": "Godišnja dividenda kao postotak cijene dionice.",
   "Dividendni prinos": "Godišnja dividenda kao postotak cijene dionice.",
   "Tržišna kap.": "Tržišna vrijednost tvrtke: cijena × broj dionica.",
@@ -390,11 +407,54 @@ function range52(s) {
   const p = Math.max(0, Math.min(100, (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) * 100));
   return `<span class="muted">${fmt(s.min_52t)}</span><span class="range" title="${fmt(p, 0)} % raspona"><i style="left:${p}%"></i></span><span class="muted">${fmt(s.max_52t)}</span>`;
 }
+const INV = [
+  ["graham", "G", "Benjamin Graham", "Duboka vrijednost: jeftino po zaradi i imovini, uz dividendu."],
+  ["buffett", "B", "Warren Buffett", "Izvrsna tvrtka: visok povrat na kapital, visoke marže, malo duga, stvara novac."],
+  ["lynch", "L", "Peter Lynch", "Rast po razumnoj cijeni: PEG ispod 1 i umjereno zaduženje."],
+  ["greenblatt", "Gr", "Joel Greenblatt", "Čarobna formula: među najboljima i po povratu na kapital i po jeftinoći."],
+  ["oneil", "O", "William O'Neil", "Momentum i rast: cijena u uzlaznom trendu blizu vrha, dobit snažno raste."],
+  ["templeton", "T", "John Templeton", "Kupuj u pesimizmu: kvalitetna i jeftina tvrtka koja je jako pala."],
+];
+const rankNum = s => ({ ocjena: s.rang, ocjena_vrijednosti: s.rang_vrijednosti, ocjena_kvalitete: s.rang_kvalitete, broj_filtara: s.rang_filtara })[rankBy];
+function invBadges(s) {
+  if (!s.filtri) return "–";
+  return `<span class="inv">${INV.map(([k, l, n]) => {
+    const f = s.filtri[k], st = f.prolazi === true ? "da" : f.prolazi === null ? "nn" : "";
+    const ok = f.uvjeti.filter(u => u.ok).length;
+    const t = `${n}: ${f.prolazi ? "PROLAZI" : f.prolazi === null ? "nedovoljno podataka" : "ne prolazi"} (${ok}/${f.uvjeti.length} uvjeta)`;
+    return `<b class="${st}" data-tip="${esc(t)}">${l}</b>`;
+  }).join("")}</span>`;
+}
+function invCards(s) {
+  if (!s.filtri) return '<div class="muted">Nema podataka.</div>';
+  return INV.map(([k, l, n, phil]) => {
+    const f = s.filtri[k];
+    const st = f.prolazi === true ? '<span class="st da">✓ PROLAZI</span>' : f.prolazi === null ? '<span class="st muted">nedovoljno podataka</span>' : '<span class="st muted">ne prolazi</span>';
+    return `<div class="inv-card ${f.prolazi ? "da" : ""}">
+      <div style="display:flex;justify-content:space-between;gap:8px"><b>${n}</b>${st}</div>
+      <div class="phil">${phil}</div>
+      ${f.uvjeti.map(u => `<div class="u"><span style="color:${u.ok === true ? "var(--good)" : u.ok === false ? "var(--bad)" : "var(--text-2)"}">${u.ok === true ? "✓" : u.ok === false ? "✗" : "?"}</span><span>${esc(u.opis)}</span><span class="muted">${esc(u.vrijednost)}</span></div>`).join("")}
+    </div>`;
+  }).join("");
+}
+
+const fmtDate = d => d ? d.split("-").reverse().join(".") + "." : "";
+function divCell(s) {
+  if (!s.ima_dividendu) return '<span class="muted">ne</span>';
+  if (s.div_zadnja == null) return "da";
+  const eur = s.div_zadnja_eur != null ? `${fmt(s.div_zadnja_eur, 2)} €` : "";
+  const izv = s.valuta && s.valuta !== "EUR" ? `${fmt(s.div_zadnja, 2)} ${s.valuta}` : "";
+  const tip = [izv, s.div_zadnja_datum ? "datum: " + fmtDate(s.div_zadnja_datum) : "", s.div_isplata_godisnje ? `${s.div_isplata_godisnje}× godišnje` : ""].filter(Boolean).join(" · ");
+  return `<span data-tip="${esc(tip)}">da · ${eur || izv}<span class="muted" style="font-size:11px"> ${fmtDate(s.div_zadnja_datum)}</span></span>`;
+}
+
 const COLS = [
-  { k: "rangX", t: "#", r: s => medal(rankBy === "ocjena" ? s.rang : s.rang_vrijednosti), cls: "sticky-col" },
+  { k: "rangX", t: "#", r: s => medal(rankNum(s)), cls: "sticky-col" },
   { k: "naziv", t: "Dionica", left: true, cls: "sticky-col2", r: s => `<div class="name-row"><span class="name">${esc(s.naziv)}</span>${pickChip(s)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div>` },
   { k: "ocjena", t: "Momentum", r: s => s.ocjena == null ? "–" : `<div class="score"><span>${fmt(s.ocjena, 0)}</span><div class="score-bar"><span style="width:${s.ocjena}%"></span></div></div>` },
   { k: "ocjena_vrijednosti", t: "Vrijednost", r: s => s.ocjena_vrijednosti == null ? '<span class="muted" title="Premalo fundamentalnih podataka">–</span>' : `<div class="score"><span>${fmt(s.ocjena_vrijednosti, 0)}</span><div class="score-bar val"><span style="width:${s.ocjena_vrijednosti}%"></span></div></div>` },
+  { k: "ocjena_kvalitete", t: "Kvaliteta", r: s => s.ocjena_kvalitete == null ? '<span class="muted">–</span>' : `<div class="score"><span>${fmt(s.ocjena_kvalitete, 0)}</span><div class="score-bar kv"><span style="width:${s.ocjena_kvalitete}%"></span></div></div>` },
+  { k: "broj_filtara", t: "Investitori", left: true, r: invBadges },
   { k: "cijena_eur", t: "Cijena (EUR)", g: true, r: s => s.cijena_eur == null ? "–" : `<b>${fmt(s.cijena_eur)} €</b>` },
   { k: "cijena", t: "Izvorna cijena", r: s => s.cijena == null ? "–" : `${fmt(s.cijena)} <span class="muted">${esc(s.valuta || "")}</span>` },
   { k: "promjena_1d", t: "1 dan", r: s => pct(s.promjena_1d) },
@@ -411,10 +471,12 @@ const COLS = [
   { k: "tehnicka_preporuka", t: "Tehnički signal", r: s => signalTxt(s.tehnicka_preporuka) },
   { k: "pe", t: "P/E", g: true, r: s => fmt(s.pe, 1) },
   { k: "fwd_pe", t: "Fwd P/E", r: s => fmt(s.fwd_pe, 1) },
+  { k: "peg", t: "PEG", r: s => fmt(s.peg, 2) },
   { k: "pb", t: "P/B", r: s => fmt(s.pb, 1) },
   { k: "rast_prihoda", t: "Rast prihoda", r: s => pct(s.rast_prihoda) },
   { k: "neto_marza", t: "Neto marža", r: s => s.neto_marza == null ? "–" : `${fmt(s.neto_marza, 1)} %` },
   { k: "potencijal", t: "Potencijal", r: s => (s.broj_analiticara || 0) < 1 ? '<span class="muted">–</span>' : pct(s.potencijal) },
+  { k: "div_zadnja_eur", t: "Dividenda", left: true, r: divCell },
   { k: "div_prinos", t: "Div. prinos", r: s => s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %` },
   { k: "trzisna_kap_eur", t: "Tržišna kap. (EUR)", r: s => s.trzisna_kap_eur == null ? "–" : `${big(s.trzisna_kap_eur)} €` },
   { k: "volumen", t: "Volumen", g: true, r: s => big(s.volumen) },
@@ -430,7 +492,7 @@ function renderTable() {
   const rows = stocks
     .filter(s => !hidden.has(s.oznaka))
     .filter(s => marketFilter === "sve" || (marketFilter === "ZSE" ? s.burza === "ZSE" : marketFilter === "agent" ? s.odabrao_agent : s.burza !== "ZSE"))
-    .map(s => ({ ...s, rangX: rankBy === "ocjena" ? s.rang : s.rang_vrijednosti, poz52: s.min_52t != null && s.max_52t != null && s.cijena != null ? (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) : null }))
+    .map(s => ({ ...s, rangX: rankNum(s), poz52: s.min_52t != null && s.max_52t != null && s.cijena != null ? (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) : null }))
     .sort((a, b) => {
       const x = a[sortKey], y = b[sortKey];
       if (x == null && y == null) return 0;
@@ -628,7 +690,7 @@ function scoreCompare(el, s, key = "ocjena") {
   el.innerHTML = list.map(x => `
     <div style="display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:12px;${x.oznaka === s.oznaka ? "" : "opacity:.55"}">
       <a href="#/${esc(x.oznaka)}" style="text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${x.oznaka === s.oznaka ? "font-weight:700" : ""}">${esc(x.naziv)}</a>
-      <div class="score-bar ${key === "ocjena" ? "" : "val"}" style="width:100%;height:10px"><span style="width:${x[key]}%;${x.oznaka === s.oznaka ? "" : "background:#3a4457"}"></span></div>
+      <div class="score-bar ${key === "ocjena" ? "" : key === "ocjena_kvalitete" ? "kv" : "val"}" style="width:100%;height:10px"><span style="width:${x[key]}%;${x.oznaka === s.oznaka ? "" : "background:#3a4457"}"></span></div>
       <span style="text-align:right;font-weight:600">${fmt(x[key], 0)}</span>
     </div>`).join("");
 }
@@ -642,6 +704,7 @@ async function renderDetail(code) {
   const myNews = news.filter(n => n.oznaka === code);
   const tiles = [
     ["Momentum", fmt(s.ocjena, 0), s.rang ? `${s.rang}. od ${stocks.length} · kretanje cijene` : ""],
+    ["Kvaliteta", fmt(s.ocjena_kvalitete, 0), s.rang_kvalitete ? `${s.rang_kvalitete}. od ${stocks.filter(x => x.rang_kvalitete).length} · profitabilnost i snaga` : "premalo podataka"],
     ["Vrijednost", fmt(s.ocjena_vrijednosti, 0), s.rang_vrijednosti ? `${s.rang_vrijednosti}. od ${stocks.filter(x => x.rang_vrijednosti).length} · kvaliteta i cijena` : "premalo podataka"],
     ["Trend", trendTxt(s), "prema prosjecima 50 i 200 dana"],
     ["RSI", fmt(s.rsi, 0), s.rsi > 70 ? "pregrijano" : s.rsi < 30 ? "preprodano" : "neutralno"],
@@ -649,9 +712,11 @@ async function renderDetail(code) {
     ["P/E", fmt(s.pe, 1), "cijena / dobit"],
     ["P/B", fmt(s.pb, 1), "cijena / knjigovodstvena vrijednost"],
     ["P/E prema prognozi", fmt(s.fwd_pe, 1), "prema dobiti iduće godine"],
+    ["PEG", fmt(s.peg, 2), s.rast_za_peg == null ? "" : `uz rast dobiti ${fmt(s.rast_za_peg, 1)} %`],
     ["EPS", fmt(s.eps), `dobit po dionici${s.valuta ? ", " + s.valuta : ""}`],
     ["Ciljna cijena", s.ciljna_cijena == null ? "–" : `${fmt(s.ciljna_cijena)} ${esc(s.valuta || "")}`, s.potencijal == null ? "" : `${s.potencijal > 0 ? "+" : ""}${fmt(s.potencijal, 1)} % od današnje · ${s.broj_analiticara || 0} analit.`],
     ["Preporuka analitičara", recTxt(s.preporuka_analiticara), s.preporuka_analiticara == null ? "" : `${fmt(s.preporuka_analiticara, 2)} (1 = jaka kupnja, 5 = jaka prodaja)`],
+    ["Zadnja dividenda", !s.ima_dividendu ? "ne isplaćuje" : s.div_zadnja == null ? "da" : `${fmt(s.div_zadnja, 2)} ${s.valuta || ""}`, s.div_zadnja_datum ? `${fmtDate(s.div_zadnja_datum)}${s.div_zadnja_eur != null && s.valuta !== "EUR" ? " · " + fmt(s.div_zadnja_eur, 2) + " €" : ""}${s.div_isplata_godisnje ? " · " + s.div_isplata_godisnje + "× godišnje" : ""}` : ""],
     ["Dividendni prinos", s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %`, ""],
     ["Tržišna kap. (EUR)", s.trzisna_kap_eur == null ? big(s.trzisna_kap) : `${big(s.trzisna_kap_eur)} €`, s.valuta && s.valuta !== "EUR" ? `${big(s.trzisna_kap)} ${s.valuta}` : ""],
     ["Volatilnost (mj.)", s.volatilnost_m == null ? "–" : `${fmt(s.volatilnost_m)} %`, ""],
@@ -690,9 +755,14 @@ async function renderDetail(code) {
     <div class="grid2">
       <section><h2>Prinos po razdobljima</h2><div class="sub" style="margin-bottom:10px">Plavo rast, crveno pad</div><div class="chart" id="perf-chart"></div></section>
       <section><div class="section-head" style="margin-bottom:6px"><div><h2>Ocjena u odnosu na ostale</h2><div class="sub">Sve praćene dionice</div></div>
-        <div class="controls" id="cmp-by"><button data-k="ocjena" aria-pressed="true">Momentum</button><button data-k="ocjena_vrijednosti" aria-pressed="false">Vrijednost</button></div></div>
+        <div class="controls" id="cmp-by"><button data-k="ocjena" aria-pressed="true">Momentum</button><button data-k="ocjena_vrijednosti" aria-pressed="false">Vrijednost</button><button data-k="ocjena_kvalitete" aria-pressed="false">Kvaliteta</button></div></div>
         <div id="score-cmp"></div></section>
     </div>
+    <section>
+      <div class="section-head"><div><h2>Filtri poznatih investitora: ${s.broj_filtara ?? 0} od ${INV.length}</h2>
+        <div class="sub">Pojednostavljeni kriteriji iz knjiga i javnih izjava tih investitora. Služe kao provjera, a ne kao preporuka za kupnju.</div></div></div>
+      <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${invCards(s)}</div>
+    </section>
     <section>
       <div class="section-head"><div><h2>Ocjena vrijednosti: ${s.ocjena_vrijednosti == null ? "–" : fmt(s.ocjena_vrijednosti, 0) + " / 100"}</h2>
         <div class="sub">Svaki pokazatelj uspoređen je s ostalim praćenim dionicama (100 = najbolji). Prijeđi mišem preko naziva za objašnjenje.</div></div></div>
@@ -758,6 +828,8 @@ Promise.all([
   if (p) {
     stocks = p.dionice; spark = p.povijest || {};
     document.getElementById("updated").textContent = `Cijene ažurirane: ${when(p.azurirano)} · ${stocks.length} dionica`;
+    document.querySelector('#market-filter button[data-f="agent"]').hidden = !stocks.some(s => s.odabrao_agent);
+    stocks.filter(s => s.broj_filtara != null).sort((a, b) => b.broj_filtara - a.broj_filtara || (b.ocjena_kvalitete ?? 0) - (a.ocjena_kvalitete ?? 0)).forEach((s, i) => s.rang_filtara = i + 1);
     renderTable(); renderVisPanel(); renderNews(); updScroll();
     const sel = document.getElementById("news-filter");
     stocks.slice().sort((a, b) => a.naziv.localeCompare(b.naziv, "hr")).forEach(s => sel.add(new Option(s.naziv, s.oznaka)));
