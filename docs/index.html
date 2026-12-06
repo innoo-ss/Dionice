@@ -203,6 +203,19 @@
     background: #0d1017; color: var(--text); border: 1px solid #3a4457; border-radius: 8px;
     padding: 7px 10px; font-size: 12px; font-weight: 400; line-height: 1.4; box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: normal; text-align: left;
   }
+  .tabs { display: flex; gap: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; }
+  .tabs a { padding: 7px 16px; border-radius: 999px; color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .tabs a.on { background: rgba(57,135,229,.18); color: var(--text); box-shadow: inset 0 0 0 1px rgba(57,135,229,.6); }
+  .inv-full { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-top: 14px; }
+  .inv-full h3 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .inv-full h3 .inv b { font-size: 12px; min-width: 28px; height: 24px; }
+  .inv-full .who { color: var(--text-2); font-size: 13px; margin: 4px 0 10px; }
+  .inv-full .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 10px; }
+  .inv-full h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+  .inv-full ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+  .inv-full blockquote { margin: 10px 0 0; padding: 8px 14px; border-left: 3px solid var(--violet); color: var(--text-2); font-style: italic; font-size: 13.5px; }
+  .inv-full .pass { margin-top: 12px; font-size: 13px; }
+  .inv-full .pass a { display: inline-block; margin: 3px 4px 0 0; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(10,172,35,.6); background: rgba(10,172,35,.12); color: var(--text); text-decoration: none; font-size: 12px; }
   footer { padding: 6px 20px 40px; color: var(--text-2); font-size: 12px; max-width: 1440px; margin: 0 auto; }
 </style>
 </head>
@@ -213,7 +226,7 @@
       <h1><a href="#" style="text-decoration:none"><span>Agent dionice</span></a></h1>
       <p class="sub" id="updated">Učitavam podatke…</p>
     </div>
-    <div class="sub" style="font-size:12px">Klikni dionicu za grafove i vijesti</div>
+    <nav class="tabs"><a href="#" id="tab-dionice">Dionice</a><a href="#/investitori" id="tab-inv">Investitori</a></nav>
   </header>
 </div></div>
 
@@ -760,7 +773,7 @@ async function renderDetail(code) {
     </div>
     <section>
       <div class="section-head"><div><h2>Filtri poznatih investitora: ${s.broj_filtara ?? 0} od ${INV.length}</h2>
-        <div class="sub">Pojednostavljeni kriteriji iz knjiga i javnih izjava tih investitora. Služe kao provjera, a ne kao preporuka za kupnju.</div></div></div>
+        <div class="sub">Pojednostavljeni kriteriji iz knjiga i javnih izjava tih investitora. Služe kao provjera, a ne kao preporuka za kupnju. <a href="#/investitori">Opširnije o svakom investitoru →</a></div></div></div>
       <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${invCards(s)}</div>
     </section>
     <section>
@@ -804,12 +817,100 @@ async function renderDetail(code) {
   window.onresize = () => { if (location.hash.startsWith("#/")) draw(cur); };
 }
 
+/* ---------- stranica Investitori ---------- */
+const INV_INFO = {
+  graham: {
+    tko: "1894–1976 · otac vrijednosnog ulaganja, Buffettov učitelj · knjige „Inteligentni investitor” i „Security Analysis”",
+    ideja: "Dionica je dio stvarne tvrtke, a tržište je raspoloženi „gospodin Tržište” koji ponekad nudi tvrtke daleko ispod njihove vrijednosti. Kupuj samo uz veliku „marginu sigurnosti”: kad je cijena toliko niska da i uz pogrešku u procjeni ne gubiš mnogo.",
+    gleda: ["Nizak P/E (cijena prema dobiti)", "Nizak P/B (cijena prema knjigovodstvenoj vrijednosti)", "Stabilna dobit kroz više godina i neprekinuta dividenda", "Jaka bilanca: malo duga, tekuća imovina veća od obveza"],
+    kriteriji: ["P/E veći od 0 i manji od 15", "P/E × P/B najviše 22,5 (tzv. Grahamov broj)", "Tvrtka isplaćuje dividendu"],
+    oprez: "Najbolje radi za zrele, stabilne tvrtke. Brzorastuće tehnološke tvrtke gotovo nikad ne prolaze, a jeftina dionica ponekad je jeftina s razlogom (tzv. „zamka vrijednosti”).",
+    citat: "Na kratki rok tržište je glasački stroj, a na dugi rok vaga.",
+  },
+  buffett: {
+    tko: "rođen 1930. · Berkshire Hathaway · najpoznatiji investitor na svijetu",
+    ideja: "Bolje je kupiti izvrsnu tvrtku po razumnoj cijeni nego osrednju tvrtku po izvrsnoj cijeni. Traži tvrtke s trajnom konkurentskom prednošću („opkopom”) koje godinama zarađuju visok povrat na uloženi kapital, i drži ih dugo.",
+    gleda: ["Visok i stabilan ROE (povrat na vlastiti kapital)", "Visoke marže koje pokazuju moć određivanja cijena", "Malo duga", "Stvaran novac (slobodni novčani tok), a ne samo računovodstvenu dobit", "Posao koji razumije i poštenu upravu"],
+    kriteriji: ["ROE iznad 15 %", "Neto marža iznad 10 %", "Dug / kapital ispod 0,5", "Pozitivan slobodni novčani tok"],
+    oprez: "Filtar mjeri samo kvalitetu, ne i cijenu. Tvrtka može proći, a dionica i dalje biti preskupa. Za cijenu gledaj ocjenu vrijednosti i P/E.",
+    citat: "Pravilo br. 1: nikad ne gubi novac. Pravilo br. 2: nikad ne zaboravi pravilo br. 1.",
+  },
+  lynch: {
+    tko: "rođen 1944. · vodio Fidelity Magellan fond 1977–1990 uz prosječno oko 29 % godišnje · knjiga „One Up on Wall Street”",
+    ideja: "Ulaži u ono što poznaješ i razumiješ. Traži tvrtke koje brzo rastu, ali za taj rast nisi preplatio: P/E ne bi smio biti veći od stope rasta dobiti.",
+    gleda: ["PEG = P/E podijeljen s godišnjim rastom dobiti u %", "Umjereni dug", "Priču koju možeš objasniti u dvije rečenice"],
+    kriteriji: ["PEG veći od 0 i manji od 1", "Dug / kapital ispod 1", "Rast za PEG je prosjek prošlog i očekivanog rasta EPS-a, ograničen na najviše 50 %"],
+    oprez: "Ovisi o procjeni rasta. Ako rast dobiti naglo uspori, nizak PEG brzo postane visok. Kod cikličkih tvrtki rast je često privremen.",
+    citat: "Iza svake dionice stoji tvrtka. Otkrij što ona radi.",
+  },
+  greenblatt: {
+    tko: "rođen 1957. · Gotham Capital · knjiga „The Little Book That Beats the Market”",
+    ideja: "„Čarobna formula”: kupuj dobre tvrtke (visok povrat na kapital) kad su jeftine (visok prinos zarade). Rangiraj sve dionice po oba mjerila i kupuj one koje su visoko na obje liste.",
+    gleda: ["Povrat na uloženi kapital (ROIC)", "Prinos zarade = EBIT / vrijednost poduzeća, tj. obrnuto od EV/EBITDA"],
+    kriteriji: ["U gornjoj trećini praćenih dionica po povratu na uloženi kapital", "U gornjoj trećini praćenih dionica po prinosu zarade (100 / EV/EBITDA)"],
+    oprez: "Original se primjenjuje na tisuće dionica i drži košaricu od 20–30 dionica godinu dana. Mi uspoređujemo samo dionice koje pratimo, pa je to tek gruba provjera. Banke i osiguravatelji se ne mogu dobro mjeriti ovom formulom.",
+    citat: "Kupuj dobre tvrtke po povoljnim cijenama. To je sve.",
+  },
+  oneil: {
+    tko: "1933–2023 · osnivač Investor's Business Daily · metoda CAN SLIM · knjiga „How to Make Money in Stocks”",
+    ideja: "Kupuj vodeće dionice koje već snažno rastu, i po cijeni i po dobiti. Najveći dobitnici u povijesti prije velikog skoka obično su bili blizu svojih maksimuma, a ne na dnu. Gubitke reži brzo (oko 7–8 %).",
+    gleda: ["Snažan rast dobiti (EPS) u zadnjem kvartalu i godini", "Cijenu iznad dugoročnog prosjeka, blizu godišnjeg vrha", "Snagu dionice u odnosu na tržište", "Smjer cijelog tržišta"],
+    kriteriji: ["Cijena iznad prosjeka zadnjih 200 dana", "Rast EPS-a iznad 25 % godišnje", "Najviše 15 % ispod 52-tjednog vrha"],
+    oprez: "Ovo je strategija trgovca: traži disciplinu i brzu prodaju kad se trend okrene. Kod pada cijelog tržišta gotovo ništa ne prolazi.",
+    citat: "Kupuj dionice koje rastu, a ne one koje padaju jer izgledaju jeftino.",
+  },
+  templeton: {
+    tko: "1912–2008 · Templeton Growth Fund · pionir globalnog ulaganja",
+    ideja: "Kupuj u trenutku „najvećeg pesimizma”, kada svi prodaju. Traži kvalitetne tvrtke koje su pale zbog straha, a ne zbog trajno pokvarenog posla.",
+    gleda: ["Velik pad cijene od vrha", "Kvalitetu tvrtke koja će preživjeti krizu", "Nisku cijenu prema dobiti", "Prilike po cijelom svijetu, ne samo doma"],
+    kriteriji: ["Cijena barem 30 % ispod 52-tjednog vrha", "Ocjena kvalitete 60 ili više", "P/E manji od 20"],
+    oprez: "Pad može trajati dulje nego što očekuješ („ne hvataj nož koji pada”). Kupnja u pesimizmu traži strpljenje i ulaganje u više navrata.",
+    citat: "Bikovska tržišta rađaju se u pesimizmu, rastu u skepticizmu, sazrijevaju u optimizmu i umiru u euforiji.",
+  },
+};
+function renderInvestors() {
+  const v = document.getElementById("view-detail");
+  v.innerHTML = `<section>
+    <a class="btn" href="#">← Natrag na dionice</a>
+    <h2 style="margin-top:14px">Investitori i njihovi kriteriji</h2>
+    <div class="sub">Šest poznatih investitora, svaki s drugačijim pristupom. U tablici dionica stupac <b>Investitori</b> pokazuje oznaku svakog od njih: zelena znači da dionica prolazi sve uvjete, siva da ne prolazi, a isprekidana da nema dovoljno podataka. Uvjeti su pojednostavljeni i služe kao brza provjera, a ne kao preporuka za kupnju.</div>
+    ${INV.map(([k, l, n, phil]) => {
+      const i = INV_INFO[k], prolaze = stocks.filter(s => s.filtri && s.filtri[k]?.prolazi);
+      return `<div class="inv-full" id="inv-${k}">
+        <h3><span class="inv"><b class="da">${l}</b></span>${n}</h3>
+        <div class="who">${i.tko}</div>
+        <div><b>${phil}</b> ${i.ideja}</div>
+        <div class="cols">
+          <div><h4>Što gleda</h4><ul>${i.gleda.map(x => `<li>${x}</li>`).join("")}</ul></div>
+          <div><h4>Naš filtar (svi uvjeti moraju vrijediti)</h4><ul>${i.kriteriji.map(x => `<li>${x}</li>`).join("")}</ul></div>
+          <div><h4>Na što paziti</h4><div style="font-size:13.5px;line-height:1.55">${i.oprez}</div></div>
+        </div>
+        <blockquote>„${i.citat.replace(/^„|”$/g, "")}”</blockquote>
+        <div class="pass"><span class="muted">Danas prolaze: </span>${prolaze.length ? prolaze.map(s => `<a href="#/${encodeURIComponent(s.oznaka)}">${esc(s.naziv)}</a>`).join("") : '<span class="muted">nijedna praćena dionica</span>'}</div>
+      </div>`;
+    }).join("")}
+    <div class="inv-full">
+      <h3>Pojmovi</h3>
+      <div class="cols">
+        <div><ul><li><b>P/E</b>: cijena dionice podijeljena s dobiti po dionici. Koliko godina dobiti plaćaš.</li><li><b>P/B</b>: cijena prema knjigovodstvenoj vrijednosti (imovina minus dugovi).</li><li><b>PEG</b>: P/E podijeljen s rastom dobiti. Ispod 1 znači jeftino plaćen rast.</li></ul></div>
+        <div><ul><li><b>ROE</b>: dobit kao % vlastitog kapitala dioničara.</li><li><b>ROIC</b>: dobit kao % ukupno uloženog kapitala (vlastitog i posuđenog).</li><li><b>Slobodni novčani tok</b>: novac koji ostane nakon ulaganja u poslovanje.</li></ul></div>
+        <div><ul><li><b>Dug / kapital</b>: koliko duga tvrtka ima na svaki euro vlastitog kapitala.</li><li><b>EV/EBITDA</b>: vrijednost tvrtke s dugom prema operativnoj zaradi.</li><li><b>52-tjedni vrh</b>: najviša cijena u zadnjih godinu dana.</li></ul></div>
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ---------- usmjeravanje ---------- */
 function route() {
   const m = location.hash.match(/^#\/(.+)$/);
+  const inv = m && m[1] === "investitori";
   document.getElementById("view-list").hidden = !!m;
   document.getElementById("view-detail").hidden = !m;
-  if (m) renderDetail(decodeURIComponent(m[1]));
+  document.getElementById("tab-dionice").classList.toggle("on", !m);
+  document.getElementById("tab-inv").classList.toggle("on", !!inv);
+  if (inv) renderInvestors();
+  else if (m) renderDetail(decodeURIComponent(m[1]));
+  window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 
