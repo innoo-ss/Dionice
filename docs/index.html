@@ -67,6 +67,7 @@
   .m-ZSE i { background: var(--aqua); }
   .m-US i { background: var(--blue); }
   .m-EU i { background: var(--violet); }
+  .m-AS i { background: var(--magenta); }
   .pick { color: var(--text); border-color: rgba(210,142,5,.6); background: rgba(210,142,5,.14); }
   .pick::before { content: "★"; color: var(--yellow); }
 
@@ -210,7 +211,7 @@
     <p class="legend-note">
       <b>Momentum</b> uspoređuje praćene dionice međusobno po prinosu kroz 1 tjedan (10 %), 1 mjesec (20 %), 3 mjeseca (25 %), 6 mjeseci (20 %), 1 godinu (15 %) i trendu (10 %).
       <b>Vrijednost</b> ih uspoređuje po vrednovanju (35 %: P/E, P/E prema prognozi, P/S, P/B, EV/EBITDA), rastu (25 %: prihodi i dobit, ostvareni i prognozirani), profitabilnosti (20 %: neto marža, ROE, slobodni novčani tok), financijskoj snazi (10 %: zaduženost, likvidnost) i prognozama analitičara (10 %: ciljna cijena, preporuka).
-      <b>★ Izbor agenta</b> su dionice koje je agent dodao jer su u odnosu na ostale imale ocjenu iznad 95.
+      <b>★ Izbor agenta</b> su dionice koje je agent dodao: pet po ocjeni momenta (iznad 95 u odnosu na prvotne dionice) i pet po ocjeni vrijednosti (najviše od 1500 pretraženih).
       <b>RSI</b> iznad 70 često znači pregrijanost, ispod 30 preprodanost. <b>Tehnički signal</b> je zbirni pokazatelj TradingViewa (−1 jaka prodaja, +1 jaka kupnja).
     </p>
   </section>
@@ -246,10 +247,10 @@ const big = v => {
 };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const signalTxt = v => v == null ? "–" : v >= 0.5 ? "jaka kupnja" : v >= 0.1 ? "kupnja" : v > -0.1 ? "neutralno" : v > -0.5 ? "prodaja" : "jaka prodaja";
-const region = b => b === "ZSE" ? "ZSE" : ["NASDAQ", "NYSE"].includes(b) ? "US" : "EU";
+const region = b => b === "ZSE" ? "ZSE" : ["NASDAQ", "NYSE"].includes(b) ? "US" : ["Seul", "Tokio"].includes(b) ? "AS" : "EU";
 const regionName = { ZSE: "Zagreb", US: "SAD", EU: "Europa" };
 const marketChip = s => `<span class="chip m-${region(s.burza)}"><i></i>${esc(s.burza)}</span>`;
-const pickChip = s => s.odabrao_agent ? '<span class="chip pick" title="Dodao agent">izbor agenta</span>' : "";
+const pickChip = s => s.odabrao_agent ? `<span class="chip pick" title="Dodao agent">izbor agenta${s.vrsta_odabira === "vrijednost" ? ": vrijednost" : s.vrsta_odabira === "momentum" ? ": momentum" : ""}</span>` : "";
 const when = iso => new Date(iso).toLocaleString("hr-HR", { dateStyle: "long", timeStyle: "short" });
 const dshort = d => new Date(d).toLocaleDateString("hr-HR", { day: "numeric", month: "short" });
 

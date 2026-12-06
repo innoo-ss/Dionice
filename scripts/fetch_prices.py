@@ -356,7 +356,8 @@ def main():
             rec = {"greska": "Podaci trenutno nisu dostupni"}
         rec.update({"naziv": s["naziv"], "oznaka": s["oznaka"], "burza": s["burza"],
                     "odabrao_agent": bool(s.get("odabrao_agent")),
-                    "opis": s.get("opis"), "razlog_odabira": s.get("razlog_odabira")})
+                    "opis": s.get("opis"), "razlog_odabira": s.get("razlog_odabira"),
+                    "vrsta_odabira": s.get("vrsta_odabira")})
         records.append(rec)
 
     records = rank(records)
