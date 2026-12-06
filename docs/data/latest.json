@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-06T12:26+00:00",
+ "azurirano": "2026-12-06T12:29+00:00",
  "dionice": [
   {
    "cijena": 262.71,
@@ -34,7 +34,10 @@
    "odabrao_agent": true,
    "trend": 100.0,
    "ocjena": 87.7,
-   "rang": 1
+   "rang": 1,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 243.22747893713543,
+   "trzisna_kap_eur": 34273547545.59763
   },
   {
    "cijena": 466.61,
@@ -69,7 +72,10 @@
    "odabrao_agent": true,
    "trend": 100.0,
    "ocjena": 86.4,
-   "rang": 2
+   "rang": 2,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 432.00629571335986,
+   "trzisna_kap_eur": 354677157646.51416
   },
   {
    "cijena": 4174,
@@ -104,7 +110,10 @@
    "odabrao_agent": true,
    "trend": 100.0,
    "ocjena": 86.1,
-   "rang": 3
+   "rang": 3,
+   "eur_tecaj": 0.1338132769533393,
+   "cijena_eur": 558.5366180032382,
+   "trzisna_kap_eur": 4833643276.085748
   },
   {
    "cijena": 70.1,
@@ -139,7 +148,10 @@
    "odabrao_agent": true,
    "trend": 100.0,
    "ocjena": 84.2,
-   "rang": 4
+   "rang": 4,
+   "eur_tecaj": 0.22476961114857272,
+   "cijena_eur": 15.756349741514946,
+   "trzisna_kap_eur": 3833007078.8956556
   },
   {
    "cijena": 384.01,
@@ -174,7 +186,10 @@
    "odabrao_agent": true,
    "trend": 100.0,
    "ocjena": 81.4,
-   "rang": 5
+   "rang": 5,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 355.53189519488933,
+   "trzisna_kap_eur": 126539768556.61514
   },
   {
    "cijena": 324.61,
@@ -209,7 +224,10 @@
    "odabrao_agent": false,
    "trend": 100.0,
    "ocjena": 63.3,
-   "rang": 6
+   "rang": 6,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 300.5369873159893,
+   "trzisna_kap_eur": 61370823096.00963
   },
   {
    "cijena": 126,
@@ -244,7 +262,10 @@
    "odabrao_agent": false,
    "trend": null,
    "ocjena": 62.5,
-   "rang": 7
+   "rang": 7,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 116.65586519766687,
+   "trzisna_kap_eur": 1559297220416.6277
   },
   {
    "cijena": 1180,
@@ -279,7 +300,10 @@
    "odabrao_agent": false,
    "trend": 100.0,
    "ocjena": 57.0,
-   "rang": 8
+   "rang": 8,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 1180.0,
+   "trzisna_kap_eur": 3248726037.1071997
   },
   {
    "cijena": 110,
@@ -314,7 +338,10 @@
    "odabrao_agent": false,
    "trend": 66.66666666666666,
    "ocjena": 46.8,
-   "rang": 9
+   "rang": 9,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 110.0,
+   "trzisna_kap_eur": 2517573260.7999997
   },
   {
    "cijena": 177.92,
@@ -349,7 +376,10 @@
    "odabrao_agent": false,
    "trend": 66.66666666666666,
    "ocjena": 43.7,
-   "rang": 10
+   "rang": 10,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 164.72548838070546,
+   "trzisna_kap_eur": 396905619077.8631
   },
   {
    "cijena": 55,
@@ -384,7 +414,10 @@
    "odabrao_agent": false,
    "trend": 100.0,
    "ocjena": 43.6,
-   "rang": 11
+   "rang": 11,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 55.0,
+   "trzisna_kap_eur": 793003061.0112
   },
   {
    "cijena": 14.6,
@@ -419,7 +452,10 @@
    "odabrao_agent": false,
    "trend": 66.66666666666666,
    "ocjena": 30.2,
-   "rang": 12
+   "rang": 12,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 14.6,
+   "trzisna_kap_eur": 651333679.3599999
   },
   {
    "cijena": 22.6,
@@ -454,7 +490,10 @@
    "odabrao_agent": false,
    "trend": 33.33333333333333,
    "ocjena": 27.4,
-   "rang": 13
+   "rang": 13,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 22.6,
+   "trzisna_kap_eur": 7824947393.286399
   },
   {
    "cijena": 28.2,
@@ -489,7 +528,10 @@
    "odabrao_agent": false,
    "trend": 0.0,
    "ocjena": 23.2,
-   "rang": 14
+   "rang": 14,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 28.2,
+   "trzisna_kap_eur": 536754347.66719997
   },
   {
    "cijena": 144,
@@ -524,7 +566,10 @@
    "odabrao_agent": false,
    "trend": 0.0,
    "ocjena": 20.1,
-   "rang": 15
+   "rang": 15,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 144.0,
+   "trzisna_kap_eur": 1092446812.6207998
   },
   {
    "cijena": 37.48,
@@ -559,7 +604,10 @@
    "odabrao_agent": false,
    "trend": 0.0,
    "ocjena": 5.7,
-   "rang": 16
+   "rang": 16,
+   "eur_tecaj": 1.0,
+   "cijena_eur": 37.48,
+   "trzisna_kap_eur": 39034543515.967995
   },
   {
    "cijena": 138.81,
@@ -594,7 +642,10 @@
    "odabrao_agent": false,
    "trend": 0.0,
    "ocjena": 1.9,
-   "rang": 17
+   "rang": 17,
+   "eur_tecaj": 0.9258401999814831,
+   "cijena_eur": 128.5158781594297,
+   "trzisna_kap_eur": 3097232609167.67
   }
  ],
  "povijest": {
@@ -3944,5 +3995,36 @@
     70.1
    ]
   ]
+ },
+ "tecaji_ecb": {
+  "USD": 1.0801,
+  "JPY": 173.95,
+  "CZK": 24.398,
+  "DKK": 7.4731,
+  "GBP": 0.83413,
+  "HUF": 369.65,
+  "PLN": 4.449,
+  "RON": 5.3496,
+  "SEK": 11.236,
+  "CHF": 0.9223,
+  "ISK": 137.0,
+  "NOK": 10.7485,
+  "TRY": 55.082,
+  "AUD": 1.6444,
+  "BRL": 6.1604,
+  "CAD": 1.5412,
+  "CNY": 7.2049,
+  "HKD": 8.4613,
+  "IDR": 19880.54,
+  "ILS": 3.5488,
+  "INR": 100.427,
+  "KRW": 1425.57,
+  "MXN": 21.3902,
+  "MYR": 4.5235,
+  "NZD": 2.0117,
+  "PHP": 69.213,
+  "SGD": 1.4002,
+  "THB": 36.783,
+  "ZAR": 18.889
  }
 }
