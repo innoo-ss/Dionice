@@ -457,7 +457,7 @@ function divCell(s) {
   if (s.div_zadnja == null) return "da";
   const eur = s.div_zadnja_eur != null ? `${fmt(s.div_zadnja_eur, 2)} €` : "";
   const izv = s.valuta && s.valuta !== "EUR" ? `${fmt(s.div_zadnja, 2)} ${s.valuta}` : "";
-  const tip = [izv, s.div_zadnja_datum ? "datum: " + fmtDate(s.div_zadnja_datum) : "", s.div_isplata_godisnje ? `${s.div_isplata_godisnje}× godišnje` : ""].filter(Boolean).join(" · ");
+  const tip = [izv, s.div_zadnja_datum ? "bez prava na dividendu od " + fmtDate(s.div_zadnja_datum) : "", s.div_isplata_godisnje ? `${s.div_isplata_godisnje}× godišnje` : ""].filter(Boolean).join(" · ");
   return `<span data-tip="${esc(tip)}">da · ${eur || izv}<span class="muted" style="font-size:11px"> ${fmtDate(s.div_zadnja_datum)}</span></span>`;
 }
 
@@ -729,7 +729,7 @@ async function renderDetail(code) {
     ["EPS", fmt(s.eps), `dobit po dionici${s.valuta ? ", " + s.valuta : ""}`],
     ["Ciljna cijena", s.ciljna_cijena == null ? "–" : `${fmt(s.ciljna_cijena)} ${esc(s.valuta || "")}`, s.potencijal == null ? "" : `${s.potencijal > 0 ? "+" : ""}${fmt(s.potencijal, 1)} % od današnje · ${s.broj_analiticara || 0} analit.`],
     ["Preporuka analitičara", recTxt(s.preporuka_analiticara), s.preporuka_analiticara == null ? "" : `${fmt(s.preporuka_analiticara, 2)} (1 = jaka kupnja, 5 = jaka prodaja)`],
-    ["Zadnja dividenda", !s.ima_dividendu ? "ne isplaćuje" : s.div_zadnja_eur != null ? `${fmt(s.div_zadnja_eur, 2)} €` : s.div_zadnja == null ? "da" : `${fmt(s.div_zadnja, 2)} ${s.valuta || ""}`, [fmtDate(s.div_zadnja_datum), s.div_isplata_godisnje ? s.div_isplata_godisnje + "× godišnje" : ""].filter(Boolean).join(" · ")],
+    ["Zadnja dividenda", !s.ima_dividendu ? "ne isplaćuje" : s.div_zadnja_eur != null ? `${fmt(s.div_zadnja_eur, 2)} €` : s.div_zadnja == null ? "da" : `${fmt(s.div_zadnja, 2)} ${s.valuta || ""}`, [s.div_zadnja_datum ? "bez prava od " + fmtDate(s.div_zadnja_datum) : "", s.div_isplata_godisnje ? s.div_isplata_godisnje + "× godišnje" : ""].filter(Boolean).join(" · ")],
     ["Dividendni prinos", s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %`, ""],
     ["Tržišna kap. (EUR)", s.trzisna_kap_eur == null ? big(s.trzisna_kap) : `${big(s.trzisna_kap_eur)} €`, s.valuta && s.valuta !== "EUR" ? `${big(s.trzisna_kap)} ${s.valuta}` : ""],
     ["Volatilnost (mj.)", s.volatilnost_m == null ? "–" : `${fmt(s.volatilnost_m)} %`, ""],
