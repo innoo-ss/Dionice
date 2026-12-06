@@ -1,0 +1,38 @@
+{
+  "_napomena": "Popis praćenih dionica. 'tv' je oznaka na TradingViewu (BURZA:OZNAKA), 'yahoo' je rezervni izvor za strane dionice. 'vijesti' su pojmovi za pretragu vijesti.",
+  "dionice": [
+    {"naziv": "Adris grupa (povlaštena)", "oznaka": "ADRS2", "burza": "ZSE", "tv": "ZSE:ADRS2", "yahoo": null,
+     "vijesti": {"hr": ["Adris grupa", "Adris dionica"], "en": []}},
+    {"naziv": "Končar - Elektroindustrija", "oznaka": "KOEI", "burza": "ZSE", "tv": "ZSE:KOEI", "yahoo": null,
+     "vijesti": {"hr": ["Končar elektroindustrija", "Končar dionica"], "en": ["Koncar Croatia"]}},
+    {"naziv": "Dalekovod", "oznaka": "DLKV", "burza": "ZSE", "tv": "ZSE:DLKV", "yahoo": null,
+     "vijesti": {"hr": ["Dalekovod"], "en": []}},
+    {"naziv": "Atlantic Grupa", "oznaka": "ATGR", "burza": "ZSE", "tv": "ZSE:ATGR", "yahoo": null,
+     "vijesti": {"hr": ["Atlantic Grupa"], "en": []}},
+    {"naziv": "Podravka", "oznaka": "PODR", "burza": "ZSE", "tv": "ZSE:PODR", "yahoo": null,
+     "vijesti": {"hr": ["Podravka"], "en": []}},
+    {"naziv": "Zagrebačka banka", "oznaka": "ZABA", "burza": "ZSE", "tv": "ZSE:ZABA", "yahoo": null,
+     "vijesti": {"hr": ["Zagrebačka banka", "Zaba"], "en": []}},
+    {"naziv": "Bosqar Invest", "oznaka": "BSQR", "burza": "ZSE", "tv": "ZSE:BSQR", "yahoo": null,
+     "vijesti": {"hr": ["Bosqar"], "en": []}},
+    {"naziv": "NVIDIA", "oznaka": "NVDA", "burza": "NASDAQ", "tv": "NASDAQ:NVDA", "yahoo": "NVDA",
+     "vijesti": {"hr": [], "en": ["NVIDIA stock", "Nvidia"]}},
+    {"naziv": "Palantir", "oznaka": "PLTR", "burza": "NASDAQ", "tv": "NASDAQ:PLTR", "yahoo": "PLTR",
+     "vijesti": {"hr": [], "en": ["Palantir stock", "Palantir"]}},
+    {"naziv": "Anthropic", "oznaka": "ANT", "burza": "NASDAQ", "tv": "NASDAQ:ANT", "yahoo": "ANT",
+     "vijesti": {"hr": [], "en": ["Anthropic stock", "Anthropic"]}},
+    {"naziv": "Cheniere Energy", "oznaka": "LNG", "burza": "NYSE", "tv": "AMEX:LNG", "yahoo": "LNG",
+     "vijesti": {"hr": [], "en": ["Cheniere Energy"]}},
+    {"naziv": "Mercedes-Benz Group", "oznaka": "MBG", "burza": "XETRA", "tv": "XETR:MBG", "yahoo": "MBG.DE",
+     "vijesti": {"hr": [], "en": ["Mercedes-Benz Group", "Mercedes-Benz stock"]}}
+  ],
+  "rangiranje": {
+    "_opis": "Težine za ukupnu ocjenu (0-100). Svaki pokazatelj se pretvara u percentil među praćenim dionicama.",
+    "tezine": {"perf_1t": 0.10, "perf_1m": 0.20, "perf_3m": 0.25, "perf_6m": 0.20, "perf_1g": 0.15, "trend": 0.10}
+  },
+  "vijesti": {
+    "max_starost_sati": 36,
+    "max_po_upitu": 15,
+    "claude_model": "claude-opus-5-5"
+  }
+}
