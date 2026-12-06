@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-06T17:35+00:00",
+ "azurirano": "2026-12-06T22:11+00:00",
  "dionice": [
   {
    "cijena": 324.61,
@@ -476,11 +476,11 @@
    "bruto_marza": 23.2992211084278,
    "roa": 11.5349549879407,
    "roic": 26.3905273622107,
-   "div_zadnja_iznos": 4.210943431163781,
+   "div_zadnja_iznos": 4.01,
    "div_zadnja_datum": "2026-06-25",
    "div_zadnja_isplata": 1783684740,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 4.349634293121007,
+   "div_po_dionici_god": 4.142161876212308,
    "izvor": "TradingView",
    "naziv": "Končar - Elektroindustrija",
    "oznaka": "KOEI",
@@ -639,9 +639,9 @@
     }
    },
    "broj_filtara": 3,
-   "div_zadnja": 4.210943431163781,
+   "div_zadnja": 4.01,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 4.210943431163781,
+   "div_zadnja_eur": 4.01,
    "ima_dividendu": true
   },
   {
@@ -691,11 +691,11 @@
    "bruto_marza": null,
    "roa": 2.74154035549504,
    "roic": 4.88769604515285,
-   "div_zadnja_iznos": 3.322809993024627,
+   "div_zadnja_iznos": 3.1,
    "div_zadnja_datum": "2026-06-17",
    "div_zadnja_isplata": 1783425540,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 3.3927147486343854,
+   "div_po_dionici_god": 3.161479768786127,
    "izvor": "TradingView",
    "naziv": "Adris grupa (povlaštena)",
    "oznaka": "ADRS2",
@@ -855,9 +855,9 @@
     }
    },
    "broj_filtara": 0,
-   "div_zadnja": 3.322809993024627,
+   "div_zadnja": 3.1,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 3.322809993024627,
+   "div_zadnja_eur": 3.1,
    "ima_dividendu": true
   },
   {
@@ -1119,11 +1119,11 @@
    "bruto_marza": 17.0855324835623,
    "roa": 4.03268314903811,
    "roic": 6.24454802764317,
-   "div_zadnja_iznos": 1.842287751134154,
+   "div_zadnja_iznos": 1.75,
    "div_zadnja_datum": "2026-06-25",
    "div_zadnja_isplata": 1782993540,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 1.9029650032404406,
+   "div_po_dionici_god": 1.8121958208428846,
    "izvor": "TradingView",
    "naziv": "Atlantic Grupa",
    "oznaka": "ATGR",
@@ -1283,9 +1283,9 @@
     }
    },
    "broj_filtara": 2,
-   "div_zadnja": 1.842287751134154,
+   "div_zadnja": 1.75,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 1.842287751134154,
+   "div_zadnja_eur": 1.75,
    "ima_dividendu": true
   },
   {
@@ -1335,11 +1335,11 @@
    "bruto_marza": 18.742627849811,
    "roa": 9.37201683832032,
    "roic": 19.4247055913127,
-   "div_zadnja_iznos": 0.11640079516438293,
+   "div_zadnja_iznos": 0.11,
    "div_zadnja_datum": "2026-07-09",
    "div_zadnja_isplata": 1786363140,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 0.1196149430608277,
+   "div_po_dionici_god": 0.11298303454306953,
    "izvor": "TradingView",
    "naziv": "Dalekovod",
    "oznaka": "DLKV",
@@ -1494,9 +1494,9 @@
     }
    },
    "broj_filtara": 1,
-   "div_zadnja": 0.11640079516438293,
+   "div_zadnja": 0.11,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 0.11640079516438293,
+   "div_zadnja_eur": 0.11,
    "ima_dividendu": true
   },
   {
@@ -1546,11 +1546,11 @@
    "bruto_marza": null,
    "roa": 2.10398686366255,
    "roic": 9.59044075711591,
-   "div_zadnja_iznos": 1.387170147583557,
+   "div_zadnja_iznos": 1.27,
    "div_zadnja_datum": "2026-04-15",
    "div_zadnja_isplata": 1777463940,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 1.3810088880659197,
+   "div_po_dionici_god": 1.2662374363327675,
    "izvor": "TradingView",
    "naziv": "Zagrebačka banka",
    "oznaka": "ZABA",
@@ -1705,9 +1705,9 @@
     }
    },
    "broj_filtara": 0,
-   "div_zadnja": 1.387170147583557,
+   "div_zadnja": 1.27,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 1.387170147583557,
+   "div_zadnja_eur": 1.27,
    "ima_dividendu": true
   },
   {
@@ -1757,11 +1757,11 @@
    "bruto_marza": 8.08068825393028,
    "roa": 0.0504190988640413,
    "roic": 0.0934354833067463,
-   "div_zadnja_iznos": 0.18339885411578558,
+   "div_zadnja_iznos": 0.17,
    "div_zadnja_datum": "2026-08-27",
    "div_zadnja_isplata": 1788436740,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 0.1848594574576428,
+   "div_po_dionici_god": 0.17146131386861313,
    "izvor": "TradingView",
    "naziv": "Bosqar Invest",
    "oznaka": "BSQR",
@@ -1916,9 +1916,9 @@
     }
    },
    "broj_filtara": 0,
-   "div_zadnja": 0.18339885411578558,
+   "div_zadnja": 0.17,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 0.18339885411578558,
+   "div_zadnja_eur": 0.17,
    "ima_dividendu": true
   },
   {
@@ -1968,11 +1968,11 @@
    "bruto_marza": 10.1826819721349,
    "roa": 6.90431614210041,
    "roic": 9.56477680481085,
-   "div_zadnja_iznos": 3.3839830174150545,
+   "div_zadnja_iznos": 3.2,
    "div_zadnja_datum": "2026-06-29",
    "div_zadnja_isplata": 1783684740,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 3.4797074344968055,
+   "div_po_dionici_god": 3.295135893389444,
    "izvor": "TradingView",
    "naziv": "Podravka",
    "oznaka": "PODR",
@@ -2131,9 +2131,9 @@
     }
    },
    "broj_filtara": 0,
-   "div_zadnja": 3.3839830174150545,
+   "div_zadnja": 3.2,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 3.3839830174150545,
+   "div_zadnja_eur": 3.2,
    "ima_dividendu": true
   },
   {
@@ -2183,11 +2183,11 @@
    "bruto_marza": 17.3266901468946,
    "roa": 2.09893823241759,
    "roic": 3.46298037902114,
-   "div_zadnja_iznos": 3.8112767336357747,
+   "div_zadnja_iznos": 4.116560000000001,
    "div_zadnja_datum": "2026-04-17",
    "div_zadnja_isplata": 1776772740,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 3.805930006480881,
+   "div_po_dionici_god": 4.110785,
    "izvor": "TradingView",
    "naziv": "Mercedes-Benz Group",
    "oznaka": "MBG",
