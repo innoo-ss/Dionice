@@ -50,7 +50,35 @@ TV_FIELDS = {
     "Recommend.All": "tehnicka_preporuka",
     "sector": "sektor",
     "fundamental_currency_code": "valuta_fundamenta",
+    # vrijednost i kvaliteta
+    "price_sales_current": "ps",
+    "enterprise_value_ebitda_ttm": "ev_ebitda",
+    "earnings_per_share_diluted_ttm": "eps_razrijedjeni",
+    "earnings_per_share_forecast_next_fy": "eps_prognoza",
+    "total_revenue_ttm": "prihodi",
+    "revenue_forecast_next_fy": "prihodi_prognoza",
+    "total_revenue_yoy_growth_ttm": "rast_prihoda",
+    "earnings_per_share_diluted_yoy_growth_ttm": "rast_eps",
+    "net_margin_ttm": "neto_marza",
+    "return_on_equity_fq": "roe",
+    "free_cash_flow_margin_ttm": "fcf_marza",
+    "debt_to_equity_fq": "dug_kapital",
+    "current_ratio_fq": "tekuca_likvidnost",
+    "price_target_1y": "ciljna_cijena",
+    "price_target_1y_delta": "potencijal",
+    "recommendation_mark": "preporuka_analiticara",
+    "recommendation_total": "broj_analiticara",
 }
+
+# Ocjena vrijednosti: skupine pokazatelja, težine i smjer (+1 = više je bolje, -1 = manje je bolje)
+VRIJEDNOST = {
+    "vrednovanje": (0.35, [("pe_eff", -1), ("fwd_pe_eff", -1), ("ps", -1), ("pb_eff", -1), ("ev_ebitda_eff", -1)]),
+    "rast": (0.25, [("rast_prihoda", 1), ("rast_eps", 1), ("rast_prihoda_prognoza", 1), ("rast_eps_prognoza", 1)]),
+    "profitabilnost": (0.20, [("neto_marza", 1), ("roe", 1), ("fcf_marza", 1)]),
+    "fin_snaga": (0.10, [("dug_kapital", -1), ("tekuca_likvidnost", 1)]),
+    "analiticari": (0.10, [("potencijal", 1), ("preporuka_eff", -1)]),
+}
+LOSE = 1e9  # vrijednost za "najgore moguće" (npr. negativna zarada kod P/E)
 
 
 def clean(v):
@@ -235,6 +263,59 @@ def rank(records):
     return records
 
 
+def value_inputs(r, tec):
+    """Pripremi izvedene pokazatelje za ocjenu vrijednosti."""
+    eps = r.get("eps_razrijedjeni") if r.get("eps_razrijedjeni") is not None else r.get("eps")
+    neg_earn = eps is not None and eps < 0
+    pe = r.get("pe")
+    r["pe_eff"] = pe if pe and pe > 0 else (LOSE if neg_earn else None)
+    # P/E prema prognozi dobiti za iduću poslovnu godinu (EPS prognoza je u valuti izvještaja)
+    fwd, fval, val = r.get("eps_prognoza"), r.get("valuta_fundamenta_izvorna") or r.get("valuta"), r.get("valuta")
+    fwd_local = fwd / tec[fval] * tec[val] if fwd is not None and fval in tec and val in tec else None
+    r["eps_prognoza_lokalno"] = fwd_local
+    if fwd_local is not None and r.get("cijena"):
+        r["fwd_pe"] = r["cijena"] / fwd_local if fwd_local > 0 else None
+        r["fwd_pe_eff"] = r["fwd_pe"] if fwd_local > 0 else LOSE
+    pb = r.get("pb")
+    r["pb_eff"] = pb if pb is not None and pb > 0 else (LOSE if pb is not None else None)
+    ev = r.get("ev_ebitda")
+    r["ev_ebitda_eff"] = ev if ev is not None and ev > 0 else (LOSE if ev is not None else None)
+    if r.get("prihodi_prognoza") and r.get("prihodi"):
+        r["rast_prihoda_prognoza"] = (r["prihodi_prognoza"] / r["prihodi"] - 1) * 100
+    if fwd_local is not None and eps not in (None, 0):
+        r["rast_eps_prognoza"] = (fwd_local - eps) / abs(eps) * 100
+    # preporuka analitičara: 1 = jaka kupnja ... 5 = jaka prodaja; manje od 3 analitičara = premalo pouzdano
+    n = r.get("broj_analiticara") or 0
+    r["preporuka_eff"] = r.get("preporuka_analiticara") if n >= 3 else None
+    if n < 3:
+        r["potencijal_eff_napomena"] = "premalo analitičara" if n else None
+
+
+def rank_value(records):
+    total_w = sum(w for w, _ in VRIJEDNOST.values())
+    for grupa, (w, metrike) in VRIJEDNOST.items():
+        for key, smjer in metrike:
+            vals = [(r.get(key) * smjer) if r.get(key) is not None else None for r in records]
+            pct = percentile_ranks(vals)
+            for r, p in zip(records, pct):
+                r.setdefault("_pv", {}).setdefault(grupa, []).append(p)
+    for r in records:
+        skupine, num, den = {}, 0.0, 0.0
+        for grupa, (w, _) in VRIJEDNOST.items():
+            ps = [p for p in r["_pv"][grupa] if p is not None]
+            if ps:
+                skupine[grupa] = round(sum(ps) / len(ps), 1)
+                num += w * skupine[grupa]
+                den += w
+        r["vrijednost_skupine"] = skupine
+        # ocjena se daje samo ako postoje barem 3 od 5 skupina i vrednovanje
+        r["ocjena_vrijednosti"] = round(num / den, 1) if len(skupine) >= 3 and "vrednovanje" in skupine else None
+        del r["_pv"]
+    order = sorted([r for r in records if r["ocjena_vrijednosti"] is not None], key=lambda r: -r["ocjena_vrijednosti"])
+    for i, r in enumerate(order, 1):
+        r["rang_vrijednosti"] = i
+
+
 def init_db(con):
     con.execute(
         """CREATE TABLE IF NOT EXISTS cijene (
@@ -290,13 +371,16 @@ def main():
         # Fundamentalni podaci (tržišna kap., EPS) na TradingViewu mogu biti u valuti izvještaja (npr. USD),
         # pa ih preračunavamo u valutu trgovanja i u eure.
         fval = r.get("valuta_fundamenta") or val
+        r["valuta_fundamenta_izvorna"] = fval
         tec = dict(tecaji, EUR=1.0)
         if fval and val and fval != val and fval in tec and val in tec:
-            for key in ("trzisna_kap", "eps"):
+            for key in ("trzisna_kap", "eps", "eps_razrijedjeni"):
                 if r.get(key) is not None:
                     r[key] = r[key] / tec[fval] * tec[val]
             r["valuta_fundamenta"] = val
         r["trzisna_kap_eur"] = r["trzisna_kap"] * k if k and r.get("trzisna_kap") is not None else None
+        value_inputs(r, tec)
+    rank_value(records)
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
