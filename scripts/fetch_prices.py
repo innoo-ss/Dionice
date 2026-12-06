@@ -286,9 +286,16 @@ def main():
         k = 1.0 if val == "EUR" else (1 / tecaji[val] if val in tecaji else None)
         r["eur_tecaj"] = k
         r["cijena_eur"] = r["cijena"] * k if k and r.get("cijena") is not None else None
+        # Fundamentalni podaci (tržišna kap., EPS) na TradingViewu mogu biti u valuti izvještaja (npr. USD),
+        # pa ih preračunavamo u valutu trgovanja i u eure.
         fval = r.get("valuta_fundamenta") or val
-        kf = 1.0 if fval == "EUR" else (1 / tecaji[fval] if fval in tecaji else None)
-        r["trzisna_kap_eur"] = r["trzisna_kap"] * kf if kf and r.get("trzisna_kap") is not None else None
+        tec = dict(tecaji, EUR=1.0)
+        if fval and val and fval != val and fval in tec and val in tec:
+            for key in ("trzisna_kap", "eps"):
+                if r.get(key) is not None:
+                    r[key] = r[key] / tec[fval] * tec[val]
+            r["valuta_fundamenta"] = val
+        r["trzisna_kap_eur"] = r["trzisna_kap"] * k if k and r.get("trzisna_kap") is not None else None
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
