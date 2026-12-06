@@ -268,6 +268,12 @@ def dividend_info(r, yahoo=None, tecaji=None):
         if izracun is None:  # rezerva: današnji tečaj
             t = dict(tecaji or {}, EUR=1.0)
             izracun = r["div_zadnja_iznos"] / t[fval] * t[val] if fval in t and val in t else None
+        # TradingView prinos računa iz godišnje dividende u valuti trgovanja, pa za dionice s jednom
+        # isplatom godišnje (većina ZSE-a) daje točan iznos bez tečajnih razlika.
+        if izracun and r.get("div_prinos") and r.get("cijena"):
+            iz_prinosa = r["div_prinos"] * r["cijena"] / 100
+            if abs(iz_prinosa / izracun - 1) < 0.05:
+                izracun = iz_prinosa
         faktor = izracun / r["div_zadnja_iznos"] if izracun is not None else None
         r["div_zadnja_iznos"] = round(izracun, 2) if izracun is not None else None
         if r.get("div_po_dionici_god"):
