@@ -8,7 +8,7 @@ import json
 import math
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 DB_PATH = ROOT / "data" / "dionice.db"
 OUT_PATH = ROOT / "docs" / "data" / "latest.json"
+HIST_DIR = ROOT / "docs" / "data" / "povijest"
 
 TV_URL = "https://scanner.tradingview.com/global/scan"
 HEADERS = {"User-Agent": "Mozilla/5.0 (dionice-agent)", "Content-Type": "application/json"}
@@ -137,6 +138,24 @@ def fetch_yahoo(symbol):
     }
 
 
+def yahoo_history(symbol):
+    import yfinance as yf
+
+    hist = yf.Ticker(symbol).history(period="1y", interval="1d", auto_adjust=False)
+    if hist.empty:
+        return None
+    return [[i.strftime("%Y-%m-%d"), round(float(c), 4), int(v) if v == v else None]
+            for i, c, v in zip(hist.index, hist["Close"], hist["Volume"]) if c == c]
+
+
+def trading_date(now):
+    """Datum zadnjeg trgovinskog dana na koji se odnose cijene (jutarnje pokretanje = prethodni dan)."""
+    d = now - timedelta(days=1) if now.hour < 12 else now
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
 def rsi14(close):
     if len(close) < 15:
         return None
@@ -239,7 +258,8 @@ def main():
         if not rec:
             print(f"Nema podataka za {s['naziv']} ({s['tv']})", file=sys.stderr)
             rec = {"greska": "Podaci trenutno nisu dostupni"}
-        rec.update({"naziv": s["naziv"], "oznaka": s["oznaka"], "burza": s["burza"]})
+        rec.update({"naziv": s["naziv"], "oznaka": s["oznaka"], "burza": s["burza"],
+                    "odabrao_agent": bool(s.get("odabrao_agent"))})
         records.append(rec)
 
     records = rank(records)
@@ -247,7 +267,7 @@ def main():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
     init_db(con)
-    datum = now.strftime("%Y-%m-%d")
+    datum = trading_date(now).strftime("%Y-%m-%d")
     for r in records:
         if r.get("cijena") is None:
             continue
@@ -258,15 +278,28 @@ def main():
         )
     con.commit()
 
-    # Povijest cijena iz baze za male grafove na stranici (zadnjih 120 zapisa po dionici)
-    povijest = {}
-    for oznaka, d, c in con.execute(
-        "SELECT oznaka, datum, cijena FROM cijene ORDER BY datum"
-    ):
-        povijest.setdefault(oznaka, []).append([d, c])
-    for k in povijest:
-        povijest[k] = povijest[k][-120:]
+    # Vlastita povijest dnevnih zapisa iz baze
+    vlastita = {}
+    for oznaka, d, c in con.execute("SELECT oznaka, datum, cijena FROM cijene ORDER BY datum"):
+        vlastita.setdefault(oznaka, []).append([d, c, None])
     con.close()
+
+    # Povijest za grafove: godina dnevnih cijena s Yahooa gdje postoji, inače vlastiti zapisi
+    HIST_DIR.mkdir(parents=True, exist_ok=True)
+    povijest = {}
+    for s in stocks:
+        rows, izvor = None, "vlastiti dnevni zapisi"
+        if s.get("yahoo"):
+            try:
+                rows = yahoo_history(s["yahoo"])
+                izvor = "Yahoo Finance"
+            except Exception as e:
+                print(f"Povijest s Yahooa nije dostupna za {s['yahoo']}: {e}", file=sys.stderr)
+        if not rows:
+            rows, izvor = vlastita.get(s["oznaka"], []), "vlastiti dnevni zapisi"
+        (HIST_DIR / f"{s['oznaka']}.json").write_text(
+            json.dumps({"izvor": izvor, "podaci": rows}, ensure_ascii=False), encoding="utf-8")
+        povijest[s["oznaka"]] = [[d, c] for d, c, _ in rows[-90:]]
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(

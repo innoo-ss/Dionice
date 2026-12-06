@@ -6,74 +6,90 @@
 <title>Agent dionice</title>
 <style>
   :root {
-    color-scheme: light;
-    --bg: #f6f6f4;
-    --surface: #ffffff;
-    --border: #e4e4e0;
-    --text: #191919;
-    --text-2: #666666;
-    --accent: #257de0;
-    --track: #ececec;
+    color-scheme: dark;
+    --bg: #0a0c11;
+    --surface: #131720;
+    --surface-2: #1a1f2b;
+    --border: #252c3a;
+    --text: #e9edf4;
+    --text-2: #9aa4b6;
+    --track: #262d3b;
+    /* serije (tamna tema) */
+    --blue: #338ced;
+    --orange: #e76624;
+    --aqua: #00a888;
+    --yellow: #d28e05;
+    --magenta: #e24d8b;
+    --violet: #9887ef;
+    --red: #eb6263;
+    /* status */
     --good: #0aac23;
     --bad: #dc3c3d;
-    --warn: #f2a600;
-    --sticky-bg: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #111111;
-      --surface: #191919;
-      --border: #2e2e2e;
-      --text: #efefef;
-      --text-2: #9c9c9c;
-      --accent: #338ced;
-      --track: #333333;
-      --sticky-bg: #191919;
-    }
+    --pos: #338ced;
+    --neg: #eb6263;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  header, main { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-  header { padding-top: 28px; padding-bottom: 8px; }
-  h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  a { color: inherit; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    background:
+      radial-gradient(1200px 200px at 10% -40%, rgba(51,140,237,.35), transparent 70%),
+      radial-gradient(900px 220px at 70% -60%, rgba(152,135,239,.30), transparent 70%),
+      radial-gradient(700px 200px at 100% -30%, rgba(226,77,139,.22), transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+  header { padding: 26px 0 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  h1 span { background: linear-gradient(90deg, var(--blue), var(--violet) 55%, var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   h2 { margin: 0 0 4px; font-size: 18px; }
+  h3 { margin: 0 0 2px; font-size: 15px; }
   .sub { color: var(--text-2); margin: 4px 0 0; }
   section {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px 18px 14px; margin: 18px 0;
   }
   .section-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; margin-bottom: 12px; }
   .controls { display: flex; gap: 6px; flex-wrap: wrap; }
-  .controls button, .controls select {
-    font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
-    border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  .controls button, .controls select, .btn {
+    font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 13px; cursor: pointer; text-decoration: none;
   }
-  .controls button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .controls button:hover, .btn:hover { border-color: #3a4457; }
+  .controls button[aria-pressed="true"] { border-color: var(--blue); background: rgba(51,140,237,.16); }
+
+  /* Oznake */
+  .chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 600; border: 1px solid var(--border); color: var(--text); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .m-ZSE i { background: var(--aqua); }
+  .m-US i { background: var(--blue); }
+  .m-EU i { background: var(--violet); }
+  .pick { color: var(--text); border-color: rgba(210,142,5,.6); background: rgba(210,142,5,.14); }
+  .pick::before { content: "★"; color: var(--yellow); }
 
   /* Tablica */
   .table-wrap { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-  th, td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
-  th {
-    font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer; user-select: none;
-    position: sticky; top: 0; background: var(--sticky-bg);
-  }
+  th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; font-weight: 600; color: var(--text-2); cursor: pointer; user-select: none; background: var(--surface); position: sticky; top: 0; }
   th:hover { color: var(--text); }
-  th .arrow { font-size: 10px; margin-left: 3px; }
+  th .arrow { font-size: 10px; margin-left: 3px; color: var(--blue); }
   th.group-start, td.group-start { border-left: 1px solid var(--border); }
   td.left, th.left { text-align: left; }
-  tbody tr:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
-  .sticky-col { position: sticky; left: 0; background: var(--sticky-bg); z-index: 1; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover td { background: var(--surface-2); }
+  .sticky-col { position: sticky; left: 0; background: var(--surface); z-index: 1; }
   .name { font-weight: 600; }
-  .ticker { color: var(--text-2); font-size: 12px; }
+  .name-row { display: flex; gap: 6px; align-items: center; }
+  .ticker { color: var(--text-2); font-size: 12px; display: flex; gap: 6px; align-items: center; margin-top: 2px; }
   .rank { font-weight: 700; color: var(--text-2); }
-  .score { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
-  .score-bar { width: 70px; height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
-  .score-bar span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .medal { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-weight: 700; font-size: 12px; color: #0a0c11; }
+  .score { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-weight: 600; }
+  .score-bar { width: 80px; height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+  .score-bar span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, #1757ac, var(--blue) 60%, #84b9f3); }
   .chg::before { font-size: 9px; margin-right: 3px; vertical-align: 1px; }
   .chg.up::before { content: "▲"; color: var(--good); }
   .chg.down::before { content: "▼"; color: var(--bad); }
@@ -81,7 +97,7 @@
   .range i { position: absolute; top: -3px; width: 4px; height: 12px; border-radius: 2px; background: var(--text); transform: translateX(-2px); }
   .muted { color: var(--text-2); }
   .spark { vertical-align: middle; }
-  .spark path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .spark path { fill: none; stroke-width: 1.5; }
   .legend-note { color: var(--text-2); font-size: 12px; margin-top: 10px; }
   .err td { color: var(--text-2); }
 
@@ -93,44 +109,75 @@
   .imp b { display: block; font-size: 20px; line-height: 1.1; }
   .imp small { color: var(--text-2); font-size: 11px; }
   .imp .bar { height: 4px; background: var(--track); border-radius: 2px; margin-top: 4px; overflow: hidden; }
-  .imp .bar span { display: block; height: 100%; background: var(--accent); }
+  .imp .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), var(--magenta)); }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--text-2); }
-  .chip { border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; color: var(--text); }
   .dir { font-weight: 600; color: var(--text); }
   .dir.pozitivno::before { content: "▲ "; color: var(--good); }
   .dir.negativno::before { content: "▼ "; color: var(--bad); }
   .dir.neutralno::before { content: "● "; color: var(--text-2); }
-  .news a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .news a { text-decoration: none; font-weight: 600; font-size: 15px; }
   .news a:hover { text-decoration: underline; }
   .summary { margin: 3px 0 4px; }
   .more { margin-top: 10px; }
-  footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 40px; color: var(--text-2); font-size: 12px; }
+
+  /* Detalji dionice */
+  .detail-head { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: end; }
+  .detail-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 4px; }
+  .bigprice { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .bigprice small { font-size: 16px; color: var(--text-2); font-weight: 500; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .tile .lbl { color: var(--text-2); font-size: 12px; }
+  .tile .val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .tile .hint { color: var(--text-2); font-size: 11px; }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+  .grid2 > section { margin: 0; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart .grid line { stroke: var(--border); }
+  .chart .axis text { fill: var(--text-2); font-size: 11px; }
+  .tooltip {
+    position: absolute; pointer-events: none; background: #0d1017; border: 1px solid #343d4f; border-radius: 8px;
+    padding: 7px 10px; font-size: 12px; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.45); display: none; z-index: 5;
+  }
+  .tooltip .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin: 4px 0 8px; }
+  .empty { color: var(--text-2); padding: 26px 0; text-align: center; border: 1px dashed var(--border); border-radius: 10px; }
+  footer { padding: 6px 20px 40px; color: var(--text-2); font-size: 12px; max-width: 1440px; margin: 0 auto; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Agent dionice</h1>
-  <p class="sub" id="updated">Učitavam podatke…</p>
-</header>
-<main>
+<div class="topbar"><div class="wrap">
+  <header>
+    <div>
+      <h1><a href="#" style="text-decoration:none"><span>Agent dionice</span></a></h1>
+      <p class="sub" id="updated">Učitavam podatke…</p>
+    </div>
+    <div class="sub" style="font-size:12px">Klikni dionicu za grafove i vijesti</div>
+  </header>
+</div></div>
+
+<main class="wrap" id="view-list">
   <section>
     <div class="section-head">
       <div>
         <h2>Rang dionica</h2>
-        <div class="sub">Od najbolje prema slabijoj po ukupnoj ocjeni (0–100). Klikni naslov stupca za drugačije sortiranje.</div>
+        <div class="sub">Od najbolje prema slabijoj po ukupnoj ocjeni (0–100). Klikni redak za detalje, a naslov stupca za sortiranje.</div>
       </div>
       <div class="controls" id="market-filter">
         <button data-f="sve" aria-pressed="true">Sve</button>
         <button data-f="ZSE" aria-pressed="false">Zagrebačka burza</button>
         <button data-f="strane" aria-pressed="false">Strane</button>
+        <button data-f="agent" aria-pressed="false">★ Izbor agenta</button>
       </div>
     </div>
     <div class="table-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <p class="legend-note">
       <b>Ocjena</b> uspoređuje praćene dionice međusobno: prinos kroz 1 tjedan (10 %), 1 mjesec (20 %), 3 mjeseca (25 %), 6 mjeseci (20 %), 1 godinu (15 %) i trend (10 %, cijena iznad prosjeka 50 i 200 dana).
-      <b>Raspon 52 t.</b> pokazuje gdje je današnja cijena između najniže i najviše cijene u zadnjih godinu dana.
-      <b>RSI</b> iznad 70 često znači pregrijanost, ispod 30 preprodanost.
-      <b>Tehnički signal</b> je zbirni pokazatelj TradingViewa (od −1 jaka prodaja do +1 jaka kupnja).
+      <b>★ Izbor agenta</b> su dionice koje je agent dodao jer su u odnosu na ostale imale ocjenu iznad 95.
+      <b>RSI</b> iznad 70 često znači pregrijanost, ispod 30 preprodanost. <b>Tehnički signal</b> je zbirni pokazatelj TradingViewa (−1 jaka prodaja, +1 jaka kupnja).
     </p>
   </section>
 
@@ -146,39 +193,58 @@
     <div class="controls more"><button id="news-more" hidden>Prikaži sve vijesti</button></div>
   </section>
 </main>
+
+<main class="wrap" id="view-detail" hidden></main>
+
 <footer>
-  Podaci: TradingView / Yahoo Finance (cijene), Google News (vijesti). Podaci mogu kasniti i sadržavati pogreške. Ovo nije investicijski savjet.
+  Podaci: TradingView i Yahoo Finance (cijene i povijest), Google News (vijesti). Podaci mogu kasniti i sadržavati pogreške. Ovo nije investicijski savjet.
 </footer>
 
 <script>
-const fmt = (v, d = 2) => v == null ? "–" : v.toLocaleString("hr-HR", { minimumFractionDigits: d, maximumFractionDigits: d });
+/* ---------- pomoćne funkcije ---------- */
+const fmt = (v, d = 2) => v == null ? "–" : Number(v).toLocaleString("hr-HR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = v => v == null ? '<span class="muted">–</span>' : `<span class="chg ${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${fmt(v)} %</span>`;
 const big = v => {
   if (v == null) return "–";
-  const units = [[1e12, "bil."], [1e9, "mlrd."], [1e6, "mil."], [1e3, "tis."]];
-  for (const [n, u] of units) if (Math.abs(v) >= n) return `${fmt(v / n, 1)} ${u}`;
+  for (const [n, u] of [[1e12, "bil."], [1e9, "mlrd."], [1e6, "mil."], [1e3, "tis."]]) if (Math.abs(v) >= n) return `${fmt(v / n, 1)} ${u}`;
   return fmt(v, 0);
 };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const signal = v => {
-  if (v == null) return "–";
-  const t = v >= 0.5 ? "jaka kupnja" : v >= 0.1 ? "kupnja" : v > -0.1 ? "neutralno" : v > -0.5 ? "prodaja" : "jaka prodaja";
-  return `${t} <span class="muted">(${fmt(v)})</span>`;
-};
+const signalTxt = v => v == null ? "–" : v >= 0.5 ? "jaka kupnja" : v >= 0.1 ? "kupnja" : v > -0.1 ? "neutralno" : v > -0.5 ? "prodaja" : "jaka prodaja";
+const region = b => b === "ZSE" ? "ZSE" : ["NASDAQ", "NYSE"].includes(b) ? "US" : "EU";
+const regionName = { ZSE: "Zagreb", US: "SAD", EU: "Europa" };
+const marketChip = s => `<span class="chip m-${region(s.burza)}"><i></i>${esc(s.burza)}</span>`;
+const pickChip = s => s.odabrao_agent ? '<span class="chip pick" title="Dodao agent">izbor agenta</span>' : "";
+const when = iso => new Date(iso).toLocaleString("hr-HR", { dateStyle: "long", timeStyle: "short" });
+const dshort = d => new Date(d).toLocaleDateString("hr-HR", { day: "numeric", month: "short" });
 
-let stocks = [], history = {}, sortKey = "ocjena", sortDir = -1, marketFilter = "sve";
+let stocks = [], spark = {}, news = [], newsMeta = null;
+let sortKey = "ocjena", sortDir = -1, marketFilter = "sve", showAll = false;
 
-const spark = code => {
-  const pts = (history[code] || []).map(p => p[1]).filter(v => v != null);
+/* ---------- glavna tablica ---------- */
+const sparkSvg = s => {
+  const pts = (spark[s.oznaka] || []).map(p => p[1]).filter(v => v != null);
   if (pts.length < 2) return '<span class="muted">skuplja se</span>';
-  const w = 80, h = 22, min = Math.min(...pts), max = Math.max(...pts), r = max - min || 1;
+  const w = 90, h = 24, min = Math.min(...pts), max = Math.max(...pts), r = max - min || 1;
   const d = pts.map((v, i) => `${i ? "L" : "M"}${(i / (pts.length - 1) * w).toFixed(1)},${(h - 2 - (v - min) / r * (h - 4)).toFixed(1)}`).join("");
-  return `<svg class="spark" width="${w}" height="${h}" aria-label="Kretanje cijene, ${pts.length} dana"><path d="${d}"/></svg>`;
+  const col = pts[pts.length - 1] >= pts[0] ? "var(--blue)" : "var(--red)";
+  return `<svg class="spark" width="${w}" height="${h}" aria-label="Kretanje cijene"><path d="${d}" stroke="${col}"/></svg>`;
 };
-
+const medal = r => r == null ? "–" : r <= 3 ? `<span class="medal" style="background:${["#f2c14e", "#c9d1dc", "#d08a4f"][r - 1]}">${r}</span>` : `<span class="rank">${r}</span>`;
+function trendTxt(s) {
+  if (s.trend == null) return '<span class="muted">–</span>';
+  const t = s.trend >= 67 ? "rastući" : s.trend <= 33 ? "padajući" : "miješani";
+  const ic = s.trend >= 67 ? '<span style="color:var(--good)">▲</span>' : s.trend <= 33 ? '<span style="color:var(--bad)">▼</span>' : '<span class="muted">●</span>';
+  return `${ic} ${t}`;
+}
+function range52(s) {
+  if (s.min_52t == null || s.max_52t == null || s.cijena == null) return "–";
+  const p = Math.max(0, Math.min(100, (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) * 100));
+  return `<span class="muted">${fmt(s.min_52t)}</span><span class="range" title="${fmt(p, 0)} % raspona"><i style="left:${p}%"></i></span><span class="muted">${fmt(s.max_52t)}</span>`;
+}
 const COLS = [
-  { k: "rang", t: "#", r: s => `<span class="rank">${s.rang ?? "–"}</span>`, cls: "sticky-col" },
-  { k: "naziv", t: "Dionica", left: true, r: s => `<div class="name">${esc(s.naziv)}</div><div class="ticker">${esc(s.oznaka)} · ${esc(s.burza)}</div>` },
+  { k: "rang", t: "#", r: s => medal(s.rang), cls: "sticky-col" },
+  { k: "naziv", t: "Dionica", left: true, r: s => `<div class="name-row"><span class="name">${esc(s.naziv)}</span>${pickChip(s)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div>` },
   { k: "ocjena", t: "Ocjena", r: s => s.ocjena == null ? "–" : `<div class="score"><span>${fmt(s.ocjena, 0)}</span><div class="score-bar"><span style="width:${s.ocjena}%"></span></div></div>` },
   { k: "cijena", t: "Cijena", g: true, r: s => s.cijena == null ? "–" : `${fmt(s.cijena)} <span class="muted">${esc(s.valuta || "")}</span>` },
   { k: "promjena_1d", t: "1 dan", r: s => pct(s.promjena_1d) },
@@ -188,32 +254,19 @@ const COLS = [
   { k: "perf_6m", t: "6 mj.", r: s => pct(s.perf_6m) },
   { k: "perf_ytd", t: "Od 1.1.", r: s => pct(s.perf_ytd) },
   { k: "perf_1g", t: "1 god.", r: s => pct(s.perf_1g) },
-  { k: "trend", t: "Trend", g: true, r: s => s.cijena == null ? "–" : trendTxt(s) },
-  { k: "poz52", t: "Raspon 52 t.", r: s => range52(s) },
+  { k: "spark", t: "Kretanje", nosort: true, r: sparkSvg },
+  { k: "trend", t: "Trend", g: true, r: trendTxt },
+  { k: "poz52", t: "Raspon 52 t.", r: range52 },
   { k: "rsi", t: "RSI", r: s => fmt(s.rsi, 0) },
-  { k: "tehnicka_preporuka", t: "Tehnički signal", r: s => signal(s.tehnicka_preporuka) },
+  { k: "tehnicka_preporuka", t: "Tehnički signal", r: s => signalTxt(s.tehnicka_preporuka) },
   { k: "pe", t: "P/E", g: true, r: s => fmt(s.pe, 1) },
   { k: "pb", t: "P/B", r: s => fmt(s.pb, 1) },
-  { k: "eps", t: "EPS", r: s => fmt(s.eps) },
   { k: "div_prinos", t: "Div. prinos", r: s => s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %` },
   { k: "trzisna_kap", t: "Tržišna kap.", r: s => big(s.trzisna_kap) },
   { k: "volumen", t: "Volumen", g: true, r: s => big(s.volumen) },
   { k: "volatilnost_m", t: "Volatilnost", r: s => s.volatilnost_m == null ? "–" : `${fmt(s.volatilnost_m)} %` },
   { k: "beta", t: "Beta", r: s => fmt(s.beta) },
-  { k: "spark", t: "Kretanje", nosort: true, r: s => spark(s.oznaka) },
 ];
-
-function trendTxt(s) {
-  const a = s.sma50 != null ? (s.cijena > s.sma50 ? "▲" : "▼") : "·";
-  const b = s.sma200 != null ? (s.cijena > s.sma200 ? "▲" : "▼") : "·";
-  const t = s.trend == null ? "–" : s.trend >= 67 ? "rastući" : s.trend <= 33 ? "padajući" : "miješani";
-  return `<span title="Cijena prema prosjeku 50 dana: ${a}, prema prosjeku 200 dana: ${b}">${t}</span>`;
-}
-function range52(s) {
-  if (s.min_52t == null || s.max_52t == null || s.cijena == null) return "–";
-  const p = Math.max(0, Math.min(100, (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) * 100));
-  return `<span class="muted">${fmt(s.min_52t)}</span><span class="range" title="${fmt(p, 0)} % raspona"><i style="left:${p}%"></i></span><span class="muted">${fmt(s.max_52t)}</span>`;
-}
 
 function renderTable() {
   const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
@@ -221,7 +274,7 @@ function renderTable() {
     `<th class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}" data-k="${c.nosort ? "" : c.k}">${c.t}${sortKey === c.k ? `<span class="arrow">${sortDir < 0 ? "▼" : "▲"}</span>` : ""}</th>`
   ).join("") + "</tr>";
   const rows = stocks
-    .filter(s => marketFilter === "sve" || (marketFilter === "ZSE" ? s.burza === "ZSE" : s.burza !== "ZSE"))
+    .filter(s => marketFilter === "sve" || (marketFilter === "ZSE" ? s.burza === "ZSE" : marketFilter === "agent" ? s.odabrao_agent : s.burza !== "ZSE"))
     .map(s => ({ ...s, poz52: s.min_52t != null && s.max_52t != null && s.cijena != null ? (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) : null }))
     .sort((a, b) => {
       const x = a[sortKey], y = b[sortKey];
@@ -231,10 +284,11 @@ function renderTable() {
       return (typeof x === "string" ? x.localeCompare(y, "hr") : x - y) * sortDir;
     });
   tbody.innerHTML = rows.map(s => s.greska
-    ? `<tr class="err"><td class="sticky-col">–</td><td class="left"><div class="name">${esc(s.naziv)}</div><div class="ticker">${esc(s.oznaka)} · ${esc(s.burza)}</div></td><td colspan="${COLS.length - 2}" class="left">${esc(s.greska)}</td></tr>`
-    : "<tr>" + COLS.map(c => `<td class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}">${c.r(s)}</td>`).join("") + "</tr>"
+    ? `<tr class="err" data-o="${esc(s.oznaka)}"><td class="sticky-col">–</td><td class="left"><div class="name">${esc(s.naziv)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div></td><td colspan="${COLS.length - 2}" class="left">${esc(s.greska)}</td></tr>`
+    : `<tr data-o="${esc(s.oznaka)}">` + COLS.map(c => `<td class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}">${c.r(s)}</td>`).join("") + "</tr>"
   ).join("");
-  thead.querySelectorAll("th[data-k]").forEach(th => {
+  tbody.querySelectorAll("tr").forEach(tr => tr.onclick = () => location.hash = "#/" + tr.dataset.o);
+  thead.querySelectorAll("th").forEach(th => {
     if (!th.dataset.k) return;
     th.onclick = () => {
       const k = th.dataset.k;
@@ -243,32 +297,31 @@ function renderTable() {
     };
   });
 }
-
 document.querySelectorAll("#market-filter button").forEach(b => b.onclick = () => {
   marketFilter = b.dataset.f;
   document.querySelectorAll("#market-filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
   renderTable();
 });
 
-let news = [], showAll = false;
+/* ---------- vijesti ---------- */
+const ago = iso => {
+  const h = Math.round((Date.now() - new Date(iso)) / 36e5);
+  return h < 1 ? "upravo" : h < 24 ? `prije ${h} h` : `prije ${Math.round(h / 24)} d`;
+};
+const newsItems = list => list.length ? list.map(n => `
+  <li>
+    <div class="imp" title="Važnost ${n.vaznost}/10"><b>${n.vaznost}</b><small>/10</small><div class="bar"><span style="width:${n.vaznost * 10}%"></span></div></div>
+    <div>
+      <div class="meta"><span class="chip">${esc(n.kompanija)}</span><span class="dir ${esc(n.smjer)}">${esc(n.smjer)}</span><span>${esc(n.kategorija)}</span></div>
+      <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.naslov)}</a>
+      ${n.sazetak ? `<p class="summary">${esc(n.sazetak)}</p>` : ""}
+      <div class="meta"><span>${esc(n.izvor)}</span><span>${ago(n.objavljeno)}</span></div>
+    </div>
+  </li>`).join("") : '<li><div></div><div class="muted">Nema novih vijesti u zadnjih 36 sati.</div></li>';
 function renderNews() {
   const f = document.getElementById("news-filter").value;
   const list = news.filter(n => !f || n.oznaka === f);
-  const shown = showAll ? list : list.slice(0, 25);
-  const ago = iso => {
-    const h = Math.round((Date.now() - new Date(iso)) / 36e5);
-    return h < 1 ? "upravo" : h < 24 ? `prije ${h} h` : `prije ${Math.round(h / 24)} d`;
-  };
-  document.getElementById("news").innerHTML = shown.length ? shown.map(n => `
-    <li>
-      <div class="imp" title="Važnost ${n.vaznost}/10"><b>${n.vaznost}</b><small>/10</small><div class="bar"><span style="width:${n.vaznost * 10}%"></span></div></div>
-      <div>
-        <div class="meta"><span class="chip">${esc(n.kompanija)}</span><span class="dir ${esc(n.smjer)}">${esc(n.smjer)}</span><span>${esc(n.kategorija)}</span></div>
-        <a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.naslov)}</a>
-        ${n.sazetak ? `<p class="summary">${esc(n.sazetak)}</p>` : ""}
-        <div class="meta"><span>${esc(n.izvor)}</span><span>${ago(n.objavljeno)}</span></div>
-      </div>
-    </li>`).join("") : '<li><div></div><div class="muted">Nema novih vijesti za odabir.</div></li>';
+  document.getElementById("news").innerHTML = newsItems(showAll ? list : list.slice(0, 25));
   const more = document.getElementById("news-more");
   more.hidden = showAll || list.length <= 25;
   more.textContent = `Prikaži sve vijesti (${list.length})`;
@@ -276,21 +329,197 @@ function renderNews() {
 document.getElementById("news-filter").onchange = renderNews;
 document.getElementById("news-more").onclick = () => { showAll = true; renderNews(); };
 
-const when = iso => new Date(iso).toLocaleString("hr-HR", { dateStyle: "long", timeStyle: "short" });
+/* ---------- grafovi (SVG) ---------- */
+function niceTicks(min, max, n = 5) {
+  const span = max - min || Math.abs(max) || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const t = []; for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) t.push(+v.toFixed(10));
+  return t;
+}
+function sma(vals, n) { return vals.map((_, i) => i < n - 1 ? null : vals.slice(i - n + 1, i + 1).reduce((a, b) => a + b, 0) / n); }
+
+function lineChart(el, rows, opts) {
+  // rows: [{d, c, s50, s200, v}]
+  const W = el.clientWidth || 800, H = 300, m = { l: 8, r: 58, t: 10, b: 26 };
+  const series = [
+    { k: "c", name: "Cijena", color: "var(--blue)", w: 2 },
+    { k: "s50", name: "Prosjek 50 dana", color: "var(--orange)", w: 1.5 },
+    { k: "s200", name: "Prosjek 200 dana", color: "var(--violet)", w: 1.5 },
+  ].filter(s => rows.some(r => r[s.k] != null));
+  const all = rows.flatMap(r => series.map(s => r[s.k])).filter(v => v != null);
+  let min = Math.min(...all), max = Math.max(...all); const pad = (max - min) * 0.08 || max * 0.02 || 1; min -= pad; max += pad;
+  const x = i => m.l + (rows.length === 1 ? (W - m.l - m.r) / 2 : i / (rows.length - 1) * (W - m.l - m.r));
+  const y = v => m.t + (1 - (v - min) / (max - min)) * (H - m.t - m.b);
+  const ticks = niceTicks(min, max, 5);
+  const path = k => { let d = "", on = false; rows.forEach((r, i) => { if (r[k] == null) { on = false; return; } d += `${on ? "L" : "M"}${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`; on = true; }); return d; };
+  const area = `${path("c")}L${x(rows.length - 1).toFixed(1)},${H - m.b}L${x(0).toFixed(1)},${H - m.b}Z`;
+  const xt = []; const step = Math.max(1, Math.round(rows.length / 6)); for (let i = 0; i < rows.length; i += step) xt.push(i);
+  el.innerHTML = `
+    <div class="legend">${series.map(s => `<span><span class="sw" style="background:${s.color}"></span>${s.name}</span>`).join("")}</div>
+    <svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opts.label)}">
+      <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity=".35"/><stop offset="1" stop-color="#338ced" stop-opacity="0"/></linearGradient></defs>
+      <g class="grid">${ticks.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/>`).join("")}</g>
+      <g class="axis">${ticks.map(t => `<text x="${W - m.r + 8}" y="${y(t) + 4}">${fmt(t, t < 10 ? 2 : 0)}</text>`).join("")}
+        ${xt.map(i => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${dshort(rows[i].d)}</text>`).join("")}</g>
+      ${rows.length > 1 ? `<path d="${area}" fill="url(#ga)"/>` : ""}
+      ${series.slice().reverse().map(s => `<path d="${path(s.k)}" fill="none" stroke="${s.color}" stroke-width="${s.w}" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}
+      ${rows.length === 1 ? `<circle cx="${x(0)}" cy="${y(rows[0].c)}" r="5" fill="var(--blue)"/>` : ""}
+      <line class="xh" y1="${m.t}" y2="${H - m.b}" stroke-dasharray="3 3" style="display:none;stroke:#6b7588"/>
+      <circle class="dot" r="4.5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2" style="display:none"/>
+      <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" class="hit"/>
+    </svg><div class="tooltip"></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tooltip"), xh = el.querySelector(".xh"), dot = el.querySelector(".dot");
+  const move = ev => {
+    const b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) * (W / b.width);
+    const i = Math.max(0, Math.min(rows.length - 1, Math.round((px - m.l) / ((W - m.l - m.r) / Math.max(1, rows.length - 1)))));
+    const r = rows[i];
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.display = "";
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(r.c)); dot.style.display = "";
+    tip.innerHTML = `<b>${new Date(r.d).toLocaleDateString("hr-HR", { dateStyle: "medium" })}</b>` +
+      series.map(s => r[s.k] == null ? "" : `<div class="row"><span><span class="sw" style="background:${s.color}"></span>${s.name}</span><b>${fmt(r[s.k])}</b></div>`).join("") +
+      (r.v != null ? `<div class="row"><span class="muted">Volumen</span><span>${big(r.v)}</span></div>` : "");
+    tip.style.display = "block";
+    const left = x(i) / W * b.width;
+    tip.style.left = Math.min(b.width - tip.offsetWidth - 4, Math.max(0, left + 12)) + "px";
+    tip.style.top = (y(r.c) / H * b.height - 10) + "px";
+  };
+  el.querySelector(".hit").addEventListener("pointermove", move);
+  el.querySelector(".hit").addEventListener("pointerleave", () => { tip.style.display = xh.style.display = dot.style.display = "none"; });
+}
+
+function volumeChart(el, rows) {
+  const W = el.clientWidth || 800, H = 110, m = { l: 8, r: 58, t: 6, b: 6 };
+  const max = Math.max(...rows.map(r => r.v || 0)) || 1;
+  const bw = (W - m.l - m.r) / rows.length;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Volumen trgovanja">
+    <g class="axis"><text x="${W - m.r + 8}" y="${m.t + 10}">${big(max)}</text></g>
+    ${rows.map((r, i) => { const h = (r.v || 0) / max * (H - m.t - m.b); const up = i === 0 || r.c >= rows[i - 1].c;
+      return `<rect x="${(m.l + i * bw + Math.min(1, bw * .15)).toFixed(1)}" y="${(H - m.b - h).toFixed(1)}" width="${Math.max(1, bw - Math.min(2, bw * .3)).toFixed(1)}" height="${h.toFixed(1)}" rx="${bw > 6 ? 2 : 0}" fill="${up ? "var(--blue)" : "var(--red)"}" opacity=".75"><title>${new Date(r.d).toLocaleDateString("hr-HR")}: ${big(r.v)}</title></rect>`; }).join("")}
+  </svg>`;
+}
+
+function perfChart(el, s) {
+  const items = [["1 tj.", s.perf_1t], ["1 mj.", s.perf_1m], ["3 mj.", s.perf_3m], ["6 mj.", s.perf_6m], ["Od 1.1.", s.perf_ytd], ["1 god.", s.perf_1g]];
+  const vals = items.map(i => i[1]).filter(v => v != null);
+  if (!vals.length) { el.innerHTML = '<div class="empty">Nema podataka</div>'; return; }
+  const lim = Math.max(...vals.map(Math.abs)) || 1;
+  const W = el.clientWidth || 380, rowH = 34, H = items.length * rowH + 8, lab = 58, mid = lab + (W - lab - 60) / 2, half = (W - lab - 60) / 2;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Prinos po razdobljima">
+    <line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--border)"/>
+    ${items.map(([n, v], i) => {
+      const yy = 4 + i * rowH, w = v == null ? 0 : Math.abs(v) / lim * half, xx = v >= 0 ? mid : mid - w;
+      const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+      return `<text x="0" y="${yy + 21}" fill="var(--text-2)" font-size="12">${n}</text>
+        ${v == null ? `<text x="${mid + 6}" y="${yy + 21}" fill="var(--text-2)" font-size="12">–</text>` :
+        `<rect x="${xx}" y="${yy + 6}" width="${Math.max(2, w)}" height="20" rx="4" fill="${col}"/>
+         <text x="${v >= 0 ? mid + w + 6 : mid - w - 6}" y="${yy + 21}" text-anchor="${v >= 0 ? "start" : "end"}" fill="var(--text)" font-size="12" font-weight="600">${v > 0 ? "+" : ""}${fmt(v, 1)} %</text>`}`;
+    }).join("")}
+  </svg>`;
+}
+
+function scoreCompare(el, s) {
+  const list = stocks.filter(x => x.ocjena != null).sort((a, b) => b.ocjena - a.ocjena);
+  el.innerHTML = list.map(x => `
+    <div style="display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:5px 0;font-size:12px;${x.oznaka === s.oznaka ? "" : "opacity:.55"}">
+      <a href="#/${esc(x.oznaka)}" style="text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${x.oznaka === s.oznaka ? "font-weight:700" : ""}">${esc(x.naziv)}</a>
+      <div class="score-bar" style="width:100%;height:10px"><span style="width:${x.ocjena}%;${x.oznaka === s.oznaka ? "" : "background:#3a4457"}"></span></div>
+      <span style="text-align:right;font-weight:600">${fmt(x.ocjena, 0)}</span>
+    </div>`).join("");
+}
+
+/* ---------- prikaz pojedine dionice ---------- */
+const histCache = {};
+async function renderDetail(code) {
+  const s = stocks.find(x => x.oznaka === code);
+  const v = document.getElementById("view-detail");
+  if (!s) { v.innerHTML = `<section><a class="btn" href="#">← Natrag</a><p>Dionica ${esc(code)} nije pronađena.</p></section>`; return; }
+  const myNews = news.filter(n => n.oznaka === code);
+  const tiles = [
+    ["Rang", s.rang ? `${s.rang}. / ${stocks.length}` : "–", ""],
+    ["Ocjena", fmt(s.ocjena, 0), "od 100"],
+    ["Trend", trendTxt(s), "prema prosjecima 50 i 200 dana"],
+    ["RSI", fmt(s.rsi, 0), s.rsi > 70 ? "pregrijano" : s.rsi < 30 ? "preprodano" : "neutralno"],
+    ["Tehnički signal", signalTxt(s.tehnicka_preporuka), s.tehnicka_preporuka == null ? "" : `(${fmt(s.tehnicka_preporuka)})`],
+    ["P/E", fmt(s.pe, 1), "cijena / dobit"],
+    ["P/B", fmt(s.pb, 1), "cijena / knjigovodstvena vrijednost"],
+    ["EPS", fmt(s.eps), "dobit po dionici"],
+    ["Dividendni prinos", s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %`, ""],
+    ["Tržišna kap.", big(s.trzisna_kap), s.valuta || ""],
+    ["Volatilnost (mj.)", s.volatilnost_m == null ? "–" : `${fmt(s.volatilnost_m)} %`, ""],
+    ["Beta", fmt(s.beta), "osjetljivost na tržište"],
+    ["Raspon 52 tjedna", `${fmt(s.min_52t)} – ${fmt(s.max_52t)}`, ""],
+    ["Volumen", big(s.volumen), `prosjek 30 d: ${big(s.prosj_volumen_30d)}`],
+  ];
+  v.innerHTML = `
+    <section>
+      <div class="detail-head">
+        <div>
+          <a class="btn" href="#">← Sve dionice</a>
+          <div class="detail-title">${esc(s.naziv)}</div>
+          <div class="ticker" style="font-size:13px">${esc(s.oznaka)} ${marketChip(s)} ${pickChip(s)} ${s.sektor ? `<span class="muted">${esc(s.sektor)}</span>` : ""}</div>
+        </div>
+        <div>
+          <div class="bigprice">${fmt(s.cijena)} <small>${esc(s.valuta || "")}</small></div>
+          <div style="text-align:right">${pct(s.promjena_1d)} <span class="muted">danas</span></div>
+        </div>
+      </div>
+      <div class="tiles" style="margin-top:16px">${tiles.map(([l, val, h]) => `<div class="tile"><div class="lbl">${l}</div><div class="val">${val}</div><div class="hint">${h}</div></div>`).join("")}</div>
+    </section>
+    <section>
+      <div class="section-head">
+        <div><h2>Kretanje cijene</h2><div class="sub" id="hist-src"></div></div>
+        <div class="controls" id="range-btns">${[["1M", 22], ["3M", 66], ["6M", 130], ["1G", 9999]].map(([l, n]) => `<button data-n="${n}" aria-pressed="${n === 9999}">${l}</button>`).join("")}</div>
+      </div>
+      <div class="chart" id="price-chart"><div class="empty">Učitavam…</div></div>
+      <h3 style="margin-top:14px">Volumen trgovanja</h3>
+      <div class="chart" id="vol-chart"></div>
+    </section>
+    <div class="grid2">
+      <section><h2>Prinos po razdobljima</h2><div class="sub" style="margin-bottom:10px">Plavo rast, crveno pad</div><div class="chart" id="perf-chart"></div></section>
+      <section><h2>Ocjena u odnosu na ostale</h2><div class="sub" style="margin-bottom:8px">Sve praćene dionice</div><div id="score-cmp"></div></section>
+    </div>
+    <section>
+      <div class="section-head"><div><h2>Vijesti: ${esc(s.naziv)}</h2><div class="sub">Zadnjih 36 sati, rangirano po važnosti za cijenu</div></div></div>
+      <ul class="news">${newsItems(myNews)}</ul>
+    </section>`;
+  window.scrollTo(0, 0);
+  perfChart(document.getElementById("perf-chart"), s);
+  scoreCompare(document.getElementById("score-cmp"), s);
+
+  if (!histCache[code]) histCache[code] = await fetch(`data/povijest/${encodeURIComponent(code)}.json`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const h = histCache[code];
+  const raw = (h?.podaci || []).filter(r => r[1] != null);
+  const closes = raw.map(r => r[1]), s50 = sma(closes, 50), s200 = sma(closes, 200);
+  const all = raw.map((r, i) => ({ d: r[0], c: r[1], v: r[2], s50: s50[i], s200: s200[i] }));
+  const src = document.getElementById("hist-src");
+  src.textContent = h ? `Izvor: ${h.izvor}${h.izvor.startsWith("vlastiti") ? " – graf se puni svakim radnim danom" : ""}` : "";
+  const draw = n => {
+    const rows = all.slice(-n);
+    const pc = document.getElementById("price-chart"), vc = document.getElementById("vol-chart");
+    if (!rows.length) { pc.innerHTML = '<div class="empty">Povijest cijena još se skuplja.</div>'; vc.innerHTML = ""; return; }
+    lineChart(pc, rows, { label: `Cijena dionice ${s.naziv}` });
+    if (rows.some(r => r.v)) volumeChart(vc, rows); else vc.innerHTML = '<div class="muted" style="font-size:12px">Volumen po danima još nije dostupan za ovu dionicu.</div>';
+  };
+  let cur = 9999; draw(cur);
+  document.querySelectorAll("#range-btns button").forEach(b => b.onclick = () => {
+    cur = +b.dataset.n; document.querySelectorAll("#range-btns button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(cur);
+  });
+  window.onresize = () => { if (location.hash.startsWith("#/")) draw(cur); };
+}
+
+/* ---------- usmjeravanje ---------- */
+function route() {
+  const m = location.hash.match(/^#\/(.+)$/);
+  document.getElementById("view-list").hidden = !!m;
+  document.getElementById("view-detail").hidden = !m;
+  if (m) renderDetail(decodeURIComponent(m[1]));
+}
+window.addEventListener("hashchange", route);
 
 Promise.all([
   fetch("data/latest.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
   fetch("data/news.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
 ]).then(([p, n]) => {
-  if (p) {
-    stocks = p.dionice; history = p.povijest || {};
-    document.getElementById("updated").textContent = `Cijene ažurirane: ${when(p.azurirano)}`;
-    renderTable();
-    const sel = document.getElementById("news-filter");
-    stocks.slice().sort((a, b) => a.naziv.localeCompare(b.naziv, "hr")).forEach(s => sel.add(new Option(s.naziv, s.oznaka)));
-  } else {
-    document.getElementById("updated").textContent = "Podaci o cijenama još nisu prikupljeni.";
-  }
   if (n) {
     news = n.vijesti;
     const by = news[0]?.ocijenio;
@@ -299,6 +528,16 @@ Promise.all([
       (by === "Claude" ? " · procjena: Claude" : by ? " · procjena: ključne riječi" : "");
     renderNews();
   }
+  if (p) {
+    stocks = p.dionice; spark = p.povijest || {};
+    document.getElementById("updated").textContent = `Cijene ažurirane: ${when(p.azurirano)} · ${stocks.length} dionica`;
+    renderTable();
+    const sel = document.getElementById("news-filter");
+    stocks.slice().sort((a, b) => a.naziv.localeCompare(b.naziv, "hr")).forEach(s => sel.add(new Option(s.naziv, s.oznaka)));
+  } else {
+    document.getElementById("updated").textContent = "Podaci o cijenama još nisu prikupljeni.";
+  }
+  route();
 });
 </script>
 </body>
