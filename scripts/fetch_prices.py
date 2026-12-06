@@ -523,7 +523,7 @@ def main():
         r["valuta_fundamenta_izvorna"] = fval
         tec = dict(tecaji, EUR=1.0)
         if fval and val and fval != val and fval in tec and val in tec:
-            for key in ("trzisna_kap", "eps", "eps_razrijedjeni"):
+            for key in ("trzisna_kap", "eps", "eps_razrijedjeni", "div_zadnja_iznos", "div_po_dionici_god", "div_po_dionici_kv"):
                 if r.get(key) is not None:
                     r[key] = r[key] / tec[fval] * tec[val]
             r["valuta_fundamenta"] = val
