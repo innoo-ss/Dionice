@@ -2,7 +2,7 @@
 
 Svaki radni dan automatski prikuplja cijene i pokazatelje praćenih dionica (Zagrebačka burza i strane burze), rangira ih i skuplja najvažnije vijesti o kompanijama.
 
-- **Web stranica:** https://innoo-ss.github.io/dionice/
+- **Web stranica:** https://innoo-ss.github.io/Dionice/
 - **Popis dionica:** `config.json` (dodaj/ukloni dionicu i pojmove za vijesti)
 - **Baza:** `data/dionice.db` (SQLite, tablice `cijene` i `vijesti`, cijela povijest)
 - **Skripte:** `scripts/fetch_prices.py` (cijene), `scripts/fetch_news.py` (vijesti)
