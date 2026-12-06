@@ -69,7 +69,10 @@ def collect():
     cutoff = datetime.now(timezone.utc) - timedelta(hours=NCFG["max_starost_sati"])
     seen, out = set(), []
     for s in CONFIG["dionice"]:
+        iskljuci = [x.lower() for x in s["vijesti"].get("iskljuci", [])]
         for lang, queries in s["vijesti"].items():
+            if lang == "iskljuci":
+                continue
             for q in queries:
                 try:
                     items = google_news(q, lang)
@@ -79,6 +82,8 @@ def collect():
                 for it in items:
                     if datetime.fromisoformat(it["objavljeno"]) < cutoff:
                         continue
+                    if any(x in it["naslov"].lower() for x in iskljuci):
+                        continue  # vijest o drugoj tvrtki sličnog imena
                     key = norm(it["naslov"])
                     if key in seen:
                         continue

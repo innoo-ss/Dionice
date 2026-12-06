@@ -25,10 +25,18 @@
       "vijesti": {
         "hr": [
           "Končar elektroindustrija",
-          "Končar dionica"
+          "Končar grupa"
         ],
         "en": [
           "Koncar Croatia"
+        ],
+        "iskljuci": [
+          "distributivni",
+          "specijalni transformatori",
+          "KODT",
+          "D&ST",
+          "Končar DST",
+          "Končar - DST"
         ]
       },
       "opis": "Najveći hrvatski proizvođač elektroenergetske opreme: transformatori, generatori i oprema za mreže i obnovljive izvore, uz tramvaje i vlakove. Većinu prihoda ostvaruje izvozom, a raste zbog ulaganja u elektroenergetske mreže u Europi."
