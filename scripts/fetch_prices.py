@@ -7,7 +7,9 @@ Rezultat se sprema u SQLite bazu data/dionice.db i u docs/data/latest.json za we
 import json
 import math
 import sqlite3
+import statistics
 import sys
+from bisect import bisect_left, bisect_right
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -78,7 +80,49 @@ TV_FIELDS = {
     "dividend_payment_date_recent": "div_zadnja_isplata",
     "dividends_per_share_fq": "div_po_dionici_kv",
     "dps_common_stock_prim_issue_fy": "div_po_dionici_god",
+    # usporedba s industrijom, dulja razdoblja, zdravlje, dividenda, kalendar
+    "industry": "industrija",
+    "Perf.3Y": "perf_3g",
+    "Perf.5Y": "perf_5g",
+    "piotroski_f_score_ttm": "piotroski",
+    "piotroski_f_score_fy": "piotroski_god",
+    "altman_z_score_ttm": "altman_z",
+    "net_debt_to_ebitda_fq": "neto_dug_ebitda",
+    "interst_cover_fy": "pokrivenost_kamata",
+    "dividend_payout_ratio_fy": "omjer_isplate",
+    "continuous_dividend_payout": "div_godina_zaredom",
+    "continuous_dividend_growth": "div_rast_godina_zaredom",
+    "dps_common_stock_prim_issue_yoy_growth_fy": "div_rast",
+    "earnings_release_next_date": "sljedeci_rezultati",
+    "earnings_release_date": "zadnji_rezultati",
+    "eps_surprise_percent_fq": "eps_iznenadjenje",
+    "price_free_cash_flow_ttm": "p_fcf",
+    "float_shares_percent_current": "free_float",
 }
+
+# Referentna skupina: sve dionice svijeta s tržišnom kapitalizacijom iznad 1 mlrd. USD.
+# Momentum i prognoze analitičara uspoređuju se sa cijelom skupinom, a vrednovanje, rast,
+# profitabilnost i zaduženost s tvrtkama iste industrije (ili sektora ako ih je premalo).
+UNIVERSE_FIELDS = [
+    "close", "currency", "fundamental_currency_code", "industry", "sector", "Perf.W", "Perf.1M", "Perf.3M",
+    "Perf.6M", "Perf.Y", "SMA50", "SMA200", "price_earnings_ttm", "price_book_ratio", "price_sales_current",
+    "enterprise_value_ebitda_ttm", "earnings_per_share_basic_ttm", "earnings_per_share_diluted_ttm",
+    "earnings_per_share_forecast_next_fy", "total_revenue_ttm", "revenue_forecast_next_fy",
+    "total_revenue_yoy_growth_ttm", "earnings_per_share_diluted_yoy_growth_ttm", "net_margin_ttm",
+    "return_on_equity_fq", "free_cash_flow_margin_ttm", "debt_to_equity_fq", "current_ratio_fq",
+    "price_target_1y_delta", "recommendation_mark", "recommendation_total", "gross_margin_ttm",
+    "return_on_assets_fq", "return_on_invested_capital_fq", "price_free_cash_flow_ttm",
+]
+MIN_PEERS = 15
+
+# Usporedni indeksi po burzi; za Zagrebačku burzu računamo vlastiti prosjek tržišta (TradingView nema CROBEX).
+INDEKSI = {"SP:SPX": "S&P 500", "XETR:DAX": "DAX", "AMEX:URTH": "MSCI World (svjetsko tržište)"}
+BURZA_INDEKS = {"ZSE": "ZSE", "NASDAQ": "SP:SPX", "NYSE": "SP:SPX", "XETRA": "XETR:DAX"}
+PERF_POLJA = [("change", "promjena_1d"), ("Perf.W", "perf_1t"), ("Perf.1M", "perf_1m"), ("Perf.3M", "perf_3m"),
+              ("Perf.6M", "perf_6m"), ("Perf.YTD", "perf_ytd"), ("Perf.Y", "perf_1g"), ("Perf.3Y", "perf_3g"),
+              ("Perf.5Y", "perf_5g")]
+PERIOD_DANA = {"perf_1t": 7, "perf_1m": 30, "perf_3m": 91, "perf_6m": 182, "perf_1g": 365, "perf_3g": 1095,
+               "perf_5g": 1826}
 
 # Ocjena kvalitete: profitabilnost, marže, novčani tok i zaduženost (+1 više je bolje, -1 manje je bolje)
 KVALITETA = [("roe", 1, 0.20), ("roic_eff", 1, 0.15), ("roa", 1, 0.10), ("bruto_marza", 1, 0.15),
@@ -86,12 +130,14 @@ KVALITETA = [("roe", 1, 0.20), ("roic_eff", 1, 0.15), ("roa", 1, 0.10), ("bruto_
 
 # Ocjena vrijednosti: skupine pokazatelja, težine i smjer (+1 = više je bolje, -1 = manje je bolje)
 VRIJEDNOST = {
-    "vrednovanje": (0.35, [("pe_eff", -1), ("fwd_pe_eff", -1), ("ps", -1), ("pb_eff", -1), ("ev_ebitda_eff", -1)]),
+    "vrednovanje": (0.35, [("pe_eff", -1), ("fwd_pe_eff", -1), ("ps", -1), ("pb_eff", -1), ("ev_ebitda_eff", -1), ("p_fcf_eff", -1)]),
     "rast": (0.25, [("rast_prihoda", 1), ("rast_eps", 1), ("rast_prihoda_prognoza", 1), ("rast_eps_prognoza", 1)]),
     "profitabilnost": (0.20, [("neto_marza", 1), ("roe", 1), ("fcf_marza", 1)]),
     "fin_snaga": (0.10, [("dug_kapital", -1), ("tekuca_likvidnost", 1)]),
     "analiticari": (0.10, [("potencijal", 1), ("preporuka_eff", -1)]),
 }
+VRIJEDNOST_USPOREDBA = {"vrednovanje": "industrija", "rast": "industrija", "profitabilnost": "industrija",
+                        "fin_snaga": "industrija", "analiticari": "svijet"}
 LOSE = 1e9  # vrijednost za "najgore moguće" (npr. negativna zarada kod P/E)
 
 
@@ -230,22 +276,49 @@ def fx_history():
             rows = csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode("utf-8")))
             for row in rows:
                 d = row.pop("Date")
-                if d >= "2024-01-01":
+                if d >= "2020-06-01":
                     _FX_HIST[d] = {k.strip(): float(v) for k, v in row.items() if k and k.strip() and v and v.strip() not in ("N/A", "")}
         except Exception as e:
             print(f"Povijesni tečajevi ECB-a nisu dostupni: {e}", file=sys.stderr)
     return _FX_HIST
 
 
-def fx_on(date, cur):
+def fx_on(date, cur, strogo_prije=False):
     """Tečaj ECB-a (jedinica valute za 1 EUR) na dan ili zadnji radni dan prije njega."""
     if cur == "EUR":
         return 1.0
     hist = fx_history()
-    for d in sorted((d for d in hist if d <= date), reverse=True)[:10]:
+    for d in sorted((d for d in hist if (d < date if strogo_prije else d <= date)), reverse=True)[:10]:
         if cur in hist[d]:
             return hist[d][cur]
     return None
+
+
+def eur_returns(r, now):
+    """Prinosi preračunati u eure (za dionice u stranoj valuti uključuju promjenu tečaja)."""
+    val, out = r.get("valuta"), {}
+    danas = now.strftime("%Y-%m-%d")
+    for key in ["promjena_1d", "perf_1t", "perf_1m", "perf_3m", "perf_6m", "perf_ytd", "perf_1g", "perf_3g", "perf_5g"]:
+        p = r.get(key)
+        if p is None or not val:
+            continue
+        if val == "EUR":
+            out[key] = p
+            continue
+        hist = fx_history()
+        zadnji = max((d for d in hist if d <= danas), default=None)
+        if not zadnji:
+            continue
+        if key == "promjena_1d":
+            prije = fx_on(zadnji, val, strogo_prije=True)
+        elif key == "perf_ytd":
+            prije = fx_on(f"{now.year - 1}-12-31", val)
+        else:
+            prije = fx_on((now - timedelta(days=PERIOD_DANA[key])).strftime("%Y-%m-%d"), val)
+        sad = fx_on(zadnji, val)
+        if prije and sad:
+            out[key] = ((1 + p / 100) * prije / sad - 1) * 100
+    r["perf_eur"] = out
 
 
 def dividend_info(r, yahoo=None, tecaji=None):
@@ -361,15 +434,99 @@ def trend_score(rec):
     return pts / total * 100 if total else None
 
 
-def rank(records):
+def prepare_fundamentals(r, tec):
+    """Fundamenti (tržišna kap., EPS) na TradingViewu mogu biti u valuti izvještaja (npr. USD),
+    pa ih preračunavamo u valutu trgovanja."""
+    val = r.get("valuta")
+    fval = r.get("valuta_fundamenta") or val
+    r["valuta_fundamenta_izvorna"] = fval
+    if fval and val and fval != val and fval in tec and val in tec:
+        for key in ("trzisna_kap", "eps", "eps_razrijedjeni"):
+            if r.get(key) is not None:
+                r[key] = r[key] / tec[fval] * tec[val]
+        r["valuta_fundamenta"] = val
+
+
+def fetch_universe(tec):
+    """Referentna skupina: sve dionice svijeta s tržišnom kapitalizacijom iznad 1 mlrd. USD."""
+    body = {"filter": [{"left": "market_cap_basic", "operation": "greater", "right": 1e9},
+                       {"left": "type", "operation": "equal", "right": "stock"},
+                       {"left": "is_primary", "operation": "equal", "right": True}],
+            "columns": UNIVERSE_FIELDS, "range": [0, 25000]}
+    try:
+        r = requests.post(TV_URL, json=body, headers=HEADERS, timeout=180)
+        r.raise_for_status()
+        rows = r.json().get("data", [])
+    except Exception as e:
+        print(f"Referentna skupina nije dostupna ({e}); uspoređujem samo praćene dionice", file=sys.stderr)
+        return []
+    out = []
+    for row in rows:
+        rec = {TV_FIELDS[f]: clean(v) for f, v in zip(UNIVERSE_FIELDS, row["d"])}
+        if rec.get("cijena") is None:
+            continue
+        prepare_fundamentals(rec, tec)
+        value_inputs(rec, tec)
+        rec["trend"] = trend_score(rec)
+        out.append(rec)
+    print(f"Referentna skupina: {len(out)} dionica")
+    return out
+
+
+def build_ref(universe, records):
+    """Indeksi za brzo traženje usporedivih tvrtki. Bez referentne skupine koriste se praćene dionice."""
+    base = universe if len(universe) >= 100 else records
+    ind, sek = {}, {}
+    for x in base:
+        ind.setdefault(x.get("industrija"), []).append(x)
+        sek.setdefault(x.get("sektor"), []).append(x)
+    return {"svijet": base, "industrija": ind, "sektor": sek, "_c": {},
+            "min": MIN_PEERS if base is universe else 1, "globalno": base is universe}
+
+
+def peer_group(ref, r):
+    for name in ("industrija", "sektor"):
+        g = r.get(name)
+        rows = ref[name].get(g, []) if g else []
+        if len(rows) >= ref["min"]:
+            return name, g, rows
+    return "svijet", None, ref["svijet"]
+
+
+def ref_values(ref, r, key, scope):
+    """Sortirane vrijednosti pokazatelja u referentnoj skupini (svijet ili ista industrija)."""
+    name, g, rows = ("svijet", None, ref["svijet"]) if scope == "svijet" else peer_group(ref, r)
+    ck = (name, g, key)
+    if ck not in ref["_c"]:
+        ref["_c"][ck] = sorted(x[key] for x in rows if x.get(key) is not None)
+    vals = ref["_c"][ck]
+    if name != "svijet" and len(vals) < min(5, ref["min"]):
+        return ref_values(ref, r, key, "svijet")
+    return vals
+
+
+def pct_in(vals, v, smjer):
+    """Postotak usporedivih tvrtki koje su lošije od ove (0-100)."""
+    if v is None or not vals:
+        return None
+    lo, hi = bisect_left(vals, v), bisect_right(vals, v)
+    p = (lo + (hi - lo) / 2) / len(vals) * 100
+    return p if smjer > 0 else 100 - p
+
+
+def _ref(ref, records):
+    return ref if ref is not None else build_ref([], records)
+
+
+def rank(records, ref=None):
+    ref = _ref(ref, records)
     weights = CONFIG["rangiranje"]["tezine"]
     for r in records:
         r["trend"] = trend_score(r)
-    pct = {k: percentile_ranks([r.get(k) for r in records]) for k in weights}
-    for i, r in enumerate(records):
+    for r in records:
         num = den = 0.0
         for k, w in weights.items():
-            p = pct[k][i]
+            p = pct_in(ref_values(ref, r, k, "svijet"), r.get(k), 1)
             if p is not None:
                 num += w * p
                 den += w
@@ -378,6 +535,170 @@ def rank(records):
     for i, r in enumerate(records, 1):
         r["rang"] = i if r["ocjena"] is not None else None
     return records
+
+
+MEDIJANI = ["pe_eff", "fwd_pe_eff", "pb_eff", "ps", "ev_ebitda_eff", "p_fcf_eff", "rast_prihoda", "rast_eps",
+            "neto_marza", "bruto_marza", "roe", "roic_eff", "roa", "fcf_marza", "dug_kapital"]
+
+
+def industry_context(records, ref=None):
+    """Za svaku dionicu zapamti s kojom se skupinom uspoređuje i medijane te skupine."""
+    ref = _ref(ref, records)
+    for r in records:
+        name, g, rows = peer_group(ref, r)
+        med = {}
+        for key in MEDIJANI:
+            vals = [v for v in ref_values(ref, r, key, "industrija") if v != LOSE]
+            med[key.replace("_eff", "")] = round(statistics.median(vals), 2) if vals else None
+        r["usporedba"] = {"razina": name if ref["globalno"] else "praćene dionice", "skupina": g,
+                          "broj_tvrtki": len(rows), "medijani": med}
+
+
+def rank_value(records, ref=None):
+    ref = _ref(ref, records)
+    for r in records:
+        skupine, num, den, detalji = {}, 0.0, 0.0, {}
+        for grupa, (w, metrike) in VRIJEDNOST.items():
+            ps = []
+            for key, smjer in metrike:
+                p = pct_in(ref_values(ref, r, key, VRIJEDNOST_USPOREDBA[grupa]), r.get(key), smjer)
+                if p is not None:
+                    ps.append(p)
+                    detalji[key] = round(p)
+            if ps:
+                skupine[grupa] = round(sum(ps) / len(ps), 1)
+                num += w * skupine[grupa]
+                den += w
+        r["vrijednost_skupine"] = skupine
+        r["percentili"] = detalji
+        # ocjena se daje samo ako postoje barem 3 od 5 skupina i vrednovanje
+        r["ocjena_vrijednosti"] = round(num / den, 1) if len(skupine) >= 3 and "vrednovanje" in skupine else None
+    order = sorted([r for r in records if r["ocjena_vrijednosti"] is not None], key=lambda r: -r["ocjena_vrijednosti"])
+    for i, r in enumerate(order, 1):
+        r["rang_vrijednosti"] = i
+
+
+def rank_quality(records, ref=None):
+    ref = _ref(ref, records)
+    for r in records:
+        num = den = 0.0
+        n = 0
+        for k, d, w in KVALITETA:
+            p = pct_in(ref_values(ref, r, k, "industrija"), r.get(k), d)
+            if p is not None:
+                num += w * p
+                den += w
+                n += 1
+                r.setdefault("percentili", {})[k] = round(p)
+        r["ocjena_kvalitete"] = round(num / den, 1) if n >= 4 else None
+    order = sorted([r for r in records if r["ocjena_kvalitete"] is not None], key=lambda r: -r["ocjena_kvalitete"])
+    for i, r in enumerate(order, 1):
+        r["rang_kvalitete"] = i
+
+
+def fair_value(r):
+    """Procjena fer vrijednosti: medijan Grahamova broja, P/E industrije × EPS i ciljne cijene analitičara."""
+    c, pb = r.get("cijena"), r.get("pb")
+    eps = r.get("eps_razrijedjeni") if r.get("eps_razrijedjeni") is not None else r.get("eps")
+    med_pe = (r.get("usporedba") or {}).get("medijani", {}).get("pe")
+    procjene = {}
+    if c and eps and eps > 0 and pb and pb > 0:
+        procjene["graham"] = math.sqrt(22.5 * eps * c / pb)
+    if eps and eps > 0 and med_pe:
+        procjene["pe_industrije"] = med_pe * eps
+    if (r.get("broj_analiticara") or 0) >= 3 and r.get("potencijal") is not None and c:
+        procjene["analiticari"] = c * (1 + r["potencijal"] / 100)
+    k = r.get("eur_tecaj")
+    r["fer_procjene"] = {n: {"iznos": v, "eur": v * k if k else None} for n, v in procjene.items()}
+    if len(procjene) >= 2 and c:
+        fv = statistics.median(procjene.values())
+        r["fer_vrijednost"] = fv
+        r["fer_vrijednost_eur"] = fv * k if k else None
+        r["do_fer_vrijednosti"] = (fv / c - 1) * 100
+    else:
+        r["fer_vrijednost"] = r["fer_vrijednost_eur"] = r["do_fer_vrijednosti"] = None
+
+
+def fetch_indices():
+    """Prinosi usporednih indeksa; za Zagrebačku burzu tržišni prosjek svih dionica (približno CROBEX)."""
+    out = {}
+    polja = [k for k, _ in PERF_POLJA]
+    try:
+        for row in tv_scan(list(INDEKSI), polja):
+            out[row["s"]] = {"naziv": INDEKSI[row["s"]], **{n: clean(v) for (_, n), v in zip(PERF_POLJA, row["d"])}}
+    except Exception as e:
+        print(f"Indeksi nisu dostupni: {e}", file=sys.stderr)
+    try:
+        body = {"filter": [{"left": "exchange", "operation": "equal", "right": "ZSE"},
+                           {"left": "type", "operation": "equal", "right": "stock"}],
+                "columns": ["market_cap_basic", "float_shares_percent_current"] + polja, "range": [0, 500]}
+        r = requests.post(TV_URL, json=body, headers=HEADERS, timeout=60)
+        r.raise_for_status()
+        rows = [x["d"] for x in r.json().get("data", [])]
+        # ponder: slobodno dostupna tržišna kapitalizacija, najviše 10 % po dionici (kao kod CROBEX-a)
+        w = [(clean(d[0]) or 0) * (clean(d[1]) or 100) / 100 for d in rows]
+        for _ in range(5):
+            tot = sum(w) or 1
+            w = [min(x, 0.10 * tot) for x in w]
+        zse = {"naziv": "Zagrebačka burza (prosjek tržišta, približno CROBEX)", "broj": len(rows)}
+        for i, (_, n) in enumerate(PERF_POLJA):
+            par = [(wi, clean(d[2 + i])) for wi, d in zip(w, rows) if clean(d[2 + i]) is not None and wi > 0]
+            zse[n] = sum(a * b for a, b in par) / sum(a for a, _ in par) if par else None
+        if len(rows) >= 10:
+            out["ZSE"] = zse
+        print(f"ZSE prosjek iz {len(rows)} dionica")
+    except Exception as e:
+        print(f"Prosjek Zagrebačke burze nije dostupan: {e}", file=sys.stderr)
+    return out
+
+
+def yahoo_extras(symbol):
+    """Za strane dionice: revizije prognoza analitičara, trgovanje članova uprave i razvodnjavanje."""
+    import yfinance as yf
+
+    t, out = yf.Ticker(symbol), {}
+    try:
+        er = t.eps_revisions
+        if er is not None and not er.empty and "0y" in er.index:
+            row = {str(k).lower(): v for k, v in er.loc["0y"].items()}
+            up, down = row.get("uplast30days"), row.get("downlast30days")
+            out["revizije_gore"] = int(up) if up == up and up is not None else None
+            out["revizije_dolje"] = int(down) if down == down and down is not None else None
+    except Exception as e:
+        print(f"  revizije {symbol}: {e}", file=sys.stderr)
+    try:
+        ip = t.insider_purchases
+        if ip is not None and not ip.empty:
+            lab = ip.columns[0]
+            d = {str(x[lab]).strip(): x for _, x in ip.iterrows()}
+
+            def g(name, col):
+                x = d.get(name)
+                v = x[col] if x is not None and col in x else None
+                return None if v is None or v != v else int(v)
+            out["insider_kupnje"], out["insider_prodaje"] = g("Purchases", "Trans"), g("Sales", "Trans")
+    except Exception as e:
+        print(f"  insideri {symbol}: {e}", file=sys.stderr)
+    try:
+        bs = t.balance_sheet
+        if bs is not None and "Ordinary Shares Number" in bs.index:
+            sh = bs.loc["Ordinary Shares Number"].dropna()
+            if len(sh) >= 2 and float(sh.iloc[1]):
+                out["razvodnjavanje"] = (float(sh.iloc[0]) / float(sh.iloc[1]) - 1) * 100
+    except Exception as e:
+        print(f"  dionice {symbol}: {e}", file=sys.stderr)
+    return out
+
+
+def max_drawdown(rows):
+    """Najveći pad od prethodnog vrha (u %), iz dnevnih cijena."""
+    vrh, pad = None, 0.0
+    for _, c, *_ in rows:
+        if c is None:
+            continue
+        vrh = c if vrh is None or c > vrh else vrh
+        pad = min(pad, (c / vrh - 1) * 100)
+    return pad
 
 
 def value_inputs(r, tec):
@@ -408,54 +729,16 @@ def value_inputs(r, tec):
     pe_for_peg = r.get("pe")
     r["peg"] = pe_for_peg / g if pe_for_peg and pe_for_peg > 0 and g and g > 0 else None
     r["roic_eff"] = r.get("roic") if r.get("roic") is not None else r.get("roe")
+    pf = r.get("p_fcf")
+    r["p_fcf_eff"] = pf if pf is not None and pf > 0 else (LOSE if pf is not None else None)
+    r["fcf_prinos"] = 100 / pf if pf else None
+    r["prinos_zarade"] = 100 / ev if ev and ev > 0 else (-1.0 if ev is not None else None)
+    r["banka"] = "bank" in (r.get("industrija") or "").lower()
     # preporuka analitičara: 1 = jaka kupnja ... 5 = jaka prodaja; manje od 3 analitičara = premalo pouzdano
     n = r.get("broj_analiticara") or 0
     r["preporuka_eff"] = r.get("preporuka_analiticara") if n >= 3 else None
     if n < 3:
         r["potencijal_eff_napomena"] = "premalo analitičara" if n else None
-
-
-def rank_value(records):
-    total_w = sum(w for w, _ in VRIJEDNOST.values())
-    for grupa, (w, metrike) in VRIJEDNOST.items():
-        for key, smjer in metrike:
-            vals = [(r.get(key) * smjer) if r.get(key) is not None else None for r in records]
-            pct = percentile_ranks(vals)
-            for r, p in zip(records, pct):
-                r.setdefault("_pv", {}).setdefault(grupa, []).append(p)
-    for r in records:
-        skupine, num, den = {}, 0.0, 0.0
-        for grupa, (w, _) in VRIJEDNOST.items():
-            ps = [p for p in r["_pv"][grupa] if p is not None]
-            if ps:
-                skupine[grupa] = round(sum(ps) / len(ps), 1)
-                num += w * skupine[grupa]
-                den += w
-        r["vrijednost_skupine"] = skupine
-        # ocjena se daje samo ako postoje barem 3 od 5 skupina i vrednovanje
-        r["ocjena_vrijednosti"] = round(num / den, 1) if len(skupine) >= 3 and "vrednovanje" in skupine else None
-        del r["_pv"]
-    order = sorted([r for r in records if r["ocjena_vrijednosti"] is not None], key=lambda r: -r["ocjena_vrijednosti"])
-    for i, r in enumerate(order, 1):
-        r["rang_vrijednosti"] = i
-
-
-def rank_quality(records):
-    pct = {k: percentile_ranks([(r.get(k) * d) if r.get(k) is not None else None for r in records])
-           for k, d, _ in KVALITETA}
-    for i, r in enumerate(records):
-        num = den = 0.0
-        n = 0
-        for k, _, w in KVALITETA:
-            p = pct[k][i]
-            if p is not None:
-                num += w * p
-                den += w
-                n += 1
-        r["ocjena_kvalitete"] = round(num / den, 1) if n >= 4 else None
-    order = sorted([r for r in records if r["ocjena_kvalitete"] is not None], key=lambda r: -r["ocjena_kvalitete"])
-    for i, r in enumerate(order, 1):
-        r["rang_kvalitete"] = i
 
 
 def _uvjet(opis, vrijednost, ok):
@@ -466,16 +749,15 @@ def _f(v, d=1, suf=""):
     return "–" if v is None else f"{v:,.{d}f}{suf}".replace(",", " ").replace(".", ",")
 
 
-def investor_filters(records):
+def investor_filters(records, ref=None):
     """Pojednostavljeni kriteriji poznatih investitora. ok: True/False, None = nema podataka."""
-    # Greenblatt: gornja trećina po povratu na kapital i po prinosu zarade (1 / EV/EBITDA)
-    def top_third(key, sign):
-        vals = sorted([r[key] * sign for r in records if r.get(key) is not None], reverse=True)
-        return vals[max(0, len(vals) // 3 - 1)] if vals else None
-    for r in records:
-        ev = r.get("ev_ebitda")
-        r["prinos_zarade"] = 100 / ev if ev and ev > 0 else (-1.0 if ev is not None else None)
-    prag_roc, prag_ey = top_third("roic_eff", 1), top_third("prinos_zarade", 1)
+    ref = _ref(ref, records)
+
+    # Greenblatt: gornja trećina referentne skupine po povratu na kapital i po prinosu zarade (1 / EV/EBITDA)
+    def top_third(key):
+        vals = [x[key] for x in ref["svijet"] if x.get(key) is not None and x.get("sektor") != "Finance"]
+        return sorted(vals)[int(len(vals) * 2 / 3)] if vals else None
+    prag_roc, prag_ey = top_third("roic_eff"), top_third("prinos_zarade")
 
     for r in records:
         pe, pb, de = r.get("pe"), r.get("pb"), r.get("dug_kapital")
@@ -491,20 +773,24 @@ def investor_filters(records):
             _uvjet("P/E × P/B ispod 22,5", _f(pe * pb if pe and pb else None), False if eps_neg else ok(pe and pb and 0 < pe * pb <= 22.5, pe, pb)),
             _uvjet("Isplaćuje dividendu", _f(r.get("div_prinos"), 2, " %"), ok((r.get("div_prinos") or 0) > 0, r.get("div_prinos"))),
         ]
+        banka = r.get("banka")
         f["buffett"] = [
             _uvjet("ROE iznad 15 %", _f(r.get("roe"), 1, " %"), ok((r.get("roe") or 0) > 15, r.get("roe"))),
             _uvjet("Neto marža iznad 10 %", _f(r.get("neto_marza"), 1, " %"), ok((r.get("neto_marza") or 0) > 10, r.get("neto_marza"))),
-            _uvjet("Dug / kapital ispod 0,5", _f(de, 2), ok(de is not None and de < 0.5, de)),
-            _uvjet("Pozitivan slobodni novčani tok", _f(r.get("fcf_marza"), 1, " %"), ok((r.get("fcf_marza") or 0) > 0, r.get("fcf_marza"))),
+            _uvjet("ROA iznad 1 % (mjerilo za banke umjesto duga)", _f(r.get("roa"), 2, " %"), ok((r.get("roa") or 0) > 1, r.get("roa")))
+            if banka else _uvjet("Dug / kapital ispod 0,5", _f(de, 2), ok(de is not None and de < 0.5, de)),
         ]
+        if not banka:
+            f["buffett"].append(_uvjet("Pozitivan slobodni novčani tok", _f(r.get("fcf_marza"), 1, " %"), ok((r.get("fcf_marza") or 0) > 0, r.get("fcf_marza"))))
         peg = r.get("peg")
         f["lynch"] = [
             _uvjet("PEG između 0 i 1", _f(peg, 2), False if eps_neg else ok(peg is not None and 0 < peg < 1, peg)),
-            _uvjet("Dug / kapital ispod 1", _f(de, 2), ok(de is not None and de < 1, de)),
         ]
+        if not banka:
+            f["lynch"].append(_uvjet("Dug / kapital ispod 1", _f(de, 2), ok(de is not None and de < 1, de)))
         f["greenblatt"] = [
-            _uvjet("Gornja trećina po povratu na kapital", _f(r.get("roic_eff"), 1, " %"), ok(r.get("roic_eff") is not None and prag_roc is not None and r["roic_eff"] >= prag_roc, r.get("roic_eff"))),
-            _uvjet("Gornja trećina po prinosu zarade", _f(r.get("prinos_zarade"), 1, " %"), ok(r.get("prinos_zarade") is not None and prag_ey is not None and r["prinos_zarade"] >= prag_ey, r.get("prinos_zarade"))),
+            _uvjet("Gornja trećina svjetskih tvrtki po povratu na kapital", _f(r.get("roic_eff"), 1, " %"), ok(r.get("roic_eff") is not None and prag_roc is not None and r["roic_eff"] >= prag_roc, r.get("roic_eff"))),
+            _uvjet("Gornja trećina svjetskih tvrtki po prinosu zarade", _f(r.get("prinos_zarade"), 1, " %"), ok(r.get("prinos_zarade") is not None and prag_ey is not None and r["prinos_zarade"] >= prag_ey, r.get("prinos_zarade"))),
         ]
         mx = r.get("max_52t")
         od_vrha = (c / mx - 1) * 100 if c and mx else None
@@ -525,6 +811,9 @@ def investor_filters(records):
             vals = [u["ok"] for u in uvjeti]
             out[k] = {"uvjeti": uvjeti,
                       "prolazi": False if False in vals else (None if None in vals else True)}
+        if r.get("sektor") == "Finance":
+            out["greenblatt"] = {"uvjeti": f["greenblatt"], "prolazi": None,
+                                 "napomena": "ne primjenjuje se na banke i financijske tvrtke"}
         r["filtri"] = out
         r["broj_filtara"] = sum(1 for v in out.values() if v["prolazi"])
 
@@ -573,30 +862,46 @@ def main():
                     "vrsta_odabira": s.get("vrsta_odabira")})
         records.append(rec)
 
-    records = rank(records)
-
     # Preračun u eure po dnevnom referentnom tečaju ECB-a
     tecaji = fx_rates()
+    tec = dict(tecaji, EUR=1.0)
     for r in records:
         val = r.get("valuta")
         k = 1.0 if val == "EUR" else (1 / tecaji[val] if val in tecaji else None)
         r["eur_tecaj"] = k
         r["cijena_eur"] = r["cijena"] * k if k and r.get("cijena") is not None else None
-        # Fundamentalni podaci (tržišna kap., EPS) na TradingViewu mogu biti u valuti izvještaja (npr. USD),
-        # pa ih preračunavamo u valutu trgovanja i u eure.
-        fval = r.get("valuta_fundamenta") or val
-        r["valuta_fundamenta_izvorna"] = fval
-        tec = dict(tecaji, EUR=1.0)
-        if fval and val and fval != val and fval in tec and val in tec:
-            for key in ("trzisna_kap", "eps", "eps_razrijedjeni"):
-                if r.get(key) is not None:
-                    r[key] = r[key] / tec[fval] * tec[val]
-            r["valuta_fundamenta"] = val
+        prepare_fundamentals(r, tec)
         r["trzisna_kap_eur"] = r["trzisna_kap"] * k if k and r.get("trzisna_kap") is not None else None
+        r["promet_eur"] = r["prosj_volumen_30d"] * r["cijena_eur"] if r.get("prosj_volumen_30d") and r.get("cijena_eur") else None
+        if r.get("piotroski") is None:
+            r["piotroski"] = r.get("piotroski_god")
+        for key in ("sljedeci_rezultati", "zadnji_rezultati"):
+            r[key] = tv_date(r.get(key))
+        if r.get("sljedeci_rezultati") and r["sljedeci_rezultati"] < now.strftime("%Y-%m-%d"):
+            r["sljedeci_rezultati"] = None
         value_inputs(r, tec)
-    rank_value(records)
-    rank_quality(records)
-    investor_filters(records)
+        if r.get("banka"):
+            r["altman_z"] = None  # Altmanov Z-score nije primjenjiv na banke
+        eur_returns(r, now)
+
+    universe = fetch_universe(tec)
+    ref = build_ref(universe, records)
+    records = rank(records, ref)
+    industry_context(records, ref)
+    rank_value(records, ref)
+    rank_quality(records, ref)
+    investor_filters(records, ref)
+    for r in records:
+        fair_value(r)
+
+    # Usporedba s indeksom tržišta na kojem dionica kotira
+    indeksi = fetch_indices()
+    for r in records:
+        key = BURZA_INDEKS.get(r.get("burza"))
+        idx = indeksi.get(key)
+        r["indeks"] = idx["naziv"] if idx else None
+        r["vs_indeks"] = {n: r[n] - idx[n] for _, n in PERF_POLJA
+                          if idx and r.get(n) is not None and idx.get(n) is not None}
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
@@ -637,9 +942,17 @@ def main():
                 div = yahoo_last_dividend(s["yahoo"])
             except Exception as e:
                 print(f"Dividende s Yahooa nisu dostupne za {s['yahoo']}: {e}", file=sys.stderr)
+        extra = {}
+        if s.get("yahoo"):
+            try:
+                extra = yahoo_extras(s["yahoo"])
+            except Exception as e:
+                print(f"Dodatni podaci s Yahooa nisu dostupni za {s['yahoo']}: {e}", file=sys.stderr)
         for r in records:
             if r["oznaka"] == s["oznaka"]:
                 dividend_info(r, div, tecaji)
+                r.update(extra)
+                r["max_pad_1g"] = max_drawdown(rows[-260:]) if len(rows) >= 120 else None
         (HIST_DIR / f"{s['oznaka']}.json").write_text(
             json.dumps({"izvor": izvor, "podaci": rows}, ensure_ascii=False), encoding="utf-8")
         povijest[s["oznaka"]] = [[d, c] for d, c, _ in rows[-90:]]
@@ -648,7 +961,8 @@ def main():
     OUT_PATH.write_text(
         json.dumps(
             {"azurirano": now.isoformat(timespec="minutes"), "dionice": records, "povijest": povijest,
-             "tecaji_ecb": tecaji},
+             "tecaji_ecb": tecaji,
+             "referenca": {"broj_tvrtki": len(universe), "indeksi": indeksi}},
             ensure_ascii=False, indent=1,
         ),
         encoding="utf-8",
