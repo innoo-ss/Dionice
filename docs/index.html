@@ -175,9 +175,9 @@
   .tool-rows { display: flex; flex-direction: column; gap: 8px; }
   .kvl { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
   .kvl h3 { margin: 0 0 6px; font-size: 14px; }
-  .kv { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); }
-  .kv:last-child { border-bottom: 0; }
-  .kv > span:last-child { text-align: right; }
+  .kvr { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .kvr:last-child { border-bottom: 0; }
+  .kvr > span:last-child { text-align: right; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
   .ind-tbl { width: 100%; font-size: 13px; }
   .ind-tbl th, .ind-tbl td { padding: 6px 8px; }
@@ -251,7 +251,7 @@
     <div class="section-head">
       <div>
         <h2>Rang dionica</h2>
-        <div class="sub">Tri ocjene (0–100): <b>momentum</b> (kako se cijena kreće), <b>vrijednost</b> (je li tvrtka povoljna) i <b>kvaliteta</b> (koliko je tvrtka dobra), te koje kriterije poznatih investitora prolazi. Klikni redak za detalje.</div>
+        <div class="sub">Tri ocjene (0–100) u odnosu na svjetsko tržište: <b>momentum</b> (kako se cijena kreće), <b>vrijednost</b> (je li tvrtka povoljna) i <b>kvaliteta</b> (koliko je tvrtka dobra), te koje kriterije poznatih investitora prolazi. Klikni redak za detalje.</div>
         <div class="controls" id="rank-by" style="margin-top:10px"><span class="muted" style="align-self:center;font-size:12px">Rangiraj po:</span>
           <button data-r="ocjena" aria-pressed="true">Momentumu</button><button data-r="ocjena_vrijednosti" aria-pressed="false">Vrijednosti</button><button data-r="ocjena_kvalitete" aria-pressed="false">Kvaliteti</button><button data-r="broj_filtara" aria-pressed="false">Filtrima investitora</button></div>
       </div>
@@ -809,7 +809,7 @@ function scoreCompare(el, s, key = "ocjena") {
     </div>`).join("");
 }
 
-const kv = (l, v, tip) => `<div class="kv"><span class="muted"${tipAttr(tip || l)}>${l}</span><span>${v}</span></div>`;
+const kv = (l, v, tip) => `<div class="kvr"><span class="muted"${tipAttr(tip || l)}>${l}</span><span>${v}</span></div>`;
 function industrySub(s) {
   const u = s.usporedba;
   if (!u) return "";
@@ -864,7 +864,7 @@ function healthRows(s) {
     kv("Neto dug / EBITDA", s.neto_dug_ebitda == null ? "–" : s.neto_dug_ebitda < 0 ? `${ndebt(s.neto_dug_ebitda)} <span class="muted">više gotovine nego duga</span>` : ndebt(s.neto_dug_ebitda)),
     kv("Pokrivenost kamata", s.pokrivenost_kamata == null ? "–" : `<span class="${s.pokrivenost_kamata < 3 ? "bad" : ""}">${fmt(s.pokrivenost_kamata, 1)}×</span>`),
     kv("Dug / kapital", fmt(s.dug_kapital, 2)),
-    kv("Tekuća likvidnost", fmt(s.tekuca_likvidnost, 2)),
+    kv("Tekuća likvidnost", s.banka ? '<span class="muted">ne primjenjuje se na banke</span>' : fmt(s.tekuca_likvidnost, 2)),
     kv("Najveći pad (1 g.)", s.max_pad_1g == null ? '<span class="muted">skuplja se povijest</span>' : pct(s.max_pad_1g)),
     kv("Pad od vrha", pct(od)),
     kv("Volatilnost (mj.)", pctTxt(s.volatilnost_m, 2)),
