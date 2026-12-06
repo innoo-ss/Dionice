@@ -132,7 +132,9 @@
   .chg::before { font-size: 9px; margin-right: 3px; vertical-align: 1px; }
   .chg.up::before { content: "▲"; color: var(--good); }
   .chg.down::before { content: "▼"; color: var(--bad); }
-  .range { display: inline-block; width: 70px; height: 6px; background: var(--track); border-radius: 3px; position: relative; vertical-align: middle; margin: 0 6px; }
+  .range { display: inline-block; width: 100px; height: 6px; background: #1b202b; border-radius: 3px; position: relative; vertical-align: middle; margin: 0 12px 0 8px; }
+  .range b { position: absolute; top: 0; bottom: 0; background: #3a4457; border-radius: 3px; }
+  .range u { position: absolute; top: -2px; width: 10px; height: 10px; border-radius: 50%; background: var(--aqua); border: 2px solid var(--surface); transform: translateX(-5px); }
   .range i { position: absolute; top: -3px; width: 4px; height: 12px; border-radius: 2px; background: var(--text); transform: translateX(-2px); }
   .muted { color: var(--text-2); }
   .spark { vertical-align: middle; }
@@ -425,7 +427,7 @@ const TIPS = {
   "1 god.": "Promjena cijene u zadnjih godinu dana.",
   "Kretanje": "Mali graf kretanja cijene u zadnjih nekoliko mjeseci.",
   "Trend": "Rastući: cijena je iznad prosjeka zadnjih 50 i 200 dana. Padajući: ispod njih.",
-  "Raspon 52 t.": "Najniža i najviša cijena u zadnjih 52 tjedna; oznaka pokazuje gdje je cijena danas.",
+  "Raspon 52 t.": "Siva traka: najniža i najviša cijena u zadnja 52 tjedna (u EUR). Bijela crta: današnja cijena. Zelena točka: prosječna ciljna cijena analitičara. Prijeđi mišem preko trake za brojke.",
   "Raspon 52 tjedna": "Najniža i najviša cijena u zadnjih 52 tjedna.",
   "RSI": "Indeks relativne snage (0–100). Iznad 70: možda pregrijano; ispod 30: možda preprodano.",
   "Tehnički signal": "Zbirni signal tehničkih pokazatelja s TradingViewa, od jake prodaje do jake kupnje.",
@@ -477,8 +479,13 @@ function trendTxt(s) {
 }
 function range52(s) {
   if (s.min_52t == null || s.max_52t == null || s.cijena == null) return "–";
-  const p = Math.max(0, Math.min(100, (s.cijena - s.min_52t) / ((s.max_52t - s.min_52t) || 1) * 100));
-  return `<span class="muted">${fmt(s.min_52t)}</span><span class="range" title="${fmt(p, 0)} % raspona"><i style="left:${p}%"></i></span><span class="muted">${fmt(s.max_52t)}</span>`;
+  const k = s.eur_tecaj || 1, lo = s.min_52t * k, hi = s.max_52t * k, c = s.cijena * k;
+  const tgt = (s.broj_analiticara || 0) >= 1 && s.potencijal != null ? c * (1 + s.potencijal / 100) : null;
+  const a = Math.min(lo, tgt ?? lo, c), b = Math.max(hi, tgt ?? hi, c), P = v => Math.max(0, Math.min(100, (v - a) / ((b - a) || 1) * 100));
+  const f = v => fmt(v, v >= 100 ? 0 : 2);
+  const tip = [`Danas ${fmt(c)} €`, `${fmt((c / hi - 1) * 100, 1)} % od 52-tj. vrha (${fmt(hi)} €)`, `+${fmt((c / lo - 1) * 100, 1)} % od 52-tj. dna (${fmt(lo)} €)`,
+    tgt != null ? `Ciljna cijena analitičara ${fmt(tgt)} € (${s.potencijal > 0 ? "+" : ""}${fmt(s.potencijal, 1)} %)` : "Nema ciljne cijene analitičara"].join(" · ");
+  return `<span data-tip="${esc(tip)}" style="white-space:nowrap"><span class="muted">${f(lo)}</span><span class="range"><b style="left:${P(lo)}%;right:${100 - P(hi)}%"></b>${tgt != null ? `<u style="left:${P(tgt)}%"></u>` : ""}<i style="left:${P(c)}%"></i></span><span class="muted">${f(hi)} €</span></span>`;
 }
 const INV = [
   ["graham", "G", "Benjamin Graham", "Duboka vrijednost: jeftino po zaradi i imovini, uz dividendu."],
@@ -560,6 +567,7 @@ const ALLCOLS = [
   { k: "perX", t: () => `Promjena ${PERIODS[period]}`, tip: "Promjena", sets: ["pregled", "trziste"], r: perCell },
   { k: "vsX", t: "Prema indeksu", sets: ["pregled", "trziste"], r: vsCell },
   { k: "spark", t: "Kretanje", nosort: true, sets: ["pregled"], r: sparkSvg },
+  { k: "poz52", t: "Raspon 52 t.", sets: ["pregled", "trziste"], r: range52 },
   { k: "do_fer_vrijednosti", t: "Do fer vrij.", g: true, sets: ["pregled", "vrednovanje"], r: ferCell },
   { k: "promet_eur", t: "Promet/dan", sets: ["pregled", "trziste"], r: s => s.promet_eur == null ? "–" : `${big(s.promet_eur)} €` },
   // vrednovanje
@@ -596,7 +604,7 @@ const ALLCOLS = [
   // tržište i kalendar
   { k: "free_float", t: "Free float", sets: ["trziste"], r: s => s.free_float == null ? "–" : `<span class="${s.free_float < 25 ? "warn" : ""}">${fmt(s.free_float, 0)} %</span>` },
   { k: "trend", t: "Trend", g: true, sets: ["trziste"], r: trendTxt },
-  { k: "poz52", t: "Raspon 52 t.", sets: ["trziste"], r: range52 },
+
   { k: "rsi", t: "RSI", sets: ["trziste"], r: s => fmt(s.rsi, 0) },
   { k: "tehnicka_preporuka", t: "Tehnički signal", sets: ["trziste"], r: s => signalTxt(s.tehnicka_preporuka) },
   { k: "sljedeci_rezultati", t: "Sljedeći rezultati", g: true, sets: ["trziste"], r: s => s.sljedeci_rezultati ? fmtDate(s.sljedeci_rezultati) : '<span class="muted">–</span>' },
@@ -896,7 +904,7 @@ function marketRows(s) {
     kv("Trend", trendTxt(s)),
     kv("RSI", `${fmt(s.rsi, 0)} <span class="muted">${s.rsi > 70 ? "pregrijano" : s.rsi < 30 ? "preprodano" : "neutralno"}</span>`),
     kv("Tehnički signal", signalTxt(s.tehnicka_preporuka)),
-    kv("Raspon 52 tjedna", `${fmt(s.min_52t)} – ${fmt(s.max_52t)} ${esc(s.valuta || "")}`),
+    kv("Raspon 52 t.", range52(s)),
     kv("Tržišna kap. (EUR)", s.trzisna_kap_eur == null ? "–" : `${big(s.trzisna_kap_eur)} €`),
   ].join("");
 }
