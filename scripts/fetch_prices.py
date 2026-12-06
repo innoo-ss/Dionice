@@ -211,8 +211,67 @@ def tv_date(v):
         return None
 
 
-def dividend_info(r, yahoo=None):
-    """Ima li dionica dividendu i kolika je zadnja isplata (u valuti trgovanja)."""
+_FX_HIST = None
+
+
+def fx_history():
+    """Povijesni dnevni tečajevi ECB-a {datum: {valuta: tečaj}} (učitava se samo jednom)."""
+    global _FX_HIST
+    if _FX_HIST is None:
+        import csv
+        import io
+        import zipfile
+
+        _FX_HIST = {}
+        try:
+            r = requests.get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip", headers=HEADERS, timeout=60)
+            r.raise_for_status()
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            rows = csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode("utf-8")))
+            for row in rows:
+                d = row.pop("Date")
+                if d >= "2024-01-01":
+                    _FX_HIST[d] = {k.strip(): float(v) for k, v in row.items() if k and k.strip() and v and v.strip() not in ("N/A", "")}
+        except Exception as e:
+            print(f"Povijesni tečajevi ECB-a nisu dostupni: {e}", file=sys.stderr)
+    return _FX_HIST
+
+
+def fx_on(date, cur):
+    """Tečaj ECB-a (jedinica valute za 1 EUR) na dan ili zadnji radni dan prije njega."""
+    if cur == "EUR":
+        return 1.0
+    hist = fx_history()
+    for d in sorted((d for d in hist if d <= date), reverse=True)[:10]:
+        if cur in hist[d]:
+            return hist[d][cur]
+    return None
+
+
+def dividend_info(r, yahoo=None, tecaji=None):
+    """Ima li dionica dividendu i kolika je zadnja isplata (u valuti trgovanja).
+
+    TradingView iznose dividende daje u valuti izvještaja (često USD), preračunate po tečaju
+    na dan dividende, pa ih vraćamo u valutu trgovanja po tečaju ECB-a s istog dana."""
+    val = r.get("valuta")
+    fval = r.get("valuta_fundamenta_izvorna") or val
+    if not yahoo and r.get("div_zadnja_iznos") and fval and val and fval != val:
+        datumi = {"dan bez dividende": tv_date(r.get("div_zadnja_datum")), "isplata": tv_date(r.get("div_zadnja_isplata"))}
+        opcije = {}
+        for opis, d in datumi.items():
+            if d and fx_on(d, fval) and fx_on(d, val):
+                opcije[opis] = r["div_zadnja_iznos"] / fx_on(d, fval) * fx_on(d, val)
+        print(f"  dividenda {r['oznaka']}: {r['div_zadnja_iznos']:.4f} {fval} -> "
+              + ", ".join(f"{k} {v:.4f} {val}" for k, v in opcije.items())
+              + (f"; iz prinosa {r['div_prinos'] * r['cijena'] / 100:.4f}" if r.get("div_prinos") and r.get("cijena") else ""))
+        izracun = opcije.get("dan bez dividende") or opcije.get("isplata")
+        if izracun is None:  # rezerva: današnji tečaj
+            t = dict(tecaji or {}, EUR=1.0)
+            izracun = r["div_zadnja_iznos"] / t[fval] * t[val] if fval in t and val in t else None
+        faktor = izracun / r["div_zadnja_iznos"] if izracun is not None else None
+        r["div_zadnja_iznos"] = round(izracun, 2) if izracun is not None else None
+        if r.get("div_po_dionici_god"):
+            r["div_po_dionici_god"] = r["div_po_dionici_god"] * faktor if faktor else None
     if yahoo:
         datum, iznos, n, god = yahoo
         r.update(div_zadnja=iznos, div_zadnja_datum=datum, div_isplata_godisnje=n, div_godisnje=god,
@@ -523,7 +582,7 @@ def main():
         r["valuta_fundamenta_izvorna"] = fval
         tec = dict(tecaji, EUR=1.0)
         if fval and val and fval != val and fval in tec and val in tec:
-            for key in ("trzisna_kap", "eps", "eps_razrijedjeni", "div_zadnja_iznos", "div_po_dionici_god", "div_po_dionici_kv"):
+            for key in ("trzisna_kap", "eps", "eps_razrijedjeni"):
                 if r.get(key) is not None:
                     r[key] = r[key] / tec[fval] * tec[val]
             r["valuta_fundamenta"] = val
@@ -574,7 +633,7 @@ def main():
                 print(f"Dividende s Yahooa nisu dostupne za {s['yahoo']}: {e}", file=sys.stderr)
         for r in records:
             if r["oznaka"] == s["oznaka"]:
-                dividend_info(r, div)
+                dividend_info(r, div, tecaji)
         (HIST_DIR / f"{s['oznaka']}.json").write_text(
             json.dumps({"izvor": izvor, "podaci": rows}, ensure_ascii=False), encoding="utf-8")
         povijest[s["oznaka"]] = [[d, c] for d, c, _ in rows[-90:]]
