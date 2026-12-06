@@ -81,7 +81,10 @@
   td.left, th.left { text-align: left; }
   tbody tr { cursor: pointer; }
   tbody tr:hover td { background: var(--surface-2); }
-  .sticky-col { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+  .sticky-col { position: sticky; left: 0; background: var(--surface); z-index: 2; width: 46px; min-width: 46px; }
+  .sticky-col2 { position: sticky; left: 46px; background: var(--surface); z-index: 2; box-shadow: 8px 0 10px -8px rgba(0,0,0,.7); border-right: 1px solid var(--border); }
+  th.sticky-col, th.sticky-col2 { z-index: 3; }
+  tbody tr:hover td.sticky-col, tbody tr:hover td.sticky-col2 { background: var(--surface-2); }
   .name { font-weight: 600; }
   .name-row { display: flex; gap: 6px; align-items: center; }
   .ticker { color: var(--text-2); font-size: 12px; display: flex; gap: 6px; align-items: center; margin-top: 2px; }
@@ -145,6 +148,14 @@
   .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
   .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin: 4px 0 8px; }
   .empty { color: var(--text-2); padding: 26px 0; text-align: center; border: 1px dashed var(--border); border-radius: 10px; }
+  [data-tip] { cursor: help; }
+  th[data-tip] { text-decoration: underline dotted rgba(154,164,182,.6); text-underline-offset: 3px; }
+  .tile .lbl[data-tip] { text-decoration: underline dotted rgba(154,164,182,.6); text-underline-offset: 3px; }
+  #tip {
+    position: fixed; z-index: 50; max-width: 260px; pointer-events: none; display: none;
+    background: #0d1017; color: var(--text); border: 1px solid #3a4457; border-radius: 8px;
+    padding: 7px 10px; font-size: 12px; font-weight: 400; line-height: 1.4; box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: normal; text-align: left;
+  }
   footer { padding: 6px 20px 40px; color: var(--text-2); font-size: 12px; max-width: 1440px; margin: 0 auto; }
 </style>
 </head>
@@ -196,8 +207,9 @@
 
 <main class="wrap" id="view-detail" hidden></main>
 
+<div id="tip" role="tooltip"></div>
 <footer>
-  Podaci: TradingView i Yahoo Finance (cijene i povijest), Google News (vijesti). Podaci mogu kasniti i sadržavati pogreške. Ovo nije investicijski savjet.
+  Podaci: TradingView i Yahoo Finance (cijene i povijest), Europska središnja banka (tečajevi), Google News (vijesti). Podaci mogu kasniti i sadržavati pogreške. Ovo nije investicijski savjet.
 </footer>
 
 <script>
@@ -220,6 +232,56 @@ const dshort = d => new Date(d).toLocaleDateString("hr-HR", { day: "numeric", mo
 
 let stocks = [], spark = {}, news = [], newsMeta = null;
 let sortKey = "ocjena", sortDir = -1, marketFilter = "sve", showAll = false;
+
+/* ---------- kratka objašnjenja pokazatelja ---------- */
+const TIPS = {
+  "#": "Mjesto na rang-listi prema ukupnoj ocjeni.",
+  "Ocjena": "Ukupna ocjena 0–100 u odnosu na ostale praćene dionice, prema prinosima i trendu.",
+  "Rang": "Mjesto na rang-listi prema ukupnoj ocjeni.",
+  "Cijena (EUR)": "Zadnja cijena preračunata u eure po dnevnom tečaju Europske središnje banke.",
+  "Izvorna cijena": "Zadnja cijena u valuti burze na kojoj dionica kotira.",
+  "Tržišna kap. (EUR)": "Tržišna vrijednost tvrtke (cijena × broj dionica), preračunata u eure.",
+  "1 dan": "Promjena cijene u odnosu na prethodni trgovinski dan.",
+  "1 tj.": "Promjena cijene u zadnjih tjedan dana.",
+  "1 mj.": "Promjena cijene u zadnjih mjesec dana.",
+  "3 mj.": "Promjena cijene u zadnja 3 mjeseca.",
+  "6 mj.": "Promjena cijene u zadnjih 6 mjeseci.",
+  "Od 1.1.": "Promjena cijene od početka ove godine.",
+  "1 god.": "Promjena cijene u zadnjih godinu dana.",
+  "Kretanje": "Mali graf kretanja cijene u zadnjih nekoliko mjeseci.",
+  "Trend": "Rastući: cijena je iznad prosjeka zadnjih 50 i 200 dana. Padajući: ispod njih.",
+  "Raspon 52 t.": "Najniža i najviša cijena u zadnjih 52 tjedna; oznaka pokazuje gdje je cijena danas.",
+  "Raspon 52 tjedna": "Najniža i najviša cijena u zadnjih 52 tjedna.",
+  "RSI": "Indeks relativne snage (0–100). Iznad 70: možda pregrijano; ispod 30: možda preprodano.",
+  "Tehnički signal": "Zbirni signal tehničkih pokazatelja s TradingViewa, od jake prodaje do jake kupnje.",
+  "P/E": "Cijena / dobit: koliko eura plaćaš za 1 euro godišnje dobiti. Niže = jeftinije.",
+  "P/B": "Cijena / knjigovodstvena vrijednost: cijena u odnosu na neto imovinu tvrtke.",
+  "EPS": "Dobit po dionici u zadnjih 12 mjeseci.",
+  "Div. prinos": "Godišnja dividenda kao postotak cijene dionice.",
+  "Dividendni prinos": "Godišnja dividenda kao postotak cijene dionice.",
+  "Tržišna kap.": "Tržišna vrijednost tvrtke: cijena × broj dionica.",
+  "Volumen": "Broj dionica kojima se trgovalo u zadnjem danu.",
+  "Volatilnost": "Prosječno dnevno kolebanje cijene u zadnjih mjesec dana. Više = rizičnije.",
+  "Volatilnost (mj.)": "Prosječno dnevno kolebanje cijene u zadnjih mjesec dana. Više = rizičnije.",
+  "Beta": "Osjetljivost na tržište: 1 = kao tržište, iznad 1 = jače oscilira, ispod 1 = mirnije.",
+};
+const tipEl = document.getElementById("tip");
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) return;
+  tipEl.textContent = t.dataset.tip; tipEl.style.display = "block";
+  const r = t.getBoundingClientRect();
+  let left = r.left + r.width / 2 - tipEl.offsetWidth / 2;
+  left = Math.max(8, Math.min(window.innerWidth - tipEl.offsetWidth - 8, left));
+  let top = r.bottom + 8; if (top + tipEl.offsetHeight > window.innerHeight - 8) top = r.top - tipEl.offsetHeight - 8;
+  tipEl.style.left = left + "px"; tipEl.style.top = top + "px";
+});
+document.addEventListener("mouseout", e => {
+  const t = e.target.closest("[data-tip]");
+  if (t && !t.contains(e.relatedTarget)) tipEl.style.display = "none";
+});
+window.addEventListener("scroll", () => tipEl.style.display = "none", true);
+const tipAttr = label => TIPS[label] ? ` data-tip="${esc(TIPS[label])}"` : "";
 
 /* ---------- glavna tablica ---------- */
 const sparkSvg = s => {
@@ -244,9 +306,10 @@ function range52(s) {
 }
 const COLS = [
   { k: "rang", t: "#", r: s => medal(s.rang), cls: "sticky-col" },
-  { k: "naziv", t: "Dionica", left: true, r: s => `<div class="name-row"><span class="name">${esc(s.naziv)}</span>${pickChip(s)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div>` },
+  { k: "naziv", t: "Dionica", left: true, cls: "sticky-col2", r: s => `<div class="name-row"><span class="name">${esc(s.naziv)}</span>${pickChip(s)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div>` },
   { k: "ocjena", t: "Ocjena", r: s => s.ocjena == null ? "–" : `<div class="score"><span>${fmt(s.ocjena, 0)}</span><div class="score-bar"><span style="width:${s.ocjena}%"></span></div></div>` },
-  { k: "cijena", t: "Cijena", g: true, r: s => s.cijena == null ? "–" : `${fmt(s.cijena)} <span class="muted">${esc(s.valuta || "")}</span>` },
+  { k: "cijena_eur", t: "Cijena (EUR)", g: true, r: s => s.cijena_eur == null ? "–" : `<b>${fmt(s.cijena_eur)} €</b>` },
+  { k: "cijena", t: "Izvorna cijena", r: s => s.cijena == null ? "–" : `${fmt(s.cijena)} <span class="muted">${esc(s.valuta || "")}</span>` },
   { k: "promjena_1d", t: "1 dan", r: s => pct(s.promjena_1d) },
   { k: "perf_1t", t: "1 tj.", r: s => pct(s.perf_1t) },
   { k: "perf_1m", t: "1 mj.", r: s => pct(s.perf_1m) },
@@ -262,7 +325,7 @@ const COLS = [
   { k: "pe", t: "P/E", g: true, r: s => fmt(s.pe, 1) },
   { k: "pb", t: "P/B", r: s => fmt(s.pb, 1) },
   { k: "div_prinos", t: "Div. prinos", r: s => s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %` },
-  { k: "trzisna_kap", t: "Tržišna kap.", r: s => big(s.trzisna_kap) },
+  { k: "trzisna_kap_eur", t: "Tržišna kap. (EUR)", r: s => s.trzisna_kap_eur == null ? "–" : `${big(s.trzisna_kap_eur)} €` },
   { k: "volumen", t: "Volumen", g: true, r: s => big(s.volumen) },
   { k: "volatilnost_m", t: "Volatilnost", r: s => s.volatilnost_m == null ? "–" : `${fmt(s.volatilnost_m)} %` },
   { k: "beta", t: "Beta", r: s => fmt(s.beta) },
@@ -271,7 +334,7 @@ const COLS = [
 function renderTable() {
   const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
   thead.innerHTML = "<tr>" + COLS.map(c =>
-    `<th class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}" data-k="${c.nosort ? "" : c.k}">${c.t}${sortKey === c.k ? `<span class="arrow">${sortDir < 0 ? "▼" : "▲"}</span>` : ""}</th>`
+    `<th class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}" data-k="${c.nosort ? "" : c.k}"${tipAttr(c.t)}>${c.t}${sortKey === c.k ? `<span class="arrow">${sortDir < 0 ? "▼" : "▲"}</span>` : ""}</th>`
   ).join("") + "</tr>";
   const rows = stocks
     .filter(s => marketFilter === "sve" || (marketFilter === "ZSE" ? s.burza === "ZSE" : marketFilter === "agent" ? s.odabrao_agent : s.burza !== "ZSE"))
@@ -284,7 +347,7 @@ function renderTable() {
       return (typeof x === "string" ? x.localeCompare(y, "hr") : x - y) * sortDir;
     });
   tbody.innerHTML = rows.map(s => s.greska
-    ? `<tr class="err" data-o="${esc(s.oznaka)}"><td class="sticky-col">–</td><td class="left"><div class="name">${esc(s.naziv)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div></td><td colspan="${COLS.length - 2}" class="left">${esc(s.greska)}</td></tr>`
+    ? `<tr class="err" data-o="${esc(s.oznaka)}"><td class="sticky-col">–</td><td class="left sticky-col2"><div class="name">${esc(s.naziv)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div></td><td colspan="${COLS.length - 2}" class="left">${esc(s.greska)}</td></tr>`
     : `<tr data-o="${esc(s.oznaka)}">` + COLS.map(c => `<td class="${c.left ? "left " : ""}${c.g ? "group-start " : ""}${c.cls || ""}">${c.r(s)}</td>`).join("") + "</tr>"
   ).join("");
   tbody.querySelectorAll("tr").forEach(tr => tr.onclick = () => location.hash = "#/" + tr.dataset.o);
@@ -402,17 +465,18 @@ function perfChart(el, s) {
   const items = [["1 tj.", s.perf_1t], ["1 mj.", s.perf_1m], ["3 mj.", s.perf_3m], ["6 mj.", s.perf_6m], ["Od 1.1.", s.perf_ytd], ["1 god.", s.perf_1g]];
   const vals = items.map(i => i[1]).filter(v => v != null);
   if (!vals.length) { el.innerHTML = '<div class="empty">Nema podataka</div>'; return; }
-  const lim = Math.max(...vals.map(Math.abs)) || 1;
-  const W = el.clientWidth || 380, rowH = 34, H = items.length * rowH + 8, lab = 58, mid = lab + (W - lab - 60) / 2, half = (W - lab - 60) / 2;
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const W = el.clientWidth || 380, rowH = 34, H = items.length * rowH + 8, lab = 58, padL = lo < 0 ? 64 : 4, padR = hi > 0 ? 64 : 4;
+  const x0 = lab + padL, x1 = W - padR, X = v => x0 + (v - lo) / ((hi - lo) || 1) * (x1 - x0), zero = X(0);
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Prinos po razdobljima">
-    <line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--border)"/>
+    <line x1="${zero}" x2="${zero}" y1="0" y2="${H}" stroke="var(--border)"/>
     ${items.map(([n, v], i) => {
-      const yy = 4 + i * rowH, w = v == null ? 0 : Math.abs(v) / lim * half, xx = v >= 0 ? mid : mid - w;
-      const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+      const yy = 4 + i * rowH;
+      if (v == null) return `<text x="0" y="${yy + 21}" fill="var(--text-2)" font-size="12">${n}</text><text x="${zero + 6}" y="${yy + 21}" fill="var(--text-2)" font-size="12">–</text>`;
+      const a = Math.min(X(v), zero), w = Math.max(2, Math.abs(X(v) - zero)), col = v >= 0 ? "var(--pos)" : "var(--neg)";
       return `<text x="0" y="${yy + 21}" fill="var(--text-2)" font-size="12">${n}</text>
-        ${v == null ? `<text x="${mid + 6}" y="${yy + 21}" fill="var(--text-2)" font-size="12">–</text>` :
-        `<rect x="${xx}" y="${yy + 6}" width="${Math.max(2, w)}" height="20" rx="4" fill="${col}"/>
-         <text x="${v >= 0 ? mid + w + 6 : mid - w - 6}" y="${yy + 21}" text-anchor="${v >= 0 ? "start" : "end"}" fill="var(--text)" font-size="12" font-weight="600">${v > 0 ? "+" : ""}${fmt(v, 1)} %</text>`}`;
+        <rect x="${a}" y="${yy + 6}" width="${w}" height="20" rx="4" fill="${col}"/>
+        <text x="${v >= 0 ? a + w + 6 : a - 6}" y="${yy + 21}" text-anchor="${v >= 0 ? "start" : "end"}" fill="var(--text)" font-size="12" font-weight="600">${v > 0 ? "+" : ""}${fmt(v, 1)} %</text>`;
     }).join("")}
   </svg>`;
 }
@@ -444,7 +508,7 @@ async function renderDetail(code) {
     ["P/B", fmt(s.pb, 1), "cijena / knjigovodstvena vrijednost"],
     ["EPS", fmt(s.eps), "dobit po dionici"],
     ["Dividendni prinos", s.div_prinos == null ? "–" : `${fmt(s.div_prinos)} %`, ""],
-    ["Tržišna kap.", big(s.trzisna_kap), s.valuta || ""],
+    ["Tržišna kap. (EUR)", s.trzisna_kap_eur == null ? big(s.trzisna_kap) : `${big(s.trzisna_kap_eur)} €`, s.valuta && s.valuta !== "EUR" ? `${big(s.trzisna_kap)} ${s.valuta}` : ""],
     ["Volatilnost (mj.)", s.volatilnost_m == null ? "–" : `${fmt(s.volatilnost_m)} %`, ""],
     ["Beta", fmt(s.beta), "osjetljivost na tržište"],
     ["Raspon 52 tjedna", `${fmt(s.min_52t)} – ${fmt(s.max_52t)}`, ""],
@@ -459,11 +523,11 @@ async function renderDetail(code) {
           <div class="ticker" style="font-size:13px">${esc(s.oznaka)} ${marketChip(s)} ${pickChip(s)} ${s.sektor ? `<span class="muted">${esc(s.sektor)}</span>` : ""}</div>
         </div>
         <div>
-          <div class="bigprice">${fmt(s.cijena)} <small>${esc(s.valuta || "")}</small></div>
-          <div style="text-align:right">${pct(s.promjena_1d)} <span class="muted">danas</span></div>
+          <div class="bigprice">${s.cijena_eur == null ? fmt(s.cijena) : fmt(s.cijena_eur)} <small>${s.cijena_eur == null ? esc(s.valuta || "") : "EUR"}</small></div>
+          <div style="text-align:right">${s.valuta && s.valuta !== "EUR" ? `<span class="muted">${fmt(s.cijena)} ${esc(s.valuta)} · </span>` : ""}${pct(s.promjena_1d)} <span class="muted">danas</span></div>
         </div>
       </div>
-      <div class="tiles" style="margin-top:16px">${tiles.map(([l, val, h]) => `<div class="tile"><div class="lbl">${l}</div><div class="val">${val}</div><div class="hint">${h}</div></div>`).join("")}</div>
+      <div class="tiles" style="margin-top:16px">${tiles.map(([l, val, h]) => `<div class="tile"><div class="lbl"${tipAttr(l)}>${l}</div><div class="val">${val}</div><div class="hint">${h}</div></div>`).join("")}</div>
     </section>
     <section>
       <div class="section-head">
@@ -492,11 +556,14 @@ async function renderDetail(code) {
   const closes = raw.map(r => r[1]), s50 = sma(closes, 50), s200 = sma(closes, 200);
   const all = raw.map((r, i) => ({ d: r[0], c: r[1], v: r[2], s50: s50[i], s200: s200[i] }));
   const src = document.getElementById("hist-src");
-  src.textContent = h ? `Izvor: ${h.izvor}${h.izvor.startsWith("vlastiti") ? " – graf se puni svakim radnim danom" : ""}` : "";
+  src.textContent = h ? `Cijene u ${s.valuta || "izvornoj valuti"} · izvor: ${h.izvor}${h.izvor.startsWith("vlastiti") ? " – graf se puni svakim radnim danom" : ""}` : "";
   const draw = n => {
     const rows = all.slice(-n);
     const pc = document.getElementById("price-chart"), vc = document.getElementById("vol-chart");
-    if (!rows.length) { pc.innerHTML = '<div class="empty">Povijest cijena još se skuplja.</div>'; vc.innerHTML = ""; return; }
+    if (all.length < 3) {
+      pc.innerHTML = `<div class="empty">Za ovu dionicu javni izvor ne daje povijest cijena, pa se graf gradi iz naših dnevnih zapisa.<br>Zasad ${all.length === 1 ? "imamo 1 dan" : `imamo ${all.length} dana`}, a graf će se pojaviti nakon nekoliko radnih dana.<br>Do tada pogledaj <b>prinos po razdobljima</b> ispod.</div>`;
+      vc.innerHTML = ""; return;
+    }
     lineChart(pc, rows, { label: `Cijena dionice ${s.naziv}` });
     if (rows.some(r => r.v)) volumeChart(vc, rows); else vc.innerHTML = '<div class="muted" style="font-size:12px">Volumen po danima još nije dostupan za ovu dionicu.</div>';
   };

@@ -10,6 +10,7 @@ import os
 import re
 import sqlite3
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -32,7 +33,11 @@ LOCALES = {
 
 def google_news(query, lang):
     url = f"https://news.google.com/rss/search?q={quote_plus(query + ' when:2d')}&{LOCALES[lang]}"
-    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (dionice-agent)"}, timeout=30)
+    for pokusaj in range(4):
+        time.sleep(1.5 + pokusaj * 10)
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (dionice-agent)"}, timeout=30)
+        if r.status_code != 429:
+            break
     r.raise_for_status()
     root = ET.fromstring(r.content)
     items = []

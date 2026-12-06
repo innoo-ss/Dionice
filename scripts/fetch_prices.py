@@ -148,6 +148,20 @@ def yahoo_history(symbol):
             for i, c, v in zip(hist.index, hist["Close"], hist["Volume"]) if c == c]
 
 
+def fx_rates():
+    """Tečajevi ECB-a: koliko jedinica strane valute vrijedi 1 EUR."""
+    import xml.etree.ElementTree as ET
+
+    try:
+        r = requests.get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        root = ET.fromstring(r.content)
+        return {c.get("currency"): float(c.get("rate")) for c in root.iter() if c.get("currency")}
+    except Exception as e:
+        print(f"Tečajevi ECB-a nisu dostupni: {e}", file=sys.stderr)
+        return {}
+
+
 def trading_date(now):
     """Datum zadnjeg trgovinskog dana na koji se odnose cijene (jutarnje pokretanje = prethodni dan)."""
     d = now - timedelta(days=1) if now.hour < 12 else now
@@ -264,6 +278,15 @@ def main():
 
     records = rank(records)
 
+    # Preračun u eure po dnevnom referentnom tečaju ECB-a
+    tecaji = fx_rates()
+    for r in records:
+        val = r.get("valuta")
+        k = 1.0 if val == "EUR" else (1 / tecaji[val] if val in tecaji else None)
+        r["eur_tecaj"] = k
+        r["cijena_eur"] = r["cijena"] * k if k and r.get("cijena") is not None else None
+        r["trzisna_kap_eur"] = r["trzisna_kap"] * k if k and r.get("trzisna_kap") is not None else None
+
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
     init_db(con)
@@ -304,7 +327,8 @@ def main():
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(
         json.dumps(
-            {"azurirano": now.isoformat(timespec="minutes"), "dionice": records, "povijest": povijest},
+            {"azurirano": now.isoformat(timespec="minutes"), "dionice": records, "povijest": povijest,
+             "tecaji_ecb": tecaji},
             ensure_ascii=False, indent=1,
         ),
         encoding="utf-8",
