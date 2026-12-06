@@ -1,395 +1,222 @@
 {
- "azurirano": "2026-12-06T16:56+00:00",
+ "azurirano": "2026-12-06T17:33+00:00",
  "dionice": [
   {
-   "cijena": 466.61,
+   "cijena": 324.61,
    "valuta": "USD",
-   "promjena_1d": 1.0175142343746593,
-   "volumen": 9408112,
-   "prosj_volumen_30d": 8181235.766666667,
-   "trzisna_kap": 383086797973.99994,
-   "pe": 756.7466753162504,
-   "pb": 13.832645767348541,
-   "eps": 0.636,
-   "div_prinos": 0,
-   "perf_1t": 35.86361518751456,
-   "perf_1m": 38.23433565397719,
-   "perf_3m": 41.542801674452456,
-   "perf_6m": 73.05566887957572,
-   "perf_ytd": 152.48092635679888,
-   "perf_1g": 138.50439582907384,
-   "max_52t": 474.29,
-   "min_52t": 139.5706,
-   "sma50": 370.8432,
-   "sma200": 291.94025,
-   "rsi": 74.60434099086761,
-   "volatilnost_m": 5.668110743003075,
-   "beta": 0.95262116,
-   "tehnicka_preporuka": 0.5121212121212121,
-   "sektor": "Technology Services",
+   "promjena_1d": 0.34002040122408045,
+   "volumen": 2437527,
+   "prosj_volumen_30d": 2281086.7666666666,
+   "trzisna_kap": 66286626026,
+   "pe": 22.633681729756866,
+   "pb": 8.71094819211799,
+   "eps": 14.4233,
+   "div_prinos": 0.705461938942115,
+   "perf_1t": 6.467906458066853,
+   "perf_1m": 10.788395904436864,
+   "perf_3m": 11.94992412746587,
+   "perf_6m": 35.46865870962357,
+   "perf_ytd": 66.92893139977373,
+   "perf_1g": 55.86018149517453,
+   "max_52t": 330.73,
+   "min_52t": 186.2001,
+   "sma50": 293.4344,
+   "sma200": 267.35810000000004,
+   "rsi": 66.66637498393149,
+   "volatilnost_m": 2.7501678057172647,
+   "beta": -0.32079756,
+   "tehnicka_preporuka": 0.35454545454545455,
+   "sektor": "Industrial Services",
    "valuta_fundamenta": "USD",
-   "ps": 31.088312585334535,
-   "ev_ebitda": 169.8481127270306,
-   "eps_razrijedjeni": 0.6166,
-   "eps_prognoza": 4.279496,
-   "prihodi": 12451000000,
-   "prihodi_prognoza": 14557402963,
-   "rast_prihoda": 30.285558822606127,
-   "rast_eps": -60.89052391221615,
-   "neto_marza": 3.65432495381897,
-   "roe": 2.43771765336191,
-   "fcf_marza": 34.27837121516344,
-   "dug_kapital": 0.09213326356183502,
-   "tekuca_likvidnost": 0.608136667840789,
-   "ciljna_cijena": 421.413043,
-   "potencijal": -9.686238400377189,
-   "preporuka_analiticara": 1.321429,
-   "broj_analiticara": 56,
+   "ps": 2.7979023951845527,
+   "ev_ebitda": 10.189743630628717,
+   "eps_razrijedjeni": 14.3419,
+   "eps_prognoza": 14.330123,
+   "prihodi": 23923000000,
+   "prihodi_prognoza": 24334400429,
+   "rast_prihoda": 27.698302551510622,
+   "rast_eps": -20.21773112375738,
+   "neto_marza": 12.6698156585712,
+   "roe": 45.5652435357787,
+   "fcf_marza": 15.82995443715253,
+   "dug_kapital": 4.0123569794050296,
+   "tekuca_likvidnost": 0.900114591291062,
+   "ciljna_cijena": 346.842105,
+   "potencijal": 6.848866331905978,
+   "preporuka_analiticara": 1.28,
+   "broj_analiticara": 25,
+   "bruto_marza": 32.4624838021987,
+   "roa": 6.45326122827001,
+   "roic": 9.6255835371082,
+   "div_zadnja_iznos": 0.625,
+   "div_zadnja_datum": "2026-11-09",
+   "div_zadnja_isplata": 1794916740,
+   "div_po_dionici_kv": 0.555,
+   "div_po_dionici_god": 2.055,
    "izvor": "TradingView",
-   "naziv": "Palo Alto Networks",
-   "oznaka": "PANW",
-   "burza": "NASDAQ",
-   "odabrao_agent": true,
-   "opis": "Jedna od najvećih svjetskih tvrtki za kibernetičku sigurnost: vatrozidi, zaštita oblaka i mreža te sigurnosne platforme s umjetnom inteligencijom za velike tvrtke.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu momenta iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana).",
-   "vrsta_odabira": "momentum",
+   "naziv": "Cheniere Energy",
+   "oznaka": "LNG",
+   "burza": "NYSE",
+   "odabrao_agent": false,
+   "opis": "Najveći izvoznik ukapljenog prirodnog plina (LNG) iz SAD-a, s terminalima Sabine Pass i Corpus Christi. Većinu plina prodaje dugoročnim ugovorima kupcima u Europi i Aziji.",
+   "razlog_odabira": null,
+   "vrsta_odabira": null,
    "trend": 100.0,
-   "ocjena": 87.5,
+   "ocjena": 89.0,
    "rang": 1,
    "eur_tecaj": 0.9258401999814831,
-   "cijena_eur": 432.00629571335986,
+   "cijena_eur": 300.5369873159893,
    "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 354677157646.51416,
-   "pe_eff": 756.7466753162504,
-   "eps_prognoza_lokalno": 4.279496,
-   "fwd_pe": 109.03386753954204,
-   "fwd_pe_eff": 109.03386753954204,
-   "pb_eff": 13.832645767348541,
-   "ev_ebitda_eff": 169.8481127270306,
-   "rast_prihoda_prognoza": 16.917540462613445,
-   "rast_eps_prognoza": 594.0473564709697,
-   "preporuka_eff": 1.321429,
+   "trzisna_kap_eur": 61370823096.00963,
+   "pe_eff": 22.633681729756866,
+   "eps_prognoza_lokalno": 14.330123,
+   "fwd_pe": 22.65228288689497,
+   "fwd_pe_eff": 22.65228288689497,
+   "pb_eff": 8.71094819211799,
+   "ev_ebitda_eff": 10.189743630628717,
+   "rast_prihoda_prognoza": 1.7196857793754905,
+   "rast_eps_prognoza": -0.08211603762402729,
+   "rast_za_peg": -10.149923580690702,
+   "peg": null,
+   "roic_eff": 9.6255835371082,
+   "preporuka_eff": 1.28,
    "vrijednost_skupine": {
-    "vrednovanje": 14.0,
-    "rast": 55.4,
-    "profitabilnost": 29.7,
-    "fin_snaga": 38.1,
-    "analiticari": 18.8
+    "vrednovanje": 38.2,
+    "rast": 35.9,
+    "profitabilnost": 74.5,
+    "fin_snaga": 4.5,
+    "analiticari": 41.7
    },
-   "ocjena_vrijednosti": 30.4,
-   "rang_vrijednosti": 21
-  },
-  {
-   "cijena": 262.71,
-   "valuta": "USD",
-   "promjena_1d": 1.829528276289767,
-   "volumen": 1484577,
-   "prosj_volumen_30d": 2213600.9,
-   "trzisna_kap": 37018858704,
-   "pe": 44.10031726846956,
-   "pb": 13.856765425547906,
-   "eps": 5.9858,
-   "div_prinos": 0,
-   "perf_1t": 12.044184757111775,
-   "perf_1m": 18.524701105346253,
-   "perf_3m": 50.81807221998966,
-   "perf_6m": 119.2904841402337,
-   "perf_ytd": 134.26966292134833,
-   "perf_1g": 147.1634208298052,
-   "max_52t": 264.04,
-   "min_52t": 96.86,
-   "sma50": 208.7362,
-   "sma200": 155.32434999999998,
-   "rsi": 75.54767777008882,
-   "volatilnost_m": 4.0247415673731375,
-   "beta": 1.1375779,
-   "tehnicka_preporuka": 0.5575757575757576,
-   "sektor": "Consumer Durables",
-   "valuta_fundamenta": "USD",
-   "ps": 5.0317544349773655,
-   "ev_ebitda": 29.017420900861524,
-   "eps_razrijedjeni": 5.9571,
-   "eps_prognoza": 6.750769,
-   "prihodi": 7256143000,
-   "prihodi_prognoza": 7628716983,
-   "rast_prihoda": 19.24754899020385,
-   "rast_eps": 47.08162559873585,
-   "neto_marza": 11.6432517936871,
-   "roe": 30.3421310504844,
-   "fcf_marza": 7.010184336223804,
-   "dug_kapital": 0.288767341215124,
-   "tekuca_likvidnost": 2.04001069836498,
-   "ciljna_cijena": 252.319231,
-   "potencijal": -3.9552240112671666,
-   "preporuka_analiticara": 1,
-   "broj_analiticara": 14,
-   "izvor": "TradingView",
-   "naziv": "SharkNinja",
-   "oznaka": "SN",
-   "burza": "NYSE",
-   "odabrao_agent": true,
-   "opis": "Američki proizvođač malih kućanskih aparata: usisavači i čistači (Shark), kuhinjski aparati poput friteza na vrući zrak (Ninja) te uređaji za njegu kose.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu momenta iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana).",
-   "vrsta_odabira": "momentum",
-   "trend": 100.0,
-   "ocjena": 86.6,
-   "rang": 2,
-   "eur_tecaj": 0.9258401999814831,
-   "cijena_eur": 243.22747893713543,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 34273547545.59763,
-   "pe_eff": 44.10031726846956,
-   "eps_prognoza_lokalno": 6.750769,
-   "fwd_pe": 38.915566508052635,
-   "fwd_pe_eff": 38.915566508052635,
-   "pb_eff": 13.856765425547906,
-   "ev_ebitda_eff": 29.017420900861524,
-   "rast_prihoda_prognoza": 5.1346008892051875,
-   "rast_eps_prognoza": 13.323076664820139,
-   "preporuka_eff": 1,
-   "vrijednost_skupine": {
-    "vrednovanje": 27.3,
-    "rast": 37.8,
-    "profitabilnost": 41.0,
-    "fin_snaga": 42.9,
-    "analiticari": 55.6
+   "ocjena_vrijednosti": 41.9,
+   "rang_vrijednosti": 10,
+   "ocjena_kvalitete": 63.0,
+   "rang_kvalitete": 4,
+   "prinos_zarade": 9.81378959323532,
+   "od_vrha_52t": -1.850452030357086,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "22,6",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "197,2",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,71 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "45,6 %",
+       "ok": true
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "12,7 %",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "4,01",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "15,8 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "4,01",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "9,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "9,8 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "324,61 / 267,36",
+       "ok": true
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "-20,2 %",
+       "ok": false
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-1,9 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-1,9 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "63",
+       "ok": true
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "22,6",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    }
    },
-   "ocjena_vrijednosti": 37.1,
-   "rang_vrijednosti": 17
-  },
-  {
-   "cijena": 4174,
-   "valuta": "DKK",
-   "promjena_1d": 0.9675858732462507,
-   "volumen": 118056,
-   "prosj_volumen_30d": 214689.56666666668,
-   "trzisna_kap": 249926448375.6446,
-   "pe": 55.34069529869259,
-   "pb": 6.916784028837454,
-   "eps": 79.61166369005832,
-   "div_prinos": 0,
-   "perf_1t": 8.078715691351631,
-   "perf_1m": 11.336356361696453,
-   "perf_3m": 89.72727272727273,
-   "perf_6m": 172.81045751633988,
-   "perf_ytd": 109.22305764411027,
-   "perf_1g": 104.50759431651151,
-   "max_52t": 4221,
-   "min_52t": 1512,
-   "sma50": 3186.16,
-   "sma200": 2182.3875,
-   "rsi": 77.62077255133696,
-   "volatilnost_m": 3.099948935754669,
-   "beta": 1.1264564,
-   "tehnicka_preporuka": 0.5121212121212121,
-   "sektor": "Health Technology",
-   "valuta_fundamenta": "DKK",
-   "ps": 9.331629144863786,
-   "ev_ebitda": 28.431629029799748,
-   "eps_razrijedjeni": 78.90353346307192,
-   "eps_prognoza": 13.655817577562326,
-   "prihodi": 4180133291.350746,
-   "prihodi_prognoza": 4861966145.565789,
-   "rast_prihoda": 14.59494817157527,
-   "rast_eps": -52.408064109035834,
-   "neto_marza": 17.0256564390695,
-   "roe": 12.0359567947571,
-   "fcf_marza": 19.790915224252934,
-   "dug_kapital": 0.820780041054792,
-   "tekuca_likvidnost": 2.45419553502694,
-   "ciljna_cijena": 4518.363333333333,
-   "potencijal": 8.250199648618416,
-   "preporuka_analiticara": 1.35,
-   "broj_analiticara": 30,
-   "izvor": "TradingView",
-   "naziv": "Genmab",
-   "oznaka": "GMAB",
-   "burza": "Kopenhagen",
-   "odabrao_agent": true,
-   "opis": "Danska biotehnološka tvrtka koja razvija lijekove na bazi protutijela, najviše za liječenje raka. Njezina tehnologija stoji iza lijeka Darzalex, od čije prodaje dobiva naknade.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu momenta iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana).",
-   "vrsta_odabira": "momentum",
-   "trend": 100.0,
-   "ocjena": 84.2,
-   "rang": 3,
-   "eur_tecaj": 0.1338132769533393,
-   "cijena_eur": 558.5366180032382,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 33443477054.45459,
-   "pe_eff": 55.34069529869259,
-   "eps_prognoza_lokalno": 94.48318705571799,
-   "fwd_pe": 44.17717194000385,
-   "fwd_pe_eff": 44.17717194000385,
-   "pb_eff": 6.916784028837454,
-   "ev_ebitda_eff": 28.431629029799748,
-   "rast_prihoda_prognoza": 16.311270638805865,
-   "rast_eps_prognoza": 19.745191259321217,
-   "preporuka_eff": 1.35,
-   "vrijednost_skupine": {
-    "vrednovanje": 30.1,
-    "rast": 36.7,
-    "profitabilnost": 49.0,
-    "fin_snaga": 40.5,
-    "analiticari": 29.5
-   },
-   "ocjena_vrijednosti": 36.5,
-   "rang_vrijednosti": 18
-  },
-  {
-   "cijena": 384.01,
-   "valuta": "USD",
-   "promjena_1d": 2.772648200187345,
-   "volumen": 6288110,
-   "prosj_volumen_30d": 4360628.9,
-   "trzisna_kap": 136675604018.00002,
-   "pe": null,
-   "pb": 92.60907207643909,
-   "eps": -0.6745,
-   "div_prinos": 0,
-   "perf_1t": 31.61845352344393,
-   "perf_1m": 52.66966167057607,
-   "perf_3m": 36.053144375553586,
-   "perf_6m": 51.686680360246484,
-   "perf_ytd": 93.06686777275013,
-   "perf_1g": 88.51650212811917,
-   "max_52t": 389,
-   "min_52t": 158.83,
-   "sma50": 316.38939999999997,
-   "sma200": 262.43515,
-   "rsi": 69.15938952069367,
-   "volatilnost_m": 6.54031595972755,
-   "beta": 0.930125,
-   "tehnicka_preporuka": 0.5121212121212121,
-   "sektor": "Technology Services",
-   "valuta_fundamenta": "USD",
-   "ps": 48.82844411446567,
-   "ev_ebitda": 840.560255532591,
-   "eps_razrijedjeni": -0.6745,
-   "eps_prognoza": 1.352267,
-   "prihodi": 2732836000,
-   "prihodi_prognoza": 2964030927,
-   "rast_prihoda": 35.734010934867605,
-   "rast_eps": -126.79892400806993,
-   "neto_marza": -8.74732329345778,
-   "roe": -17.0032342064814,
-   "fcf_marza": 11.781973012650594,
-   "dug_kapital": 3.2137162565315998,
-   "tekuca_likvidnost": 3.79670344664478,
-   "ciljna_cijena": 348.741935,
-   "potencijal": -9.184152756438625,
-   "preporuka_analiticara": 1.407895,
-   "broj_analiticara": 38,
-   "izvor": "TradingView",
-   "naziv": "Cloudflare",
-   "oznaka": "NET",
-   "burza": "NYSE",
-   "odabrao_agent": true,
-   "opis": "Globalna mreža koja ubrzava i štiti internetske stranice i aplikacije (CDN, zaštita od DDoS napada, Zero Trust). Sve više nudi i računalstvo na rubu mreže te usluge za AI.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu momenta iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana).",
-   "vrsta_odabira": "momentum",
-   "trend": 100.0,
-   "ocjena": 83.0,
-   "rang": 4,
-   "eur_tecaj": 0.9258401999814831,
-   "cijena_eur": 355.53189519488933,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 126539768556.61514,
-   "pe_eff": 1000000000.0,
-   "eps_prognoza_lokalno": 1.352267,
-   "fwd_pe": 283.97498423018527,
-   "fwd_pe_eff": 283.97498423018527,
-   "pb_eff": 92.60907207643909,
-   "ev_ebitda_eff": 840.560255532591,
-   "rast_prihoda_prognoza": 8.459890275157388,
-   "rast_eps_prognoza": 300.48435878428467,
-   "preporuka_eff": 1.407895,
-   "vrijednost_skupine": {
-    "vrednovanje": 2.4,
-    "rast": 48.2,
-    "profitabilnost": 9.9,
-    "fin_snaga": 42.9,
-    "analiticari": 12.2
-   },
-   "ocjena_vrijednosti": 20.4,
-   "rang_vrijednosti": 22
-  },
-  {
-   "cijena": 70.1,
-   "valuta": "PLN",
-   "promjena_1d": 0.6460875807609312,
-   "volumen": 4596931,
-   "prosj_volumen_30d": 5686740.366666666,
-   "trzisna_kap": 70242581936.70596,
-   "pe": 40.0136994120669,
-   "pb": 7.001619061982806,
-   "eps": 1.9294589898481618,
-   "div_prinos": 0,
-   "perf_1t": 4.626865671641783,
-   "perf_1m": 20.198902606310003,
-   "perf_3m": 55.46684408959856,
-   "perf_6m": 95.9195081050866,
-   "perf_ytd": 126.1290322580645,
-   "perf_1g": 129.49746275986246,
-   "max_52t": 70.77,
-   "min_52t": 25.53,
-   "sma50": 59.4858,
-   "sma200": 42.2846,
-   "rsi": 70.41555194173182,
-   "volatilnost_m": 3.3548167617292464,
-   "beta": 0.6852606,
-   "tehnicka_preporuka": 0.3090909090909091,
-   "sektor": "Retail Trade",
-   "valuta_fundamenta": "PLN",
-   "ps": 5.865263717534444,
-   "ev_ebitda": 19.41840285708215,
-   "eps_razrijedjeni": 1.9156810452337745,
-   "eps_prognoza": 0.576876911,
-   "prihodi": 3216963867.18,
-   "prihodi_prognoza": 3806206807.4446,
-   "rast_prihoda": 8.002029205659744,
-   "rast_eps": 64.02022282557812,
-   "neto_marza": 16.3923748435591,
-   "roe": 18.1296769029559,
-   "fcf_marza": 19.717776721130576,
-   "dug_kapital": 0.522289725934926,
-   "tekuca_likvidnost": 1.7750381063391,
-   "ciljna_cijena": 67.45625,
-   "potencijal": -3.771398002853066,
-   "preporuka_analiticara": 1.25,
-   "broj_analiticara": 16,
-   "izvor": "TradingView",
-   "naziv": "Allegro.eu",
-   "oznaka": "ALE",
-   "burza": "Varšava",
-   "odabrao_agent": true,
-   "opis": "Najveća platforma za online trgovinu u Poljskoj, koja se širi u druge zemlje srednje Europe.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom svjetskih dionica vrijednih više od 15 mlrd. USD: u odnosu na prvotnih 12 praćenih dionica imala je ocjenu momenta iznad 95, uz rastući trend (cijena iznad prosjeka 50 i 200 dana).",
-   "vrsta_odabira": "momentum",
-   "trend": 100.0,
-   "ocjena": 82.8,
-   "rang": 5,
-   "eur_tecaj": 0.22476961114857272,
-   "cijena_eur": 15.756349741514946,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 15788397827.985157,
-   "pe_eff": 40.0136994120669,
-   "eps_prognoza_lokalno": 2.376192368335339,
-   "fwd_pe": 29.500978512572665,
-   "fwd_pe_eff": 29.500978512572665,
-   "pb_eff": 7.001619061982806,
-   "ev_ebitda_eff": 19.41840285708215,
-   "rast_prihoda_prognoza": 18.316741020194694,
-   "rast_eps_prognoza": 24.039039497066568,
-   "preporuka_eff": 1.25,
-   "vrijednost_skupine": {
-    "vrednovanje": 37.3,
-    "rast": 49.7,
-    "profitabilnost": 49.0,
-    "fin_snaga": 35.7,
-    "analiticari": 39.6
-   },
-   "ocjena_vrijednosti": 42.8,
-   "rang_vrijednosti": 14
+   "broj_filtara": 0,
+   "div_zadnja": 0.625,
+   "div_isplata_godisnje": 4,
+   "div_godisnje": 2.29,
+   "div_izvor": "Yahoo Finance",
+   "div_zadnja_eur": 0.578650124988427,
+   "ima_dividendu": true
   },
   {
    "cijena": 126,
@@ -435,6 +262,14 @@
    "potencijal": 11.74074047619047,
    "preporuka_analiticara": 1.275,
    "broj_analiticara": 20,
+   "bruto_marza": 48.6055212289553,
+   "roa": null,
+   "roic": null,
+   "div_zadnja_iznos": null,
+   "div_zadnja_datum": null,
+   "div_zadnja_isplata": null,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": null,
    "izvor": "TradingView",
    "naziv": "Anthropic",
    "oznaka": "ANT",
@@ -444,8 +279,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": null,
-   "ocjena": 67.5,
-   "rang": 6,
+   "ocjena": 83.8,
+   "rang": 2,
    "eur_tecaj": 0.9258401999814831,
    "cijena_eur": 116.65586519766687,
    "valuta_fundamenta_izvorna": "USD",
@@ -458,94 +293,141 @@
    "ev_ebitda_eff": null,
    "rast_prihoda_prognoza": 55.521471795816566,
    "rast_eps_prognoza": 106.49746864509639,
+   "rast_za_peg": 50.0,
+   "peg": null,
+   "roic_eff": null,
    "preporuka_eff": 1.275,
    "vrijednost_skupine": {
-    "vrednovanje": 4.4,
-    "rast": 80.6,
+    "vrednovanje": 2.3,
+    "rast": 100.0,
     "profitabilnost": 0.0,
-    "fin_snaga": 45.2,
-    "analiticari": 47.6
+    "fin_snaga": 40.9,
+    "analiticari": 62.5
    },
-   "ocjena_vrijednosti": 31.0,
-   "rang_vrijednosti": 20
-  },
-  {
-   "cijena": 324.61,
-   "valuta": "USD",
-   "promjena_1d": 0.34002040122408045,
-   "volumen": 2437527,
-   "prosj_volumen_30d": 2281086.7666666666,
-   "trzisna_kap": 66286626026,
-   "pe": 22.633681729756866,
-   "pb": 8.71094819211799,
-   "eps": 14.4233,
-   "div_prinos": 0.705461938942115,
-   "perf_1t": 6.467906458066853,
-   "perf_1m": 10.788395904436864,
-   "perf_3m": 11.94992412746587,
-   "perf_6m": 35.46865870962357,
-   "perf_ytd": 66.92893139977373,
-   "perf_1g": 55.86018149517453,
-   "max_52t": 330.73,
-   "min_52t": 186.2001,
-   "sma50": 293.4344,
-   "sma200": 267.35810000000004,
-   "rsi": 66.66637498393149,
-   "volatilnost_m": 2.7501678057172647,
-   "beta": -0.32079756,
-   "tehnicka_preporuka": 0.35454545454545455,
-   "sektor": "Industrial Services",
-   "valuta_fundamenta": "USD",
-   "ps": 2.7979023951845527,
-   "ev_ebitda": 10.189743630628717,
-   "eps_razrijedjeni": 14.3419,
-   "eps_prognoza": 14.330123,
-   "prihodi": 23923000000,
-   "prihodi_prognoza": 24334400429,
-   "rast_prihoda": 27.698302551510622,
-   "rast_eps": -20.21773112375738,
-   "neto_marza": 12.6698156585712,
-   "roe": 45.5652435357787,
-   "fcf_marza": 15.82995443715253,
-   "dug_kapital": 4.0123569794050296,
-   "tekuca_likvidnost": 0.900114591291062,
-   "ciljna_cijena": 346.842105,
-   "potencijal": 6.848866331905978,
-   "preporuka_analiticara": 1.28,
-   "broj_analiticara": 25,
-   "izvor": "TradingView",
-   "naziv": "Cheniere Energy",
-   "oznaka": "LNG",
-   "burza": "NYSE",
-   "odabrao_agent": false,
-   "opis": "Najveći izvoznik ukapljenog prirodnog plina (LNG) iz SAD-a, s terminalima Sabine Pass i Corpus Christi. Većinu plina prodaje dugoročnim ugovorima kupcima u Europi i Aziji.",
-   "razlog_odabira": null,
-   "vrsta_odabira": null,
-   "trend": 100.0,
-   "ocjena": 66.1,
-   "rang": 7,
-   "eur_tecaj": 0.9258401999814831,
-   "cijena_eur": 300.5369873159893,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 61370823096.00963,
-   "pe_eff": 22.633681729756866,
-   "eps_prognoza_lokalno": 14.330123,
-   "fwd_pe": 22.65228288689497,
-   "fwd_pe_eff": 22.65228288689497,
-   "pb_eff": 8.71094819211799,
-   "ev_ebitda_eff": 10.189743630628717,
-   "rast_prihoda_prognoza": 1.7196857793754905,
-   "rast_eps_prognoza": -0.08211603762402729,
-   "preporuka_eff": 1.28,
-   "vrijednost_skupine": {
-    "vrednovanje": 46.9,
-    "rast": 25.0,
-    "profitabilnost": 55.9,
-    "fin_snaga": 4.8,
-    "analiticari": 36.1
+   "ocjena_vrijednosti": 36.1,
+   "rang_vrijednosti": 11,
+   "ocjena_kvalitete": null,
+   "prinos_zarade": null,
+   "od_vrha_52t": -1.769704529508076,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "–",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "–",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,00 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "-342,7 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "17,68",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "–",
+       "ok": null
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "–",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "17,68",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "–",
+       "ok": null
+      }
+     ],
+     "prolazi": null
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "126,00 / –",
+       "ok": null
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-1,8 %",
+       "ok": true
+      }
+     ],
+     "prolazi": null
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-1,8 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "–",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    }
    },
-   "ocjena_vrijednosti": 37.9,
-   "rang_vrijednosti": 16
+   "broj_filtara": 0,
+   "ima_dividendu": false
   },
   {
    "cijena": 1180,
@@ -591,6 +473,14 @@
    "potencijal": 16.946327711864395,
    "preporuka_analiticara": 1.5,
    "broj_analiticara": 3,
+   "bruto_marza": 23.2992211084278,
+   "roa": 11.5349549879407,
+   "roic": 26.3905273622107,
+   "div_zadnja_iznos": 4.54824,
+   "div_zadnja_datum": "2026-06-25",
+   "div_zadnja_isplata": 1783684740,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 4.69804,
    "izvor": "TradingView",
    "naziv": "Končar - Elektroindustrija",
    "oznaka": "KOEI",
@@ -600,8 +490,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 100.0,
-   "ocjena": 61.3,
-   "rang": 8,
+   "ocjena": 80.8,
+   "rang": 3,
    "eur_tecaj": 1.0,
    "cijena_eur": 1180.0,
    "valuta_fundamenta_izvorna": "USD",
@@ -614,16 +504,145 @@
    "ev_ebitda_eff": 10.294388121646007,
    "rast_prihoda_prognoza": 4.757138061591593,
    "rast_eps_prognoza": -1.339884042371173,
+   "rast_za_peg": 15.97135081824338,
+   "peg": 0.984744027811621,
+   "roic_eff": 26.3905273622107,
    "preporuka_eff": 1.5,
    "vrijednost_skupine": {
-    "vrednovanje": 62.6,
-    "rast": 30.7,
-    "profitabilnost": 47.5,
-    "fin_snaga": 54.8,
-    "analiticari": 29.7
+    "vrednovanje": 58.3,
+    "rast": 47.6,
+    "profitabilnost": 64.2,
+    "fin_snaga": 63.6,
+    "analiticari": 37.5
    },
-   "ocjena_vrijednosti": 47.5,
-   "rang_vrijednosti": 9
+   "ocjena_vrijednosti": 55.3,
+   "rang_vrijednosti": 3,
+   "ocjena_kvalitete": 69.8,
+   "rang_kvalitete": 3,
+   "prinos_zarade": 9.71403048129981,
+   "od_vrha_52t": -4.0650406504065035,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "15,7",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "75,1",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,34 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "28,0 %",
+       "ok": true
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "12,7 %",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,10",
+       "ok": true
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "14,5 %",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "0,98",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,10",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "26,4 %",
+       "ok": true
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "9,7 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "1 180,00 / 979,82",
+       "ok": true
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "33,3 %",
+       "ok": true
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-4,1 %",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-4,1 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "70",
+       "ok": true
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "15,7",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    }
+   },
+   "broj_filtara": 3,
+   "div_zadnja": 4.54824,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 4.54824,
+   "ima_dividendu": true
   },
   {
    "cijena": 110,
@@ -669,6 +688,14 @@
    "potencijal": 16.727272727272723,
    "preporuka_analiticara": 2,
    "broj_analiticara": 1,
+   "bruto_marza": null,
+   "roa": 2.74154035549504,
+   "roic": 4.88769604515285,
+   "div_zadnja_iznos": 3.5889670734659,
+   "div_zadnja_datum": "2026-06-17",
+   "div_zadnja_isplata": 1783425540,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 3.6644712,
    "izvor": "TradingView",
    "naziv": "Adris grupa (povlaštena)",
    "oznaka": "ADRS2",
@@ -678,8 +705,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 66.66666666666666,
-   "ocjena": 53.6,
-   "rang": 9,
+   "ocjena": 68.3,
+   "rang": 4,
    "eur_tecaj": 1.0,
    "cijena_eur": 110.0,
    "valuta_fundamenta_izvorna": "USD",
@@ -692,17 +719,146 @@
    "ev_ebitda_eff": null,
    "rast_prihoda_prognoza": -1.1287847612381996,
    "rast_eps_prognoza": -8.567433976961077,
+   "rast_za_peg": 2.0542063460933404,
+   "peg": 8.843417453530392,
+   "roic_eff": 4.88769604515285,
    "preporuka_eff": null,
    "potencijal_eff_napomena": "premalo analitičara",
    "vrijednost_skupine": {
-    "vrednovanje": 67.7,
-    "rast": 16.1,
-    "profitabilnost": 27.8,
-    "fin_snaga": 71.4,
-    "analiticari": 44.4
+    "vrednovanje": 60.5,
+    "rast": 21.7,
+    "profitabilnost": 35.2,
+    "fin_snaga": 77.3,
+    "analiticari": 37.5
    },
-   "ocjena_vrijednosti": 44.9,
-   "rang_vrijednosti": 11
+   "ocjena_vrijednosti": 45.1,
+   "rang_vrijednosti": 9,
+   "ocjena_kvalitete": 34.3,
+   "rang_kvalitete": 8,
+   "prinos_zarade": null,
+   "od_vrha_52t": -10.569105691056912,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "18,2",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "21,7",
+       "ok": true
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "2,84 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "6,3 %",
+       "ok": false
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "7,5 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,31",
+       "ok": true
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "12,7 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "8,84",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,31",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "4,9 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "–",
+       "ok": null
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "110,00 / 99,41",
+       "ok": true
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "12,7 %",
+       "ok": false
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-10,6 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-10,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "34",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "18,2",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    }
+   },
+   "broj_filtara": 0,
+   "div_zadnja": 3.5889670734659,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 3.5889670734659,
+   "ima_dividendu": true
   },
   {
    "cijena": 177.92,
@@ -748,6 +904,14 @@
    "potencijal": 26.162741681654687,
    "preporuka_analiticara": 1.380952,
    "broj_analiticara": 42,
+   "bruto_marza": 84.7436836775856,
+   "roa": 34.0885019586624,
+   "roic": 40.2471470481608,
+   "div_zadnja_iznos": null,
+   "div_zadnja_datum": null,
+   "div_zadnja_isplata": null,
+   "div_po_dionici_kv": 0,
+   "div_po_dionici_god": 0,
    "izvor": "TradingView",
    "naziv": "Palantir",
    "oznaka": "PLTR",
@@ -757,8 +921,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 66.66666666666666,
-   "ocjena": 51.2,
-   "rang": 10,
+   "ocjena": 62.8,
+   "rang": 5,
    "eur_tecaj": 0.9258401999814831,
    "cijena_eur": 164.72548838070546,
    "valuta_fundamenta_izvorna": "USD",
@@ -771,16 +935,142 @@
    "ev_ebitda_eff": 124.71913997478606,
    "rast_prihoda_prognoza": 17.079609385504924,
    "rast_eps_prognoza": 18.31672273619287,
+   "rast_za_peg": 50.0,
+   "peg": 2.493972525932156,
+   "roic_eff": 40.2471470481608,
    "preporuka_eff": 1.380952,
    "vrijednost_skupine": {
-    "vrednovanje": 11.5,
-    "rast": 64.7,
-    "profitabilnost": 78.7,
-    "fin_snaga": 90.5,
-    "analiticari": 45.8
+    "vrednovanje": 8.3,
+    "rast": 91.2,
+    "profitabilnost": 87.3,
+    "fin_snaga": 86.4,
+    "analiticari": 68.8
    },
-   "ocjena_vrijednosti": 49.6,
-   "rang_vrijednosti": 8
+   "ocjena_vrijednosti": 58.7,
+   "rang_vrijednosti": 2,
+   "ocjena_kvalitete": 90.8,
+   "rang_kvalitete": 2,
+   "prinos_zarade": 0.8018015520329644,
+   "od_vrha_52t": -16.445907976851693,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "124,7",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "7 181,5",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,00 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "41,2 %",
+       "ok": true
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "50,3 %",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,02",
+       "ok": true
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "55,6 %",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "2,49",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,02",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "40,2 %",
+       "ok": true
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "0,8 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "177,92 / 155,62",
+       "ok": true
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "233,7 %",
+       "ok": true
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-16,4 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-16,4 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "91",
+       "ok": true
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "124,7",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    }
+   },
+   "broj_filtara": 1,
+   "ima_dividendu": false
   },
   {
    "cijena": 55,
@@ -826,6 +1116,14 @@
    "potencijal": 11.636363636363644,
    "preporuka_analiticara": 1.75,
    "broj_analiticara": 2,
+   "bruto_marza": 17.0855324835623,
+   "roa": 4.03268314903811,
+   "roic": 6.24454802764317,
+   "div_zadnja_iznos": 1.989855,
+   "div_zadnja_datum": "2026-06-25",
+   "div_zadnja_isplata": 1782993540,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 2.0553925,
    "izvor": "TradingView",
    "naziv": "Atlantic Grupa",
    "oznaka": "ATGR",
@@ -835,8 +1133,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 100.0,
-   "ocjena": 51.1,
-   "rang": 11,
+   "ocjena": 61.3,
+   "rang": 6,
    "eur_tecaj": 1.0,
    "cijena_eur": 55.0,
    "valuta_fundamenta_izvorna": "USD",
@@ -849,95 +1147,146 @@
    "ev_ebitda_eff": 4.941499895355574,
    "rast_prihoda_prognoza": 5.257802759462615,
    "rast_eps_prognoza": -18.697804923568874,
+   "rast_za_peg": 50.0,
+   "peg": 0.3194795387877204,
+   "roic_eff": 6.24454802764317,
    "preporuka_eff": null,
    "potencijal_eff_napomena": "premalo analitičara",
    "vrijednost_skupine": {
-    "vrednovanje": 73.9,
-    "rast": 31.2,
-    "profitabilnost": 16.4,
-    "fin_snaga": 26.2,
-    "analiticari": 33.3
+    "vrednovanje": 74.7,
+    "rast": 44.7,
+    "profitabilnost": 22.7,
+    "fin_snaga": 36.4,
+    "analiticari": 12.5
    },
-   "ocjena_vrijednosti": 42.9,
-   "rang_vrijednosti": 13
-  },
-  {
-   "cijena": 727.08,
-   "valuta": "USD",
-   "promjena_1d": -4.469846275128102,
-   "volumen": 36435986,
-   "prosj_volumen_30d": 34968755.13333333,
-   "trzisna_kap": 931341751764,
-   "pe": 9.797456175693394,
-   "pb": 5.942617306577444,
-   "eps": 75.3021,
-   "div_prinos": 0.0777080926445508,
-   "perf_1t": 15.386629636976796,
-   "perf_1m": -3.4024631654465995,
-   "perf_3m": -25.14631924104454,
-   "perf_6m": -22.50803344470911,
-   "perf_ytd": 146.36340533672174,
-   "perf_1g": 217.57845770818324,
-   "max_52t": 1255,
-   "min_52t": 221.69,
-   "sma50": 855.2922,
-   "sma200": 785.4923249999999,
-   "rsi": 47.8545851889123,
-   "volatilnost_m": 7.593618831930942,
-   "beta": 2.93144,
-   "tehnicka_preporuka": -0.24545454545454548,
-   "sektor": "Electronic Technology",
-   "valuta_fundamenta": "USD",
-   "ps": 6.554507162807478,
-   "ev_ebitda": 8.162953381631384,
-   "eps_razrijedjeni": 74.2111,
-   "eps_prognoza": 174.856141,
-   "prihodi": 133188000000,
-   "prihodi_prognoza": 276855536303,
-   "rast_prihoda": 256.3272513243084,
-   "rast_eps": 878.7670961870722,
-   "neto_marza": 63.7962879538697,
-   "roe": 88.2597653511164,
-   "fcf_marza": 44.27050485028681,
-   "dug_kapital": 0.037426469525502604,
-   "tekuca_likvidnost": 3.31380539989812,
-   "ciljna_cijena": 1580.106383,
-   "potencijal": 117.32221805028331,
-   "preporuka_analiticara": 1.127273,
-   "broj_analiticara": 55,
-   "izvor": "TradingView",
-   "naziv": "Micron Technology",
-   "oznaka": "MU",
-   "burza": "NASDAQ",
-   "odabrao_agent": true,
-   "opis": "Američki proizvođač memorijskih čipova DRAM i NAND, uključujući HBM memoriju za AI podatkovne centre.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom 1500 najvećih svjetskih dionica: među pet s najvišom ocjenom vrijednosti u odnosu na 17 praćenih dionica (ocjena 86,5). Nijedna dionica nije prešla 90. Napomena: svih pet dodanih po vrijednosti su proizvođači memorijskih čipova, čije su zarade trenutno rekordne; takve dionice izgledaju najjeftinije na vrhu ciklusa, pa je rizik pada zarada veći.",
-   "vrsta_odabira": "vrijednost",
-   "trend": 33.33333333333333,
-   "ocjena": 42.1,
-   "rang": 12,
-   "eur_tecaj": 0.9258401999814831,
-   "cijena_eur": 673.1598926025368,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 862273633704.2866,
-   "pe_eff": 9.797456175693394,
-   "eps_prognoza_lokalno": 174.856141,
-   "fwd_pe": 4.158161079398407,
-   "fwd_pe_eff": 4.158161079398407,
-   "pb_eff": 5.942617306577444,
-   "ev_ebitda_eff": 8.162953381631384,
-   "rast_prihoda_prognoza": 107.8682285964201,
-   "rast_eps_prognoza": 135.6199288246637,
-   "preporuka_eff": 1.127273,
-   "vrijednost_skupine": {
-    "vrednovanje": 63.1,
-    "rast": 93.3,
-    "profitabilnost": 83.5,
-    "fin_snaga": 78.6,
-    "analiticari": 82.6
+   "ocjena_vrijednosti": 46.8,
+   "rang_vrijednosti": 8,
+   "ocjena_kvalitete": 28.1,
+   "rang_kvalitete": 9,
+   "prinos_zarade": 20.236770640021298,
+   "od_vrha_52t": -1.7857142857142905,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "16,0",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "24,8",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "3,18 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "9,5 %",
+       "ok": false
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "3,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,70",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "6,4 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "0,32",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,70",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "6,2 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "20,2 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "55,00 / 51,41",
+       "ok": true
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "223,3 %",
+       "ok": true
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-1,8 %",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-1,8 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "28",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "16,0",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    }
    },
-   "ocjena_vrijednosti": 78.2,
-   "rang_vrijednosti": 3
+   "broj_filtara": 2,
+   "div_zadnja": 1.989855,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 1.989855,
+   "ima_dividendu": true
   },
   {
    "cijena": 14.6,
@@ -983,6 +1332,14 @@
    "potencijal": null,
    "preporuka_analiticara": null,
    "broj_analiticara": null,
+   "bruto_marza": 18.742627849811,
+   "roa": 9.37201683832032,
+   "roic": 19.4247055913127,
+   "div_zadnja_iznos": 0.12572449885705,
+   "div_zadnja_datum": "2026-07-09",
+   "div_zadnja_isplata": 1786363140,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 0.1291961,
    "izvor": "TradingView",
    "naziv": "Dalekovod",
    "oznaka": "DLKV",
@@ -992,8 +1349,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 66.66666666666666,
-   "ocjena": 40.0,
-   "rang": 13,
+   "ocjena": 43.3,
+   "rang": 7,
    "eur_tecaj": 1.0,
    "cijena_eur": 14.6,
    "valuta_fundamenta_izvorna": "USD",
@@ -1002,16 +1359,145 @@
    "eps_prognoza_lokalno": null,
    "pb_eff": 7.25920327758,
    "ev_ebitda_eff": 11.0832470173947,
+   "rast_za_peg": 50.0,
+   "peg": 0.6202209005947323,
+   "roic_eff": 19.4247055913127,
    "preporuka_eff": null,
    "potencijal_eff_napomena": null,
    "vrijednost_skupine": {
-    "vrednovanje": 50.9,
-    "rast": 45.3,
-    "profitabilnost": 37.9,
-    "fin_snaga": 57.1
+    "vrednovanje": 37.3,
+    "rast": 58.3,
+    "profitabilnost": 48.8,
+    "fin_snaga": 68.2
    },
-   "ocjena_vrijednosti": 47.1,
-   "rang_vrijednosti": 10
+   "ocjena_vrijednosti": 49.1,
+   "rang_vrijednosti": 6,
+   "ocjena_kvalitete": 56.8,
+   "rang_kvalitete": 6,
+   "prinos_zarade": 9.022626658329829,
+   "od_vrha_52t": -26.262626262626267,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "31,0",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "225,1",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,75 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "21,5 %",
+       "ok": true
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "6,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,12",
+       "ok": true
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "15,1 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "0,62",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,12",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "19,4 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "9,0 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "14,60 / 14,15",
+       "ok": true
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "60,7 %",
+       "ok": true
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-26,3 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-26,3 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "57",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "31,0",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    }
+   },
+   "broj_filtara": 1,
+   "div_zadnja": 0.12572449885705,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 0.12572449885705,
+   "ima_dividendu": true
   },
   {
    "cijena": 22.6,
@@ -1057,6 +1543,14 @@
    "potencijal": null,
    "preporuka_analiticara": null,
    "broj_analiticara": null,
+   "bruto_marza": null,
+   "roa": 2.10398686366255,
+   "roic": 9.59044075711591,
+   "div_zadnja_iznos": 1.498282476405,
+   "div_zadnja_datum": "2026-04-15",
+   "div_zadnja_isplata": 1777463940,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 1.4916277,
    "izvor": "TradingView",
    "naziv": "Zagrebačka banka",
    "oznaka": "ZABA",
@@ -1066,8 +1560,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 33.33333333333333,
-   "ocjena": 38.5,
-   "rang": 14,
+   "ocjena": 39.9,
+   "rang": 8,
    "eur_tecaj": 1.0,
    "cijena_eur": 22.6,
    "valuta_fundamenta_izvorna": "USD",
@@ -1076,16 +1570,145 @@
    "eps_prognoza_lokalno": null,
    "pb_eff": 2.4450221620703494,
    "ev_ebitda_eff": null,
+   "rast_za_peg": 4.436186273371271,
+   "peg": 2.832461897357048,
+   "roic_eff": 9.59044075711591,
    "preporuka_eff": null,
    "potencijal_eff_napomena": null,
    "vrijednost_skupine": {
-    "vrednovanje": 61.4,
-    "rast": 19.2,
-    "profitabilnost": 73.7,
-    "fin_snaga": 57.1
+    "vrednovanje": 60.3,
+    "rast": 21.7,
+    "profitabilnost": 80.3,
+    "fin_snaga": 59.1
    },
-   "ocjena_vrijednosti": 51.9,
-   "rang_vrijednosti": 7
+   "ocjena_vrijednosti": 53.9,
+   "rang_vrijednosti": 5,
+   "ocjena_kvalitete": 59.4,
+   "rang_kvalitete": 5,
+   "prinos_zarade": null,
+   "od_vrha_52t": -8.502024291497968,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "12,6",
+       "ok": true
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "30,7",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "5,62 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "22,1 %",
+       "ok": true
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "50,8 %",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "2,27",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "49,6 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "2,83",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "2,27",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "9,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "–",
+       "ok": null
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "22,60 / 22,83",
+       "ok": false
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "4,4 %",
+       "ok": false
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-8,5 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-8,5 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "59",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "12,6",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    }
+   },
+   "broj_filtara": 0,
+   "div_zadnja": 1.498282476405,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 1.498282476405,
+   "ima_dividendu": true
   },
   {
    "cijena": 28.2,
@@ -1131,6 +1754,14 @@
    "potencijal": null,
    "preporuka_analiticara": null,
    "broj_analiticara": null,
+   "bruto_marza": 8.08068825393028,
+   "roa": 0.0504190988640413,
+   "roic": 0.0934354833067463,
+   "div_zadnja_iznos": 0.19808910233046,
+   "div_zadnja_datum": "2026-08-27",
+   "div_zadnja_isplata": 1788436740,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 0.1996667,
    "izvor": "TradingView",
    "naziv": "Bosqar Invest",
    "oznaka": "BSQR",
@@ -1140,8 +1771,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 0.0,
-   "ocjena": 34.1,
-   "rang": 15,
+   "ocjena": 33.8,
+   "rang": 9,
    "eur_tecaj": 1.0,
    "cijena_eur": 28.2,
    "valuta_fundamenta_izvorna": "USD",
@@ -1150,94 +1781,145 @@
    "eps_prognoza_lokalno": null,
    "pb_eff": 5.708756260400261,
    "ev_ebitda_eff": 11.375442153913676,
+   "rast_za_peg": -92.06449573190008,
+   "peg": null,
+   "roic_eff": 0.0934354833067463,
    "preporuka_eff": null,
    "potencijal_eff_napomena": null,
    "vrijednost_skupine": {
-    "vrednovanje": 51.5,
-    "rast": 32.8,
-    "profitabilnost": 9.8,
-    "fin_snaga": 31.0
+    "vrednovanje": 40.6,
+    "rast": 40.0,
+    "profitabilnost": 13.0,
+    "fin_snaga": 36.4
    },
-   "ocjena_vrijednosti": 34.8,
-   "rang_vrijednosti": 19
-  },
-  {
-   "cijena": 1253000,
-   "valuta": "KRW",
-   "promjena_1d": -6.282722513089005,
-   "volumen": 5671476,
-   "prosj_volumen_30d": 3942880.433333333,
-   "trzisna_kap": 880476587192101.5,
-   "pe": 4.738928323756758,
-   "pb": 7.295447707779905,
-   "eps": 257325.11601591943,
-   "div_prinos": 1.00758180367119,
-   "perf_1t": 20.48076923076923,
-   "perf_1m": -14.060356652949245,
-   "perf_3m": -22.65432098765432,
-   "perf_6m": -41.50326797385621,
-   "perf_ytd": 92.47311827956989,
-   "perf_1g": 131.18081180811808,
-   "max_52t": 2987000,
-   "min_52t": 525000,
-   "sma50": 1368660,
-   "sma200": 1544705,
-   "rsi": 50.441201427855034,
-   "volatilnost_m": 7.065702088652763,
-   "beta": 1.7155293,
-   "tehnicka_preporuka": -0.06666666666666667,
-   "sektor": "Electronic Technology",
-   "valuta_fundamenta": "KRW",
-   "ps": 3.585794698428718,
-   "ev_ebitda": 3.7514049423082887,
-   "eps_razrijedjeni": 255799.37964625694,
-   "eps_prognoza": 246.91464366471,
-   "prihodi": 197424144877,
-   "prihodi_prognoza": 250303020691.5035,
-   "rast_prihoda": 220.30752247637827,
-   "rast_eps": 424.06677884172944,
-   "neto_marza": 70.1368428655311,
-   "roe": 92.4913739383112,
-   "fcf_marza": 45.90039854469548,
-   "dug_kapital": 0.058761939689389905,
-   "tekuca_likvidnost": 3.11496191768359,
-   "ciljna_cijena": 2870046.076923,
-   "potencijal": 129.05395665786114,
-   "preporuka_analiticara": 1.090909,
-   "broj_analiticara": 44,
-   "izvor": "TradingView",
-   "naziv": "SK hynix",
-   "oznaka": "000660",
-   "burza": "Seul",
-   "odabrao_agent": true,
-   "opis": "Južnokorejski proizvođač memorijskih čipova (DRAM i NAND) i vodeći dobavljač HBM memorije za AI čipove, među ostalima za NVIDIA-u.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom 1500 najvećih svjetskih dionica: među pet s najvišom ocjenom vrijednosti u odnosu na 17 praćenih dionica (ocjena 87,1). Nijedna dionica nije prešla 90. Napomena: svih pet dodanih po vrijednosti su proizvođači memorijskih čipova, čije su zarade trenutno rekordne; takve dionice izgledaju najjeftinije na vrhu ciklusa, pa je rizik pada zarada veći.",
-   "vrsta_odabira": "vrijednost",
-   "trend": 0.0,
-   "ocjena": 33.4,
-   "rang": 16,
-   "eur_tecaj": 0.0007014737964463338,
-   "cijena_eur": 878.9466669472562,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 617631254299.7549,
-   "pe_eff": 4.738928323756758,
-   "eps_prognoza_lokalno": 325890.29586992,
-   "fwd_pe": 3.8448521354564615,
-   "fwd_pe_eff": 3.8448521354564615,
-   "pb_eff": 7.295447707779905,
-   "ev_ebitda_eff": 3.7514049423082887,
-   "rast_prihoda_prognoza": 26.78440159761022,
-   "rast_eps_prognoza": 27.400737374965985,
-   "preporuka_eff": 1.090909,
-   "vrijednost_skupine": {
-    "vrednovanje": 74.6,
-    "rast": 76.8,
-    "profitabilnost": 90.0,
-    "fin_snaga": 73.8,
-    "analiticari": 88.5
+   "ocjena_vrijednosti": 33.8,
+   "rang_vrijednosti": 12,
+   "ocjena_kvalitete": 8.6,
+   "rang_kvalitete": 11,
+   "prinos_zarade": 8.790867084282556,
+   "od_vrha_52t": -14.54545454545455,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "1 123,5",
+       "ok": false
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "6 413,8",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,60 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "0,3 %",
+       "ok": false
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "0,1 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "1,55",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "6,6 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "1,55",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "0,1 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "8,8 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "28,20 / 28,79",
+       "ok": false
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "-92,1 %",
+       "ok": false
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-14,5 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-14,5 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "9",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "1 123,5",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    }
    },
-   "ocjena_vrijednosti": 79.5,
-   "rang_vrijednosti": 2
+   "broj_filtara": 0,
+   "div_zadnja": 0.19808910233046,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 0.19808910233046,
+   "ima_dividendu": true
   },
   {
    "cijena": 144,
@@ -1283,6 +1965,14 @@
    "potencijal": 23.611111111111114,
    "preporuka_analiticara": 1.5,
    "broj_analiticara": 3,
+   "bruto_marza": 10.1826819721349,
+   "roa": 6.90431614210041,
+   "roic": 9.56477680481085,
+   "div_zadnja_iznos": 3.6550400571100004,
+   "div_zadnja_datum": "2026-06-29",
+   "div_zadnja_isplata": 1783684740,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 3.758432,
    "izvor": "TradingView",
    "naziv": "Podravka",
    "oznaka": "PODR",
@@ -1292,8 +1982,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 0.0,
-   "ocjena": 31.8,
-   "rang": 17,
+   "ocjena": 29.2,
+   "rang": 10,
    "eur_tecaj": 1.0,
    "cijena_eur": 144.0,
    "valuta_fundamenta_izvorna": "USD",
@@ -1306,250 +1996,145 @@
    "ev_ebitda_eff": 9.968164660125057,
    "rast_prihoda_prognoza": 9.869586579858613,
    "rast_eps_prognoza": 2.3486151668803377,
+   "rast_za_peg": 2.3486151668803377,
+   "peg": null,
+   "roic_eff": 9.56477680481085,
    "preporuka_eff": 1.5,
    "vrijednost_skupine": {
-    "vrednovanje": 76.0,
-    "rast": 27.2,
-    "profitabilnost": 24.4,
-    "fin_snaga": 26.2,
-    "analiticari": 32.5
+    "vrednovanje": 79.3,
+    "rast": 48.3,
+    "profitabilnost": 31.5,
+    "fin_snaga": 36.4,
+    "analiticari": 43.8
    },
-   "ocjena_vrijednosti": 44.1,
-   "rang_vrijednosti": 12
-  },
-  {
-   "cijena": 102.46,
-   "valuta": "USD",
-   "promjena_1d": 1.3251582278480905,
-   "volumen": 155570832,
-   "prosj_volumen_30d": 112348692.86666666,
-   "trzisna_kap": 116631735347.00002,
-   "pe": 6.570855057685771,
-   "pb": 7.605065095081869,
-   "eps": 16.5417,
-   "div_prinos": 0,
-   "perf_1t": 28.20320320320319,
-   "perf_1m": -14.816138874801517,
-   "perf_3m": -48.31778058007566,
-   "perf_6m": -49.8359853121175,
-   "perf_ytd": 235.45324329854714,
-   "perf_1g": 285.91337099811676,
-   "max_52t": 294.2987375,
-   "min_52t": 24.9375,
-   "sma50": 146.1448,
-   "sma200": 161.365784375,
-   "rsi": 45.46855106167117,
-   "volatilnost_m": 10.498954094584539,
-   "beta": 3.385805,
-   "tehnicka_preporuka": -0.04242424242424242,
-   "sektor": "Electronic Technology",
-   "valuta_fundamenta": "USD",
-   "ps": 4.300156708432566,
-   "ev_ebitda": 5.2624333088346225,
-   "eps_razrijedjeni": 15.5931,
-   "eps_prognoza": 28.337312,
-   "prihodi": 28971000000,
-   "prihodi_prognoza": 49595448788,
-   "rast_prihoda": 272.37789203084833,
-   "rast_eps": null,
-   "neto_marza": 67.0394532463498,
-   "roe": 141.173905142649,
-   "fcf_marza": 59.93924959442201,
-   "dug_kapital": 0.0110841513179663,
-   "tekuca_likvidnost": 2.57973449840363,
-   "ciljna_cijena": 254.193182,
-   "potencijal": 148.09016396642596,
-   "preporuka_analiticara": 1.220588,
-   "broj_analiticara": 34,
-   "izvor": "TradingView",
-   "naziv": "SanDisk",
-   "oznaka": "SNDK",
-   "burza": "NASDAQ",
-   "odabrao_agent": true,
-   "opis": "Američki proizvođač flash memorije (NAND), SSD diskova i memorijskih kartica, izdvojen iz Western Digitala 2025.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom 1500 najvećih svjetskih dionica: među pet s najvišom ocjenom vrijednosti u odnosu na 17 praćenih dionica (ocjena 88,1). Nijedna dionica nije prešla 90. Napomena: svih pet dodanih po vrijednosti su proizvođači memorijskih čipova, čije su zarade trenutno rekordne; takve dionice izgledaju najjeftinije na vrhu ciklusa, pa je rizik pada zarada veći.",
-   "vrsta_odabira": "vrijednost",
-   "trend": 0.0,
-   "ocjena": 29.1,
-   "rang": 18,
-   "eur_tecaj": 0.9258401999814831,
-   "cijena_eur": 94.86158689010276,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 107982349177.85391,
-   "pe_eff": 6.570855057685771,
-   "eps_prognoza_lokalno": 28.337312,
-   "fwd_pe": 3.615727560892155,
-   "fwd_pe_eff": 3.615727560892155,
-   "pb_eff": 7.605065095081869,
-   "ev_ebitda_eff": 5.2624333088346225,
-   "rast_prihoda_prognoza": 71.18997890304098,
-   "rast_eps_prognoza": 81.72981639314825,
-   "preporuka_eff": 1.220588,
-   "vrijednost_skupine": {
-    "vrednovanje": 68.6,
-    "rast": 88.9,
-    "profitabilnost": 96.7,
-    "fin_snaga": 78.6,
-    "analiticari": 81.6
+   "ocjena_vrijednosti": 54.1,
+   "rang_vrijednosti": 4,
+   "ocjena_kvalitete": 35.3,
+   "rang_kvalitete": 7,
+   "prinos_zarade": 10.031937012439503,
+   "od_vrha_52t": -14.54005934718101,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "2,22 %",
+       "ok": true
+      }
+     ],
+     "prolazi": null
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "12,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "9,1 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,53",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "3,2 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,53",
+       "ok": true
+      }
+     ],
+     "prolazi": null
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "9,6 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "10,0 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "144,00 / 152,68",
+       "ok": false
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-14,5 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-14,5 %",
+       "ok": false
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "35",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "–",
+       "ok": null
+      }
+     ],
+     "prolazi": false
+    }
    },
-   "ocjena_vrijednosti": 81.6,
-   "rang_vrijednosti": 1
-  },
-  {
-   "cijena": 9743,
-   "valuta": "JPY",
-   "promjena_1d": -6.046287367405979,
-   "volumen": 209515700,
-   "prosj_volumen_30d": 136090383.33333334,
-   "trzisna_kap": 16054860433509.775,
-   "pe": 5.950374257348343,
-   "pb": 11.409848175709556,
-   "eps": 1703.5589234237846,
-   "div_prinos": 0.307913373704198,
-   "perf_1t": 22.553459119496857,
-   "perf_1m": -15.972401897369556,
-   "perf_3m": -43.60601911578236,
-   "perf_6m": -60.50668789043372,
-   "perf_ytd": 157.52423165013218,
-   "perf_1g": 225.59875562314807,
-   "max_52t": 37566.666291,
-   "min_52t": 2865.99997134,
-   "sma50": 12651.373318782,
-   "sma200": 15420.626540451001,
-   "rsi": 48.1574738859116,
-   "volatilnost_m": 9.72712246206643,
-   "beta": 3.056432,
-   "tehnicka_preporuka": -0.17878787878787877,
-   "sektor": "Electronic Technology",
-   "valuta_fundamenta": "JPY",
-   "ps": 2.924964656589023,
-   "ev_ebitda": 3.4726940473001746,
-   "eps_razrijedjeni": 1675.281307458198,
-   "eps_prognoza": 21.672269212487997,
-   "prihodi": 36806963155,
-   "prihodi_prognoza": 62520866970.94716,
-   "rast_prihoda": 264.793221495822,
-   "rast_eps": 1611.429556928287,
-   "neto_marza": 46.4892075527713,
-   "roe": 143.719049871577,
-   "fcf_marza": 43.97475850653346,
-   "dug_kapital": 0.27406584717326704,
-   "tekuca_likvidnost": 1.76523007502708,
-   "ciljna_cijena": 30035.4375,
-   "potencijal": 208.277096376886,
-   "preporuka_analiticara": 1.166667,
-   "broj_analiticara": 18,
-   "izvor": "TradingView",
-   "naziv": "Kioxia",
-   "oznaka": "285A",
-   "burza": "Tokio",
-   "odabrao_agent": true,
-   "opis": "Japanski proizvođač NAND flash memorije (nekadašnji Toshiba Memory), na burzi od prosinca 2024.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom 1500 najvećih svjetskih dionica: među pet s najvišom ocjenom vrijednosti u odnosu na 17 praćenih dionica (ocjena 83,8). Nijedna dionica nije prešla 90. Napomena: svih pet dodanih po vrijednosti su proizvođači memorijskih čipova, čije su zarade trenutno rekordne; takve dionice izgledaju najjeftinije na vrhu ciklusa, pa je rizik pada zarada veći.",
-   "vrsta_odabira": "vrijednost",
-   "trend": 0.0,
-   "ocjena": 27.2,
-   "rang": 19,
-   "eur_tecaj": 0.005748778384593274,
-   "cijena_eur": 56.01034780109227,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 92295834627.8228,
-   "pe_eff": 5.950374257348343,
-   "eps_prognoza_lokalno": 3490.316849840095,
-   "fwd_pe": 2.7914371156436313,
-   "fwd_pe_eff": 2.7914371156436313,
-   "pb_eff": 11.409848175709556,
-   "ev_ebitda_eff": 3.4726940473001746,
-   "rast_prihoda_prognoza": 69.86151970120926,
-   "rast_eps_prognoza": 108.34213539550201,
-   "preporuka_eff": 1.166667,
-   "vrijednost_skupine": {
-    "vrednovanje": 74.0,
-    "rast": 91.8,
-    "profitabilnost": 82.1,
-    "fin_snaga": 40.5,
-    "analiticari": 87.5
-   },
-   "ocjena_vrijednosti": 78.1,
-   "rang_vrijednosti": 4
-  },
-  {
-   "cijena": 188800,
-   "valuta": "KRW",
-   "promjena_1d": -6.069651741293533,
-   "volumen": 25919190,
-   "prosj_volumen_30d": 18175671.5,
-   "trzisna_kap": 1205238654842715.5,
-   "pe": 5.910183097722799,
-   "pb": 2.9501270472212884,
-   "eps": 31294.22831812248,
-   "div_prinos": 0.894067796610169,
-   "perf_1t": 10.280373831775702,
-   "perf_1m": -16.64459161147903,
-   "perf_3m": -25.669291338582678,
-   "perf_6m": -43.38830584707646,
-   "perf_ytd": 57.07154742096506,
-   "perf_1g": 81.71318575553417,
-   "max_52t": 374500,
-   "min_52t": 102700,
-   "sma50": 219400,
-   "sma200": 242840,
-   "rsi": 44.73153794140818,
-   "volatilnost_m": 5.394126461550639,
-   "beta": 1.2866083,
-   "tehnicka_preporuka": -0.3090909090909091,
-   "sektor": "Electronic Technology",
-   "valuta_fundamenta": "KRW",
-   "ps": 2.2555857096920406,
-   "ev_ebitda": 3.238355101997208,
-   "eps_razrijedjeni": 30905.061373189597,
-   "eps_prognoza": 32.4154644048,
-   "prihodi": 435741741102,
-   "prihodi_prognoza": 499650693914.21356,
-   "rast_prihoda": 88.38555410030794,
-   "rast_eps": 558.4858541715942,
-   "neto_marza": 35.8089013284304,
-   "roe": 42.2595415042793,
-   "fcf_marza": 34.42387868480281,
-   "dug_kapital": 0.0283944236862712,
-   "tekuca_likvidnost": 3.09826847566922,
-   "ciljna_cijena": 453294.117647,
-   "potencijal": 140.09222332997885,
-   "preporuka_analiticara": 1.131579,
-   "broj_analiticara": 38,
-   "izvor": "TradingView",
-   "naziv": "Samsung Electronics",
-   "oznaka": "005930",
-   "burza": "Seul",
-   "odabrao_agent": true,
-   "opis": "Južnokorejski div: najveći svjetski proizvođač memorijskih čipova te proizvođač pametnih telefona (Galaxy), televizora i kućanskih aparata. Proizvodi i čipove za druge tvrtke.",
-   "razlog_odabira": "Odabrana 6. 12. 2026. pretragom 1500 najvećih svjetskih dionica: među pet s najvišom ocjenom vrijednosti u odnosu na 17 praćenih dionica (ocjena 84,9). Nijedna dionica nije prešla 90. Napomena: svih pet dodanih po vrijednosti su proizvođači memorijskih čipova, čije su zarade trenutno rekordne; takve dionice izgledaju najjeftinije na vrhu ciklusa, pa je rizik pada zarada veći.",
-   "vrsta_odabira": "vrijednost",
-   "trend": 0.0,
-   "ocjena": 22.9,
-   "rang": 20,
-   "eur_tecaj": 0.0007014737964463338,
-   "cijena_eur": 132.43825276906782,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 845443334836.3921,
-   "pe_eff": 5.910183097722799,
-   "eps_prognoza_lokalno": 42783.551144848374,
-   "fwd_pe": 4.412910918983724,
-   "fwd_pe_eff": 4.412910918983724,
-   "pb_eff": 2.9501270472212884,
-   "ev_ebitda_eff": 3.238355101997208,
-   "rast_prihoda_prognoza": 14.666704330548285,
-   "rast_eps_prognoza": 38.435418808012685,
-   "preporuka_eff": 1.131579,
-   "vrijednost_skupine": {
-    "vrednovanje": 83.1,
-    "rast": 68.8,
-    "profitabilnost": 67.2,
-    "fin_snaga": 76.2,
-    "analiticari": 85.1
-   },
-   "ocjena_vrijednosti": 75.9,
-   "rang_vrijednosti": 5
+   "broj_filtara": 0,
+   "div_zadnja": 3.6550400571100004,
+   "div_izvor": "TradingView",
+   "div_zadnja_eur": 3.655040057110001,
+   "ima_dividendu": true
   },
   {
    "cijena": 37.48,
@@ -1595,6 +2180,14 @@
    "potencijal": 26.15819370330843,
    "preporuka_analiticara": 1.75,
    "broj_analiticara": 26,
+   "bruto_marza": 17.3266901468946,
+   "roa": 2.09893823241759,
+   "roic": 3.46298037902114,
+   "div_zadnja_iznos": 4.116560000000001,
+   "div_zadnja_datum": "2026-04-17",
+   "div_zadnja_isplata": 1776772740,
+   "div_po_dionici_kv": null,
+   "div_po_dionici_god": 4.110785,
    "izvor": "TradingView",
    "naziv": "Mercedes-Benz Group",
    "oznaka": "MBG",
@@ -1604,8 +2197,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 0.0,
-   "ocjena": 18.9,
-   "rang": 21,
+   "ocjena": 8.3,
+   "rang": 11,
    "eur_tecaj": 1.0,
    "cijena_eur": 37.48,
    "valuta_fundamenta_izvorna": "USD",
@@ -1618,16 +2211,147 @@
    "ev_ebitda_eff": 8.150807640318094,
    "rast_prihoda_prognoza": 3.6267429173418186,
    "rast_eps_prognoza": -6.014605176164941,
+   "rast_za_peg": -9.661776203245072,
+   "peg": null,
+   "roic_eff": 3.46298037902114,
    "preporuka_eff": 1.75,
    "vrijednost_skupine": {
-    "vrednovanje": 84.9,
-    "rast": 12.5,
-    "profitabilnost": 14.6,
-    "fin_snaga": 16.7,
-    "analiticari": 30.6
+    "vrednovanje": 97.5,
+    "rast": 18.1,
+    "profitabilnost": 15.8,
+    "fin_snaga": 22.7,
+    "analiticari": 37.5
    },
-   "ocjena_vrijednosti": 40.5,
-   "rang_vrijednosti": 15
+   "ocjena_vrijednosti": 47.8,
+   "rang_vrijednosti": 7,
+   "ocjena_kvalitete": 18.7,
+   "rang_kvalitete": 10,
+   "prinos_zarade": 12.268722857026889,
+   "od_vrha_52t": -39.87808790503691,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "6,7",
+       "ok": true
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "2,6",
+       "ok": true
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "9,34 %",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "5,8 %",
+       "ok": false
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "4,2 %",
+       "ok": false
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "1,04",
+       "ok": false
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "3,8 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "–",
+       "ok": null
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "1,04",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "3,5 %",
+       "ok": false
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "12,3 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "37,48 / 46,56",
+       "ok": false
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "-13,3 %",
+       "ok": false
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-39,9 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-39,9 %",
+       "ok": true
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "19",
+       "ok": false
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "6,7",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    }
+   },
+   "broj_filtara": 1,
+   "div_zadnja": 3.5,
+   "div_isplata_godisnje": 2,
+   "div_godisnje": 7.8,
+   "div_izvor": "Yahoo Finance",
+   "div_zadnja_eur": 3.4999999999999996,
+   "ima_dividendu": true
   },
   {
    "cijena": 138.81,
@@ -1673,6 +2397,14 @@
    "potencijal": 71.68868669404222,
    "preporuka_analiticara": 1.302817,
    "broj_analiticara": 71,
+   "bruto_marza": 74.9335971940841,
+   "roa": 84.8455757721211,
+   "roic": 104.459675017833,
+   "div_zadnja_iznos": 0.25,
+   "div_zadnja_datum": "2026-12-02",
+   "div_zadnja_isplata": 1798027140,
+   "div_po_dionici_kv": 0.25,
+   "div_po_dionici_god": 0.04,
    "izvor": "TradingView",
    "naziv": "NVIDIA",
    "oznaka": "NVDA",
@@ -1682,8 +2414,8 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "trend": 0.0,
-   "ocjena": 8.7,
-   "rang": 22,
+   "ocjena": 2.9,
+   "rang": 12,
    "eur_tecaj": 0.9258401999814831,
    "cijena_eur": 128.5158781594297,
    "valuta_fundamenta_izvorna": "USD",
@@ -1696,16 +2428,147 @@
    "ev_ebitda_eff": 13.491961833353182,
    "rast_prihoda_prognoza": 17.059260574560465,
    "rast_eps_prognoza": 3.545351985559575,
+   "rast_za_peg": 50.0,
+   "peg": 0.2982851985559567,
+   "roic_eff": 104.459675017833,
    "preporuka_eff": 1.302817,
    "vrijednost_skupine": {
-    "vrednovanje": 38.6,
-    "rast": 60.3,
-    "profitabilnost": 81.9,
-    "fin_snaga": 71.4,
-    "analiticari": 58.0
+    "vrednovanje": 40.8,
+    "rast": 81.9,
+    "profitabilnost": 93.3,
+    "fin_snaga": 68.2,
+    "analiticari": 83.3
    },
-   "ocjena_vrijednosti": 57.9,
-   "rang_vrijednosti": 6
+   "ocjena_vrijednosti": 68.6,
+   "rang_vrijednosti": 1,
+   "ocjena_kvalitete": 92.6,
+   "rang_kvalitete": 1,
+   "prinos_zarade": 7.41182055175936,
+   "od_vrha_52t": -42.96338907835806,
+   "filtri": {
+    "graham": {
+     "uvjeti": [
+      {
+       "opis": "P/E pozitivan i ispod 15",
+       "vrijednost": "14,9",
+       "ok": true
+      },
+      {
+       "opis": "P/E × P/B ispod 22,5",
+       "vrijednost": "319,9",
+       "ok": false
+      },
+      {
+       "opis": "Isplaćuje dividendu",
+       "vrijednost": "0,37 %",
+       "ok": true
+      }
+     ],
+     "prolazi": false
+    },
+    "buffett": {
+     "uvjeti": [
+      {
+       "opis": "ROE iznad 15 %",
+       "vrijednost": "117,4 %",
+       "ok": true
+      },
+      {
+       "opis": "Neto marža iznad 10 %",
+       "vrijednost": "62,5 %",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 0,5",
+       "vrijednost": "0,14",
+       "ok": true
+      },
+      {
+       "opis": "Pozitivan slobodni novčani tok",
+       "vrijednost": "41,1 %",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "lynch": {
+     "uvjeti": [
+      {
+       "opis": "PEG između 0 i 1",
+       "vrijednost": "0,30",
+       "ok": true
+      },
+      {
+       "opis": "Dug / kapital ispod 1",
+       "vrijednost": "0,14",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    },
+    "greenblatt": {
+     "uvjeti": [
+      {
+       "opis": "Gornja trećina po povratu na kapital",
+       "vrijednost": "104,5 %",
+       "ok": true
+      },
+      {
+       "opis": "Gornja trećina po prinosu zarade",
+       "vrijednost": "7,4 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "oneil": {
+     "uvjeti": [
+      {
+       "opis": "Cijena iznad prosjeka 200 dana",
+       "vrijednost": "138,81 / 201,77",
+       "ok": false
+      },
+      {
+       "opis": "Rast dobiti iznad 25 %",
+       "vrijednost": "130,5 %",
+       "ok": true
+      },
+      {
+       "opis": "Najviše 15 % ispod godišnjeg vrha",
+       "vrijednost": "-43,0 %",
+       "ok": false
+      }
+     ],
+     "prolazi": false
+    },
+    "templeton": {
+     "uvjeti": [
+      {
+       "opis": "Barem 30 % ispod godišnjeg vrha",
+       "vrijednost": "-43,0 %",
+       "ok": true
+      },
+      {
+       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
+       "vrijednost": "93",
+       "ok": true
+      },
+      {
+       "opis": "Jeftina (P/E ispod 20)",
+       "vrijednost": "14,9",
+       "ok": true
+      }
+     ],
+     "prolazi": true
+    }
+   },
+   "broj_filtara": 3,
+   "div_zadnja": 0.25,
+   "div_isplata_godisnje": 5,
+   "div_godisnje": 0.77,
+   "div_izvor": "Yahoo Finance",
+   "div_zadnja_eur": 0.23146004999537081,
+   "ima_dividendu": true
   }
  ],
  "povijest": {
@@ -3243,3626 +4106,6 @@
    [
     "2026-12-04",
     37.48
-   ]
-  ],
-  "PANW": [
-   [
-    "2026-07-30",
-    325.68
-   ],
-   [
-    "2026-07-31",
-    331.83
-   ],
-   [
-    "2026-08-03",
-    347.13
-   ],
-   [
-    "2026-08-04",
-    366.34
-   ],
-   [
-    "2026-08-05",
-    362.66
-   ],
-   [
-    "2026-08-06",
-    359.49
-   ],
-   [
-    "2026-08-07",
-    363.86
-   ],
-   [
-    "2026-08-10",
-    385.04
-   ],
-   [
-    "2026-08-11",
-    383.8
-   ],
-   [
-    "2026-08-12",
-    387.01
-   ],
-   [
-    "2026-08-13",
-    396.0
-   ],
-   [
-    "2026-08-14",
-    384.27
-   ],
-   [
-    "2026-08-17",
-    375.76
-   ],
-   [
-    "2026-08-18",
-    374.14
-   ],
-   [
-    "2026-08-19",
-    359.76
-   ],
-   [
-    "2026-08-20",
-    349.56
-   ],
-   [
-    "2026-08-21",
-    357.87
-   ],
-   [
-    "2026-08-24",
-    350.9
-   ],
-   [
-    "2026-08-25",
-    339.9
-   ],
-   [
-    "2026-08-26",
-    339.31
-   ],
-   [
-    "2026-08-27",
-    382.85
-   ],
-   [
-    "2026-08-28",
-    371.59
-   ],
-   [
-    "2026-08-31",
-    382.13
-   ],
-   [
-    "2026-09-01",
-    362.09
-   ],
-   [
-    "2026-09-02",
-    328.48
-   ],
-   [
-    "2026-09-03",
-    331.94
-   ],
-   [
-    "2026-09-04",
-    333.26
-   ],
-   [
-    "2026-09-08",
-    336.98
-   ],
-   [
-    "2026-09-09",
-    335.1
-   ],
-   [
-    "2026-09-10",
-    338.49
-   ],
-   [
-    "2026-09-11",
-    330.65
-   ],
-   [
-    "2026-09-14",
-    373.94
-   ],
-   [
-    "2026-09-15",
-    375.09
-   ],
-   [
-    "2026-09-16",
-    375.65
-   ],
-   [
-    "2026-09-17",
-    375.06
-   ],
-   [
-    "2026-09-18",
-    363.58
-   ],
-   [
-    "2026-09-21",
-    371.76
-   ],
-   [
-    "2026-09-22",
-    374.57
-   ],
-   [
-    "2026-09-23",
-    393.3
-   ],
-   [
-    "2026-09-24",
-    389.92
-   ],
-   [
-    "2026-09-25",
-    374.74
-   ],
-   [
-    "2026-09-28",
-    392.09
-   ],
-   [
-    "2026-09-29",
-    388.41
-   ],
-   [
-    "2026-09-30",
-    397.31
-   ],
-   [
-    "2026-10-01",
-    396.25
-   ],
-   [
-    "2026-10-02",
-    403.24
-   ],
-   [
-    "2026-10-05",
-    406.76
-   ],
-   [
-    "2026-10-06",
-    419.91
-   ],
-   [
-    "2026-10-07",
-    405.57
-   ],
-   [
-    "2026-10-08",
-    398.5
-   ],
-   [
-    "2026-10-09",
-    418.78
-   ],
-   [
-    "2026-10-12",
-    403.83
-   ],
-   [
-    "2026-10-13",
-    397.03
-   ],
-   [
-    "2026-10-14",
-    375.04
-   ],
-   [
-    "2026-10-15",
-    370.27
-   ],
-   [
-    "2026-10-16",
-    342.0
-   ],
-   [
-    "2026-10-19",
-    346.95
-   ],
-   [
-    "2026-10-20",
-    340.28
-   ],
-   [
-    "2026-10-21",
-    347.25
-   ],
-   [
-    "2026-10-22",
-    354.92
-   ],
-   [
-    "2026-10-23",
-    380.55
-   ],
-   [
-    "2026-10-26",
-    390.46
-   ],
-   [
-    "2026-10-27",
-    401.7
-   ],
-   [
-    "2026-10-28",
-    394.49
-   ],
-   [
-    "2026-10-29",
-    380.57
-   ],
-   [
-    "2026-10-30",
-    365.87
-   ],
-   [
-    "2026-11-02",
-    351.72
-   ],
-   [
-    "2026-11-03",
-    350.2
-   ],
-   [
-    "2026-11-04",
-    348.04
-   ],
-   [
-    "2026-11-05",
-    314.67
-   ],
-   [
-    "2026-11-06",
-    313.84
-   ],
-   [
-    "2026-11-09",
-    330.89
-   ],
-   [
-    "2026-11-10",
-    326.36
-   ],
-   [
-    "2026-11-11",
-    334.47
-   ],
-   [
-    "2026-11-12",
-    322.66
-   ],
-   [
-    "2026-11-13",
-    322.24
-   ],
-   [
-    "2026-11-16",
-    316.09
-   ],
-   [
-    "2026-11-17",
-    309.29
-   ],
-   [
-    "2026-11-18",
-    339.92
-   ],
-   [
-    "2026-11-19",
-    361.73
-   ],
-   [
-    "2026-11-20",
-    343.32
-   ],
-   [
-    "2026-11-23",
-    353.43
-   ],
-   [
-    "2026-11-24",
-    352.99
-   ],
-   [
-    "2026-11-25",
-    356.14
-   ],
-   [
-    "2026-11-27",
-    366.76
-   ],
-   [
-    "2026-11-30",
-    403.96
-   ],
-   [
-    "2026-12-01",
-    397.57
-   ],
-   [
-    "2026-12-02",
-    404.58
-   ],
-   [
-    "2026-12-03",
-    461.91
-   ],
-   [
-    "2026-12-04",
-    466.61
-   ]
-  ],
-  "NET": [
-   [
-    "2026-07-30",
-    283.39
-   ],
-   [
-    "2026-07-31",
-    278.98
-   ],
-   [
-    "2026-08-03",
-    282.74
-   ],
-   [
-    "2026-08-04",
-    301.33
-   ],
-   [
-    "2026-08-05",
-    292.96
-   ],
-   [
-    "2026-08-06",
-    284.43
-   ],
-   [
-    "2026-08-07",
-    300.27
-   ],
-   [
-    "2026-08-10",
-    310.59
-   ],
-   [
-    "2026-08-11",
-    306.97
-   ],
-   [
-    "2026-08-12",
-    311.45
-   ],
-   [
-    "2026-08-13",
-    330.83
-   ],
-   [
-    "2026-08-14",
-    315.78
-   ],
-   [
-    "2026-08-17",
-    307.01
-   ],
-   [
-    "2026-08-18",
-    301.36
-   ],
-   [
-    "2026-08-19",
-    291.88
-   ],
-   [
-    "2026-08-20",
-    278.91
-   ],
-   [
-    "2026-08-21",
-    293.14
-   ],
-   [
-    "2026-08-24",
-    280.35
-   ],
-   [
-    "2026-08-25",
-    277.58
-   ],
-   [
-    "2026-08-26",
-    284.89
-   ],
-   [
-    "2026-08-27",
-    308.23
-   ],
-   [
-    "2026-08-28",
-    299.84
-   ],
-   [
-    "2026-08-31",
-    305.11
-   ],
-   [
-    "2026-09-01",
-    285.51
-   ],
-   [
-    "2026-09-02",
-    272.74
-   ],
-   [
-    "2026-09-03",
-    284.51
-   ],
-   [
-    "2026-09-04",
-    278.92
-   ],
-   [
-    "2026-09-08",
-    284.3
-   ],
-   [
-    "2026-09-09",
-    314.18
-   ],
-   [
-    "2026-09-10",
-    311.17
-   ],
-   [
-    "2026-09-11",
-    306.53
-   ],
-   [
-    "2026-09-14",
-    330.36
-   ],
-   [
-    "2026-09-15",
-    327.23
-   ],
-   [
-    "2026-09-16",
-    324.65
-   ],
-   [
-    "2026-09-17",
-    333.94
-   ],
-   [
-    "2026-09-18",
-    323.6
-   ],
-   [
-    "2026-09-21",
-    351.67
-   ],
-   [
-    "2026-09-22",
-    353.0
-   ],
-   [
-    "2026-09-23",
-    352.33
-   ],
-   [
-    "2026-09-24",
-    358.82
-   ],
-   [
-    "2026-09-25",
-    349.02
-   ],
-   [
-    "2026-09-28",
-    353.99
-   ],
-   [
-    "2026-09-29",
-    352.26
-   ],
-   [
-    "2026-09-30",
-    347.28
-   ],
-   [
-    "2026-10-01",
-    351.0
-   ],
-   [
-    "2026-10-02",
-    349.07
-   ],
-   [
-    "2026-10-05",
-    359.49
-   ],
-   [
-    "2026-10-06",
-    355.01
-   ],
-   [
-    "2026-10-07",
-    342.97
-   ],
-   [
-    "2026-10-08",
-    341.89
-   ],
-   [
-    "2026-10-09",
-    360.93
-   ],
-   [
-    "2026-10-12",
-    350.87
-   ],
-   [
-    "2026-10-13",
-    347.7
-   ],
-   [
-    "2026-10-14",
-    324.33
-   ],
-   [
-    "2026-10-15",
-    316.32
-   ],
-   [
-    "2026-10-16",
-    296.3
-   ],
-   [
-    "2026-10-19",
-    297.58
-   ],
-   [
-    "2026-10-20",
-    291.69
-   ],
-   [
-    "2026-10-21",
-    307.22
-   ],
-   [
-    "2026-10-22",
-    303.61
-   ],
-   [
-    "2026-10-23",
-    325.73
-   ],
-   [
-    "2026-10-26",
-    331.86
-   ],
-   [
-    "2026-10-27",
-    327.8
-   ],
-   [
-    "2026-10-28",
-    318.72
-   ],
-   [
-    "2026-10-29",
-    310.3
-   ],
-   [
-    "2026-10-30",
-    280.7
-   ],
-   [
-    "2026-11-02",
-    265.17
-   ],
-   [
-    "2026-11-03",
-    273.62
-   ],
-   [
-    "2026-11-04",
-    266.58
-   ],
-   [
-    "2026-11-05",
-    244.51
-   ],
-   [
-    "2026-11-06",
-    268.75
-   ],
-   [
-    "2026-11-09",
-    293.75
-   ],
-   [
-    "2026-11-10",
-    305.8
-   ],
-   [
-    "2026-11-11",
-    315.0
-   ],
-   [
-    "2026-11-12",
-    318.5
-   ],
-   [
-    "2026-11-13",
-    305.81
-   ],
-   [
-    "2026-11-16",
-    293.59
-   ],
-   [
-    "2026-11-17",
-    284.8
-   ],
-   [
-    "2026-11-18",
-    300.91
-   ],
-   [
-    "2026-11-19",
-    303.68
-   ],
-   [
-    "2026-11-20",
-    274.96
-   ],
-   [
-    "2026-11-23",
-    291.13
-   ],
-   [
-    "2026-11-24",
-    287.29
-   ],
-   [
-    "2026-11-25",
-    283.3
-   ],
-   [
-    "2026-11-27",
-    296.79
-   ],
-   [
-    "2026-11-30",
-    331.75
-   ],
-   [
-    "2026-12-01",
-    332.5
-   ],
-   [
-    "2026-12-02",
-    329.98
-   ],
-   [
-    "2026-12-03",
-    373.65
-   ],
-   [
-    "2026-12-04",
-    384.01
-   ]
-  ],
-  "SN": [
-   [
-    "2026-07-30",
-    163.33
-   ],
-   [
-    "2026-07-31",
-    161.77
-   ],
-   [
-    "2026-08-03",
-    160.57
-   ],
-   [
-    "2026-08-04",
-    168.19
-   ],
-   [
-    "2026-08-05",
-    182.11
-   ],
-   [
-    "2026-08-06",
-    179.93
-   ],
-   [
-    "2026-08-07",
-    185.52
-   ],
-   [
-    "2026-08-10",
-    186.17
-   ],
-   [
-    "2026-08-11",
-    187.68
-   ],
-   [
-    "2026-08-12",
-    186.13
-   ],
-   [
-    "2026-08-13",
-    188.59
-   ],
-   [
-    "2026-08-14",
-    185.1
-   ],
-   [
-    "2026-08-17",
-    183.62
-   ],
-   [
-    "2026-08-18",
-    182.82
-   ],
-   [
-    "2026-08-19",
-    181.24
-   ],
-   [
-    "2026-08-20",
-    179.98
-   ],
-   [
-    "2026-08-21",
-    180.76
-   ],
-   [
-    "2026-08-24",
-    182.99
-   ],
-   [
-    "2026-08-25",
-    183.8
-   ],
-   [
-    "2026-08-26",
-    188.55
-   ],
-   [
-    "2026-08-27",
-    192.86
-   ],
-   [
-    "2026-08-28",
-    191.23
-   ],
-   [
-    "2026-08-31",
-    192.49
-   ],
-   [
-    "2026-09-01",
-    174.92
-   ],
-   [
-    "2026-09-02",
-    175.25
-   ],
-   [
-    "2026-09-03",
-    175.21
-   ],
-   [
-    "2026-09-04",
-    173.38
-   ],
-   [
-    "2026-09-08",
-    175.13
-   ],
-   [
-    "2026-09-09",
-    169.3
-   ],
-   [
-    "2026-09-10",
-    162.58
-   ],
-   [
-    "2026-09-11",
-    160.8
-   ],
-   [
-    "2026-09-14",
-    169.62
-   ],
-   [
-    "2026-09-15",
-    167.09
-   ],
-   [
-    "2026-09-16",
-    170.68
-   ],
-   [
-    "2026-09-17",
-    166.16
-   ],
-   [
-    "2026-09-18",
-    165.75
-   ],
-   [
-    "2026-09-21",
-    167.5
-   ],
-   [
-    "2026-09-22",
-    169.01
-   ],
-   [
-    "2026-09-23",
-    168.49
-   ],
-   [
-    "2026-09-24",
-    176.94
-   ],
-   [
-    "2026-09-25",
-    177.74
-   ],
-   [
-    "2026-09-28",
-    181.99
-   ],
-   [
-    "2026-09-29",
-    182.44
-   ],
-   [
-    "2026-09-30",
-    180.12
-   ],
-   [
-    "2026-10-01",
-    179.78
-   ],
-   [
-    "2026-10-02",
-    182.57
-   ],
-   [
-    "2026-10-05",
-    182.69
-   ],
-   [
-    "2026-10-06",
-    184.72
-   ],
-   [
-    "2026-10-07",
-    185.19
-   ],
-   [
-    "2026-10-08",
-    184.87
-   ],
-   [
-    "2026-10-09",
-    184.98
-   ],
-   [
-    "2026-10-12",
-    189.98
-   ],
-   [
-    "2026-10-13",
-    188.8
-   ],
-   [
-    "2026-10-14",
-    186.32
-   ],
-   [
-    "2026-10-15",
-    193.68
-   ],
-   [
-    "2026-10-16",
-    186.51
-   ],
-   [
-    "2026-10-19",
-    188.94
-   ],
-   [
-    "2026-10-20",
-    198.72
-   ],
-   [
-    "2026-10-21",
-    197.58
-   ],
-   [
-    "2026-10-22",
-    199.16
-   ],
-   [
-    "2026-10-23",
-    196.38
-   ],
-   [
-    "2026-10-26",
-    198.63
-   ],
-   [
-    "2026-10-27",
-    197.53
-   ],
-   [
-    "2026-10-28",
-    198.17
-   ],
-   [
-    "2026-10-29",
-    209.12
-   ],
-   [
-    "2026-10-30",
-    208.0
-   ],
-   [
-    "2026-11-02",
-    213.22
-   ],
-   [
-    "2026-11-03",
-    210.59
-   ],
-   [
-    "2026-11-04",
-    219.25
-   ],
-   [
-    "2026-11-05",
-    217.13
-   ],
-   [
-    "2026-11-06",
-    222.95
-   ],
-   [
-    "2026-11-09",
-    229.51
-   ],
-   [
-    "2026-11-10",
-    226.5
-   ],
-   [
-    "2026-11-11",
-    226.93
-   ],
-   [
-    "2026-11-12",
-    220.14
-   ],
-   [
-    "2026-11-13",
-    226.39
-   ],
-   [
-    "2026-11-16",
-    223.29
-   ],
-   [
-    "2026-11-17",
-    220.12
-   ],
-   [
-    "2026-11-18",
-    230.09
-   ],
-   [
-    "2026-11-19",
-    216.8
-   ],
-   [
-    "2026-11-20",
-    212.64
-   ],
-   [
-    "2026-11-23",
-    225.37
-   ],
-   [
-    "2026-11-24",
-    228.93
-   ],
-   [
-    "2026-11-25",
-    232.5
-   ],
-   [
-    "2026-11-27",
-    236.98
-   ],
-   [
-    "2026-11-30",
-    235.7
-   ],
-   [
-    "2026-12-01",
-    240.42
-   ],
-   [
-    "2026-12-02",
-    256.05
-   ],
-   [
-    "2026-12-03",
-    257.99
-   ],
-   [
-    "2026-12-04",
-    262.71
-   ]
-  ],
-  "GMAB": [
-   [
-    "2026-08-03",
-    1846.0
-   ],
-   [
-    "2026-08-04",
-    1878.0
-   ],
-   [
-    "2026-08-05",
-    1892.0
-   ],
-   [
-    "2026-08-06",
-    1877.0
-   ],
-   [
-    "2026-08-07",
-    1999.0
-   ],
-   [
-    "2026-08-10",
-    1992.0
-   ],
-   [
-    "2026-08-11",
-    1993.0
-   ],
-   [
-    "2026-08-12",
-    2037.0
-   ],
-   [
-    "2026-08-13",
-    2025.0
-   ],
-   [
-    "2026-08-14",
-    2027.0
-   ],
-   [
-    "2026-08-17",
-    2104.0
-   ],
-   [
-    "2026-08-18",
-    2104.0
-   ],
-   [
-    "2026-08-19",
-    2152.0
-   ],
-   [
-    "2026-08-20",
-    2141.0
-   ],
-   [
-    "2026-08-21",
-    2151.0
-   ],
-   [
-    "2026-08-24",
-    2112.0
-   ],
-   [
-    "2026-08-25",
-    2196.0
-   ],
-   [
-    "2026-08-26",
-    2159.0
-   ],
-   [
-    "2026-08-27",
-    2167.0
-   ],
-   [
-    "2026-08-28",
-    2156.0
-   ],
-   [
-    "2026-08-31",
-    2122.0
-   ],
-   [
-    "2026-09-01",
-    2147.0
-   ],
-   [
-    "2026-09-02",
-    2175.0
-   ],
-   [
-    "2026-09-03",
-    2197.0
-   ],
-   [
-    "2026-09-04",
-    2165.0
-   ],
-   [
-    "2026-09-07",
-    2141.0
-   ],
-   [
-    "2026-09-08",
-    2165.0
-   ],
-   [
-    "2026-09-09",
-    2134.0
-   ],
-   [
-    "2026-09-10",
-    2083.0
-   ],
-   [
-    "2026-09-11",
-    2092.0
-   ],
-   [
-    "2026-09-14",
-    2116.0
-   ],
-   [
-    "2026-09-15",
-    2150.0
-   ],
-   [
-    "2026-09-16",
-    2211.0
-   ],
-   [
-    "2026-09-17",
-    2244.0
-   ],
-   [
-    "2026-09-18",
-    2260.0
-   ],
-   [
-    "2026-09-21",
-    2260.0
-   ],
-   [
-    "2026-09-22",
-    2279.0
-   ],
-   [
-    "2026-09-23",
-    2292.0
-   ],
-   [
-    "2026-09-24",
-    2268.0
-   ],
-   [
-    "2026-09-25",
-    2277.0
-   ],
-   [
-    "2026-09-28",
-    2302.0
-   ],
-   [
-    "2026-09-29",
-    2317.0
-   ],
-   [
-    "2026-09-30",
-    2343.0
-   ],
-   [
-    "2026-10-01",
-    2313.0
-   ],
-   [
-    "2026-10-02",
-    2257.0
-   ],
-   [
-    "2026-10-05",
-    2377.0
-   ],
-   [
-    "2026-10-06",
-    2482.0
-   ],
-   [
-    "2026-10-07",
-    2487.0
-   ],
-   [
-    "2026-10-08",
-    2356.0
-   ],
-   [
-    "2026-10-09",
-    2445.0
-   ],
-   [
-    "2026-10-12",
-    2487.0
-   ],
-   [
-    "2026-10-13",
-    2470.0
-   ],
-   [
-    "2026-10-14",
-    2481.0
-   ],
-   [
-    "2026-10-15",
-    2529.0
-   ],
-   [
-    "2026-10-16",
-    2502.0
-   ],
-   [
-    "2026-10-19",
-    2542.0
-   ],
-   [
-    "2026-10-20",
-    2602.0
-   ],
-   [
-    "2026-10-21",
-    2620.0
-   ],
-   [
-    "2026-10-22",
-    2654.0
-   ],
-   [
-    "2026-10-23",
-    2644.0
-   ],
-   [
-    "2026-10-26",
-    2964.0
-   ],
-   [
-    "2026-10-27",
-    2997.0
-   ],
-   [
-    "2026-10-28",
-    3868.0
-   ],
-   [
-    "2026-10-29",
-    3788.0
-   ],
-   [
-    "2026-10-30",
-    3912.0
-   ],
-   [
-    "2026-11-02",
-    3698.0
-   ],
-   [
-    "2026-11-03",
-    3719.0
-   ],
-   [
-    "2026-11-04",
-    3578.0
-   ],
-   [
-    "2026-11-05",
-    3635.0
-   ],
-   [
-    "2026-11-06",
-    3527.0
-   ],
-   [
-    "2026-11-09",
-    3661.0
-   ],
-   [
-    "2026-11-10",
-    3581.0
-   ],
-   [
-    "2026-11-11",
-    3561.0
-   ],
-   [
-    "2026-11-12",
-    3530.0
-   ],
-   [
-    "2026-11-13",
-    3448.0
-   ],
-   [
-    "2026-11-16",
-    3529.0
-   ],
-   [
-    "2026-11-17",
-    3502.0
-   ],
-   [
-    "2026-11-18",
-    3496.0
-   ],
-   [
-    "2026-11-19",
-    3497.0
-   ],
-   [
-    "2026-11-20",
-    3469.0
-   ],
-   [
-    "2026-11-23",
-    3569.0
-   ],
-   [
-    "2026-11-24",
-    3809.0
-   ],
-   [
-    "2026-11-25",
-    3771.0
-   ],
-   [
-    "2026-11-26",
-    3872.0
-   ],
-   [
-    "2026-11-27",
-    3910.0
-   ],
-   [
-    "2026-11-30",
-    3900.0
-   ],
-   [
-    "2026-12-01",
-    3948.0
-   ],
-   [
-    "2026-12-02",
-    4051.0
-   ],
-   [
-    "2026-12-03",
-    4134.0
-   ],
-   [
-    "2026-12-04",
-    4174.0
-   ]
-  ],
-  "ALE": [
-   [
-    "2026-07-31",
-    44.985
-   ],
-   [
-    "2026-08-03",
-    44.39
-   ],
-   [
-    "2026-08-04",
-    45.665
-   ],
-   [
-    "2026-08-05",
-    45.155
-   ],
-   [
-    "2026-08-06",
-    46.07
-   ],
-   [
-    "2026-08-07",
-    46.205
-   ],
-   [
-    "2026-08-10",
-    45.95
-   ],
-   [
-    "2026-08-11",
-    46.85
-   ],
-   [
-    "2026-08-12",
-    46.435
-   ],
-   [
-    "2026-08-13",
-    46.41
-   ],
-   [
-    "2026-08-14",
-    46.46
-   ],
-   [
-    "2026-08-17",
-    45.065
-   ],
-   [
-    "2026-08-18",
-    45.095
-   ],
-   [
-    "2026-08-19",
-    45.0
-   ],
-   [
-    "2026-08-20",
-    44.615
-   ],
-   [
-    "2026-08-21",
-    45.095
-   ],
-   [
-    "2026-08-24",
-    44.705
-   ],
-   [
-    "2026-08-25",
-    44.87
-   ],
-   [
-    "2026-08-26",
-    44.835
-   ],
-   [
-    "2026-08-27",
-    44.04
-   ],
-   [
-    "2026-08-28",
-    45.35
-   ],
-   [
-    "2026-08-31",
-    45.61
-   ],
-   [
-    "2026-09-01",
-    45.41
-   ],
-   [
-    "2026-09-02",
-    44.755
-   ],
-   [
-    "2026-09-03",
-    45.09
-   ],
-   [
-    "2026-09-04",
-    45.605
-   ],
-   [
-    "2026-09-07",
-    46.04
-   ],
-   [
-    "2026-09-08",
-    45.88
-   ],
-   [
-    "2026-09-09",
-    45.02
-   ],
-   [
-    "2026-09-10",
-    45.0
-   ],
-   [
-    "2026-09-11",
-    44.945
-   ],
-   [
-    "2026-09-14",
-    45.8
-   ],
-   [
-    "2026-09-15",
-    46.115
-   ],
-   [
-    "2026-09-16",
-    45.15
-   ],
-   [
-    "2026-09-17",
-    49.435
-   ],
-   [
-    "2026-09-18",
-    49.8
-   ],
-   [
-    "2026-09-21",
-    49.43
-   ],
-   [
-    "2026-09-22",
-    49.65
-   ],
-   [
-    "2026-09-23",
-    48.63
-   ],
-   [
-    "2026-09-24",
-    49.265
-   ],
-   [
-    "2026-09-25",
-    49.555
-   ],
-   [
-    "2026-09-28",
-    49.86
-   ],
-   [
-    "2026-09-29",
-    50.46
-   ],
-   [
-    "2026-09-30",
-    50.63
-   ],
-   [
-    "2026-10-01",
-    49.605
-   ],
-   [
-    "2026-10-02",
-    50.39
-   ],
-   [
-    "2026-10-05",
-    50.39
-   ],
-   [
-    "2026-10-06",
-    50.39
-   ],
-   [
-    "2026-10-07",
-    50.54
-   ],
-   [
-    "2026-10-08",
-    50.43
-   ],
-   [
-    "2026-10-09",
-    51.75
-   ],
-   [
-    "2026-10-12",
-    52.05
-   ],
-   [
-    "2026-10-13",
-    53.3
-   ],
-   [
-    "2026-10-14",
-    53.41
-   ],
-   [
-    "2026-10-15",
-    54.04
-   ],
-   [
-    "2026-10-16",
-    55.66
-   ],
-   [
-    "2026-10-19",
-    57.59
-   ],
-   [
-    "2026-10-20",
-    57.72
-   ],
-   [
-    "2026-10-21",
-    58.86
-   ],
-   [
-    "2026-10-22",
-    59.0
-   ],
-   [
-    "2026-10-23",
-    58.44
-   ],
-   [
-    "2026-10-26",
-    59.0
-   ],
-   [
-    "2026-10-27",
-    58.8
-   ],
-   [
-    "2026-10-28",
-    59.07
-   ],
-   [
-    "2026-10-29",
-    59.9
-   ],
-   [
-    "2026-10-30",
-    59.55
-   ],
-   [
-    "2026-11-02",
-    60.0
-   ],
-   [
-    "2026-11-03",
-    58.36
-   ],
-   [
-    "2026-11-04",
-    60.3
-   ],
-   [
-    "2026-11-05",
-    59.46
-   ],
-   [
-    "2026-11-06",
-    59.8
-   ],
-   [
-    "2026-11-09",
-    60.2
-   ],
-   [
-    "2026-11-10",
-    60.9
-   ],
-   [
-    "2026-11-12",
-    64.0
-   ],
-   [
-    "2026-11-13",
-    66.62
-   ],
-   [
-    "2026-11-16",
-    66.62
-   ],
-   [
-    "2026-11-17",
-    67.4
-   ],
-   [
-    "2026-11-18",
-    67.95
-   ],
-   [
-    "2026-11-19",
-    67.41
-   ],
-   [
-    "2026-11-20",
-    64.58
-   ],
-   [
-    "2026-11-23",
-    67.68
-   ],
-   [
-    "2026-11-24",
-    66.22
-   ],
-   [
-    "2026-11-25",
-    65.13
-   ],
-   [
-    "2026-11-26",
-    66.67
-   ],
-   [
-    "2026-11-27",
-    66.45
-   ],
-   [
-    "2026-11-30",
-    67.8
-   ],
-   [
-    "2026-12-01",
-    69.33
-   ],
-   [
-    "2026-12-02",
-    69.9
-   ],
-   [
-    "2026-12-03",
-    69.65
-   ],
-   [
-    "2026-12-04",
-    70.1
-   ]
-  ],
-  "SNDK": [
-   [
-    "2026-07-30",
-    159.995
-   ],
-   [
-    "2026-07-31",
-    151.8537
-   ],
-   [
-    "2026-08-03",
-    161.0038
-   ],
-   [
-    "2026-08-04",
-    178.4525
-   ],
-   [
-    "2026-08-05",
-    168.8125
-   ],
-   [
-    "2026-08-06",
-    157.3225
-   ],
-   [
-    "2026-08-07",
-    151.5262
-   ],
-   [
-    "2026-08-10",
-    154.74
-   ],
-   [
-    "2026-08-11",
-    158.8813
-   ],
-   [
-    "2026-08-12",
-    168.0363
-   ],
-   [
-    "2026-08-13",
-    191.0137
-   ],
-   [
-    "2026-08-14",
-    205.1387
-   ],
-   [
-    "2026-08-17",
-    223.3562
-   ],
-   [
-    "2026-08-18",
-    203.2225
-   ],
-   [
-    "2026-08-19",
-    196.1087
-   ],
-   [
-    "2026-08-20",
-    200.0775
-   ],
-   [
-    "2026-08-21",
-    199.51
-   ],
-   [
-    "2026-08-24",
-    186.64
-   ],
-   [
-    "2026-08-25",
-    185.0963
-   ],
-   [
-    "2026-08-26",
-    187.4212
-   ],
-   [
-    "2026-08-27",
-    185.6187
-   ],
-   [
-    "2026-08-28",
-    185.6225
-   ],
-   [
-    "2026-08-31",
-    195.8375
-   ],
-   [
-    "2026-09-01",
-    192.1087
-   ],
-   [
-    "2026-09-02",
-    194.175
-   ],
-   [
-    "2026-09-03",
-    194.3737
-   ],
-   [
-    "2026-09-04",
-    217.5
-   ],
-   [
-    "2026-09-08",
-    217.2487
-   ],
-   [
-    "2026-09-09",
-    220.5213
-   ],
-   [
-    "2026-09-10",
-    211.5737
-   ],
-   [
-    "2026-09-11",
-    204.1687
-   ],
-   [
-    "2026-09-14",
-    193.9987
-   ],
-   [
-    "2026-09-15",
-    191.3619
-   ],
-   [
-    "2026-09-16",
-    189.9962
-   ],
-   [
-    "2026-09-17",
-    201.7988
-   ],
-   [
-    "2026-09-18",
-    223.9775
-   ],
-   [
-    "2026-09-21",
-    220.83
-   ],
-   [
-    "2026-09-22",
-    235.88
-   ],
-   [
-    "2026-09-23",
-    227.0712
-   ],
-   [
-    "2026-09-24",
-    219.2025
-   ],
-   [
-    "2026-09-25",
-    222.225
-   ],
-   [
-    "2026-09-28",
-    214.1113
-   ],
-   [
-    "2026-09-29",
-    216.22
-   ],
-   [
-    "2026-09-30",
-    217.4863
-   ],
-   [
-    "2026-10-01",
-    223.4612
-   ],
-   [
-    "2026-10-02",
-    214.9987
-   ],
-   [
-    "2026-10-05",
-    213.02
-   ],
-   [
-    "2026-10-06",
-    207.5575
-   ],
-   [
-    "2026-10-07",
-    211.5525
-   ],
-   [
-    "2026-10-08",
-    201.1825
-   ],
-   [
-    "2026-10-09",
-    197.7275
-   ],
-   [
-    "2026-10-12",
-    185.9162
-   ],
-   [
-    "2026-10-13",
-    185.2912
-   ],
-   [
-    "2026-10-14",
-    175.4175
-   ],
-   [
-    "2026-10-15",
-    174.3537
-   ],
-   [
-    "2026-10-16",
-    162.4125
-   ],
-   [
-    "2026-10-19",
-    171.39
-   ],
-   [
-    "2026-10-20",
-    170.6725
-   ],
-   [
-    "2026-10-21",
-    172.2775
-   ],
-   [
-    "2026-10-22",
-    157.6163
-   ],
-   [
-    "2026-10-23",
-    154.7538
-   ],
-   [
-    "2026-10-26",
-    156.9475
-   ],
-   [
-    "2026-10-27",
-    163.105
-   ],
-   [
-    "2026-10-28",
-    175.5963
-   ],
-   [
-    "2026-10-29",
-    166.2563
-   ],
-   [
-    "2026-10-30",
-    143.8613
-   ],
-   [
-    "2026-11-02",
-    134.385
-   ],
-   [
-    "2026-11-03",
-    140.815
-   ],
-   [
-    "2026-11-04",
-    129.675
-   ],
-   [
-    "2026-11-05",
-    100.8037
-   ],
-   [
-    "2026-11-06",
-    104.3825
-   ],
-   [
-    "2026-11-09",
-    110.8138
-   ],
-   [
-    "2026-11-10",
-    107.4987
-   ],
-   [
-    "2026-11-11",
-    122.2113
-   ],
-   [
-    "2026-11-12",
-    117.1825
-   ],
-   [
-    "2026-11-13",
-    110.6263
-   ],
-   [
-    "2026-11-16",
-    101.1387
-   ],
-   [
-    "2026-11-17",
-    99.655
-   ],
-   [
-    "2026-11-18",
-    97.0275
-   ],
-   [
-    "2026-11-19",
-    94.395
-   ],
-   [
-    "2026-11-20",
-    79.24
-   ],
-   [
-    "2026-11-23",
-    87.71
-   ],
-   [
-    "2026-11-24",
-    77.95
-   ],
-   [
-    "2026-11-25",
-    73.61
-   ],
-   [
-    "2026-11-27",
-    85.36
-   ],
-   [
-    "2026-11-30",
-    89.83
-   ],
-   [
-    "2026-12-01",
-    93.87
-   ],
-   [
-    "2026-12-02",
-    90.07
-   ],
-   [
-    "2026-12-03",
-    101.12
-   ],
-   [
-    "2026-12-04",
-    102.46
-   ]
-  ],
-  "000660": [
-   [
-    "2026-07-27",
-    1816000.0
-   ],
-   [
-    "2026-07-28",
-    1550000.0
-   ],
-   [
-    "2026-07-29",
-    1401000.0
-   ],
-   [
-    "2026-07-30",
-    1322000.0
-   ],
-   [
-    "2026-07-31",
-    1718000.0
-   ],
-   [
-    "2026-08-03",
-    1567000.0
-   ],
-   [
-    "2026-08-04",
-    1577000.0
-   ],
-   [
-    "2026-08-05",
-    1668000.0
-   ],
-   [
-    "2026-08-06",
-    1495000.0
-   ],
-   [
-    "2026-08-07",
-    1422000.0
-   ],
-   [
-    "2026-08-10",
-    1420000.0
-   ],
-   [
-    "2026-08-11",
-    1425000.0
-   ],
-   [
-    "2026-08-12",
-    1504000.0
-   ],
-   [
-    "2026-08-13",
-    1593000.0
-   ],
-   [
-    "2026-08-14",
-    1645000.0
-   ],
-   [
-    "2026-08-18",
-    1662000.0
-   ],
-   [
-    "2026-08-19",
-    1500000.0
-   ],
-   [
-    "2026-08-20",
-    1691000.0
-   ],
-   [
-    "2026-08-21",
-    1730000.0
-   ],
-   [
-    "2026-08-24",
-    1671000.0
-   ],
-   [
-    "2026-08-25",
-    1678000.0
-   ],
-   [
-    "2026-08-26",
-    1688000.0
-   ],
-   [
-    "2026-08-27",
-    1730000.0
-   ],
-   [
-    "2026-08-28",
-    1653000.0
-   ],
-   [
-    "2026-08-31",
-    1674000.0
-   ],
-   [
-    "2026-09-01",
-    1693000.0
-   ],
-   [
-    "2026-09-02",
-    1613000.0
-   ],
-   [
-    "2026-09-03",
-    1596000.0
-   ],
-   [
-    "2026-09-04",
-    1647000.0
-   ],
-   [
-    "2026-09-07",
-    1783000.0
-   ],
-   [
-    "2026-09-08",
-    1793000.0
-   ],
-   [
-    "2026-09-09",
-    1856000.0
-   ],
-   [
-    "2026-09-10",
-    1853000.0
-   ],
-   [
-    "2026-09-11",
-    1812000.0
-   ],
-   [
-    "2026-09-14",
-    1697000.0
-   ],
-   [
-    "2026-09-15",
-    1690000.0
-   ],
-   [
-    "2026-09-16",
-    1759000.0
-   ],
-   [
-    "2026-09-17",
-    1745000.0
-   ],
-   [
-    "2026-09-18",
-    1857000.0
-   ],
-   [
-    "2026-09-21",
-    1868000.0
-   ],
-   [
-    "2026-09-22",
-    1840000.0
-   ],
-   [
-    "2026-09-23",
-    1862000.0
-   ],
-   [
-    "2026-09-28",
-    1768000.0
-   ],
-   [
-    "2026-09-29",
-    1765000.0
-   ],
-   [
-    "2026-09-30",
-    1776000.0
-   ],
-   [
-    "2026-10-01",
-    1833000.0
-   ],
-   [
-    "2026-10-02",
-    1841000.0
-   ],
-   [
-    "2026-10-06",
-    1773000.0
-   ],
-   [
-    "2026-10-07",
-    1723000.0
-   ],
-   [
-    "2026-10-08",
-    1681000.0
-   ],
-   [
-    "2026-10-12",
-    1605000.0
-   ],
-   [
-    "2026-10-13",
-    1443000.0
-   ],
-   [
-    "2026-10-14",
-    1419000.0
-   ],
-   [
-    "2026-10-15",
-    1262000.0
-   ],
-   [
-    "2026-10-16",
-    1272000.0
-   ],
-   [
-    "2026-10-19",
-    1277000.0
-   ],
-   [
-    "2026-10-20",
-    1223000.0
-   ],
-   [
-    "2026-10-21",
-    1294000.0
-   ],
-   [
-    "2026-10-22",
-    1223000.0
-   ],
-   [
-    "2026-10-23",
-    1277000.0
-   ],
-   [
-    "2026-10-26",
-    1275000.0
-   ],
-   [
-    "2026-10-27",
-    1341000.0
-   ],
-   [
-    "2026-10-28",
-    1487000.0
-   ],
-   [
-    "2026-10-29",
-    1526000.0
-   ],
-   [
-    "2026-10-30",
-    1418000.0
-   ],
-   [
-    "2026-11-02",
-    1472000.0
-   ],
-   [
-    "2026-11-03",
-    1398000.0
-   ],
-   [
-    "2026-11-04",
-    1396000.0
-   ],
-   [
-    "2026-11-05",
-    1264000.0
-   ],
-   [
-    "2026-11-06",
-    1132000.0
-   ],
-   [
-    "2026-11-09",
-    1136000.0
-   ],
-   [
-    "2026-11-10",
-    1212000.0
-   ],
-   [
-    "2026-11-11",
-    1277000.0
-   ],
-   [
-    "2026-11-12",
-    1254000.0
-   ],
-   [
-    "2026-11-13",
-    1216000.0
-   ],
-   [
-    "2026-11-16",
-    1120000.0
-   ],
-   [
-    "2026-11-17",
-    1098000.0
-   ],
-   [
-    "2026-11-18",
-    1144000.0
-   ],
-   [
-    "2026-11-19",
-    1183000.0
-   ],
-   [
-    "2026-11-20",
-    1113000.0
-   ],
-   [
-    "2026-11-23",
-    1085000.0
-   ],
-   [
-    "2026-11-24",
-    1158000.0
-   ],
-   [
-    "2026-11-25",
-    1030000.0
-   ],
-   [
-    "2026-11-26",
-    1053000.0
-   ],
-   [
-    "2026-11-27",
-    1110000.0
-   ],
-   [
-    "2026-11-30",
-    1237000.0
-   ],
-   [
-    "2026-12-01",
-    1260000.0
-   ],
-   [
-    "2026-12-02",
-    1291000.0
-   ],
-   [
-    "2026-12-03",
-    1337000.0
-   ],
-   [
-    "2026-12-04",
-    1253000.0
-   ]
-  ],
-  "MU": [
-   [
-    "2026-07-30",
-    874.66
-   ],
-   [
-    "2026-07-31",
-    823.03
-   ],
-   [
-    "2026-08-03",
-    829.5
-   ],
-   [
-    "2026-08-04",
-    892.67
-   ],
-   [
-    "2026-08-05",
-    893.19
-   ],
-   [
-    "2026-08-06",
-    881.47
-   ],
-   [
-    "2026-08-07",
-    877.57
-   ],
-   [
-    "2026-08-10",
-    861.0
-   ],
-   [
-    "2026-08-11",
-    868.52
-   ],
-   [
-    "2026-08-12",
-    911.29
-   ],
-   [
-    "2026-08-13",
-    949.83
-   ],
-   [
-    "2026-08-14",
-    971.66
-   ],
-   [
-    "2026-08-17",
-    1011.75
-   ],
-   [
-    "2026-08-18",
-    940.76
-   ],
-   [
-    "2026-08-19",
-    937.11
-   ],
-   [
-    "2026-08-20",
-    974.33
-   ],
-   [
-    "2026-08-21",
-    966.78
-   ],
-   [
-    "2026-08-24",
-    910.43
-   ],
-   [
-    "2026-08-25",
-    932.97
-   ],
-   [
-    "2026-08-26",
-    938.4
-   ],
-   [
-    "2026-08-27",
-    935.39
-   ],
-   [
-    "2026-08-28",
-    932.86
-   ],
-   [
-    "2026-08-31",
-    958.73
-   ],
-   [
-    "2026-09-01",
-    933.44
-   ],
-   [
-    "2026-09-02",
-    956.08
-   ],
-   [
-    "2026-09-03",
-    958.16
-   ],
-   [
-    "2026-09-04",
-    1016.59
-   ],
-   [
-    "2026-09-08",
-    1000.26
-   ],
-   [
-    "2026-09-09",
-    1027.77
-   ],
-   [
-    "2026-09-10",
-    977.41
-   ],
-   [
-    "2026-09-11",
-    975.26
-   ],
-   [
-    "2026-09-14",
-    924.03
-   ],
-   [
-    "2026-09-15",
-    927.6
-   ],
-   [
-    "2026-09-16",
-    926.55
-   ],
-   [
-    "2026-09-17",
-    977.5
-   ],
-   [
-    "2026-09-18",
-    1015.8
-   ],
-   [
-    "2026-09-21",
-    1043.96
-   ],
-   [
-    "2026-09-22",
-    1096.16
-   ],
-   [
-    "2026-09-23",
-    1071.88
-   ],
-   [
-    "2026-09-24",
-    1080.53
-   ],
-   [
-    "2026-09-25",
-    1082.28
-   ],
-   [
-    "2026-09-28",
-    1053.98
-   ],
-   [
-    "2026-09-29",
-    1065.08
-   ],
-   [
-    "2026-09-30",
-    1065.11
-   ],
-   [
-    "2026-10-01",
-    1097.39
-   ],
-   [
-    "2026-10-02",
-    1074.89
-   ],
-   [
-    "2026-10-05",
-    1063.96
-   ],
-   [
-    "2026-10-06",
-    1045.5601
-   ],
-   [
-    "2026-10-07",
-    1088.0
-   ],
-   [
-    "2026-10-08",
-    1035.84
-   ],
-   [
-    "2026-10-09",
-    1029.0
-   ],
-   [
-    "2026-10-12",
-    989.04
-   ],
-   [
-    "2026-10-13",
-    953.19
-   ],
-   [
-    "2026-10-14",
-    914.13
-   ],
-   [
-    "2026-10-15",
-    931.24
-   ],
-   [
-    "2026-10-16",
-    878.84
-   ],
-   [
-    "2026-10-19",
-    904.9
-   ],
-   [
-    "2026-10-20",
-    896.07
-   ],
-   [
-    "2026-10-21",
-    913.67
-   ],
-   [
-    "2026-10-22",
-    856.49
-   ],
-   [
-    "2026-10-23",
-    877.55
-   ],
-   [
-    "2026-10-26",
-    903.7
-   ],
-   [
-    "2026-10-27",
-    928.76
-   ],
-   [
-    "2026-10-28",
-    983.23
-   ],
-   [
-    "2026-10-29",
-    934.27
-   ],
-   [
-    "2026-10-30",
-    884.74
-   ],
-   [
-    "2026-11-02",
-    833.59
-   ],
-   [
-    "2026-11-03",
-    855.1
-   ],
-   [
-    "2026-11-04",
-    795.23
-   ],
-   [
-    "2026-11-05",
-    656.39
-   ],
-   [
-    "2026-11-06",
-    690.0
-   ],
-   [
-    "2026-11-09",
-    733.15
-   ],
-   [
-    "2026-11-10",
-    725.11
-   ],
-   [
-    "2026-11-11",
-    811.3
-   ],
-   [
-    "2026-11-12",
-    798.44
-   ],
-   [
-    "2026-11-13",
-    778.31
-   ],
-   [
-    "2026-11-16",
-    719.02
-   ],
-   [
-    "2026-11-17",
-    712.42
-   ],
-   [
-    "2026-11-18",
-    705.27
-   ],
-   [
-    "2026-11-19",
-    690.44
-   ],
-   [
-    "2026-11-20",
-    594.51
-   ],
-   [
-    "2026-11-23",
-    707.7
-   ],
-   [
-    "2026-11-24",
-    629.79
-   ],
-   [
-    "2026-11-25",
-    601.25
-   ],
-   [
-    "2026-11-27",
-    646.95
-   ],
-   [
-    "2026-11-30",
-    690.46
-   ],
-   [
-    "2026-12-01",
-    731.58
-   ],
-   [
-    "2026-12-02",
-    719.51
-   ],
-   [
-    "2026-12-03",
-    761.1
-   ],
-   [
-    "2026-12-04",
-    727.08
-   ]
-  ],
-  "005930": [
-   [
-    "2026-07-27",
-    254000.0
-   ],
-   [
-    "2026-07-28",
-    220000.0
-   ],
-   [
-    "2026-07-29",
-    208500.0
-   ],
-   [
-    "2026-07-30",
-    207000.0
-   ],
-   [
-    "2026-07-31",
-    262500.0
-   ],
-   [
-    "2026-08-03",
-    239500.0
-   ],
-   [
-    "2026-08-04",
-    240000.0
-   ],
-   [
-    "2026-08-05",
-    246000.0
-   ],
-   [
-    "2026-08-06",
-    230500.0
-   ],
-   [
-    "2026-08-07",
-    231000.0
-   ],
-   [
-    "2026-08-10",
-    230000.0
-   ],
-   [
-    "2026-08-11",
-    239500.0
-   ],
-   [
-    "2026-08-12",
-    255500.0
-   ],
-   [
-    "2026-08-13",
-    268000.0
-   ],
-   [
-    "2026-08-14",
-    274500.0
-   ],
-   [
-    "2026-08-18",
-    268500.0
-   ],
-   [
-    "2026-08-19",
-    247500.0
-   ],
-   [
-    "2026-08-20",
-    271000.0
-   ],
-   [
-    "2026-08-21",
-    281500.0
-   ],
-   [
-    "2026-08-24",
-    257000.0
-   ],
-   [
-    "2026-08-25",
-    257000.0
-   ],
-   [
-    "2026-08-26",
-    261500.0
-   ],
-   [
-    "2026-08-27",
-    266000.0
-   ],
-   [
-    "2026-08-28",
-    257000.0
-   ],
-   [
-    "2026-08-31",
-    260000.0
-   ],
-   [
-    "2026-09-01",
-    261000.0
-   ],
-   [
-    "2026-09-02",
-    250500.0
-   ],
-   [
-    "2026-09-03",
-    250000.0
-   ],
-   [
-    "2026-09-04",
-    255500.0
-   ],
-   [
-    "2026-09-07",
-    270000.0
-   ],
-   [
-    "2026-09-08",
-    269500.0
-   ],
-   [
-    "2026-09-09",
-    269500.0
-   ],
-   [
-    "2026-09-10",
-    269000.0
-   ],
-   [
-    "2026-09-11",
-    259500.0
-   ],
-   [
-    "2026-09-14",
-    249000.0
-   ],
-   [
-    "2026-09-15",
-    248500.0
-   ],
-   [
-    "2026-09-16",
-    253500.0
-   ],
-   [
-    "2026-09-17",
-    252500.0
-   ],
-   [
-    "2026-09-18",
-    261000.0
-   ],
-   [
-    "2026-09-21",
-    274000.0
-   ],
-   [
-    "2026-09-22",
-    276500.0
-   ],
-   [
-    "2026-09-23",
-    285500.0
-   ],
-   [
-    "2026-09-28",
-    270000.0
-   ],
-   [
-    "2026-09-29",
-    272500.0
-   ],
-   [
-    "2026-09-30",
-    268500.0
-   ],
-   [
-    "2026-10-01",
-    276000.0
-   ],
-   [
-    "2026-10-02",
-    276000.0
-   ],
-   [
-    "2026-10-06",
-    272000.0
-   ],
-   [
-    "2026-10-07",
-    268500.0
-   ],
-   [
-    "2026-10-08",
-    262000.0
-   ],
-   [
-    "2026-10-12",
-    250500.0
-   ],
-   [
-    "2026-10-13",
-    232000.0
-   ],
-   [
-    "2026-10-14",
-    232000.0
-   ],
-   [
-    "2026-10-15",
-    210000.0
-   ],
-   [
-    "2026-10-16",
-    215500.0
-   ],
-   [
-    "2026-10-19",
-    218000.0
-   ],
-   [
-    "2026-10-20",
-    211500.0
-   ],
-   [
-    "2026-10-21",
-    223500.0
-   ],
-   [
-    "2026-10-22",
-    214500.0
-   ],
-   [
-    "2026-10-23",
-    215500.0
-   ],
-   [
-    "2026-10-26",
-    213000.0
-   ],
-   [
-    "2026-10-27",
-    222000.0
-   ],
-   [
-    "2026-10-28",
-    242000.0
-   ],
-   [
-    "2026-10-29",
-    232000.0
-   ],
-   [
-    "2026-10-30",
-    225000.0
-   ],
-   [
-    "2026-11-02",
-    229000.0
-   ],
-   [
-    "2026-11-03",
-    219500.0
-   ],
-   [
-    "2026-11-04",
-    218000.0
-   ],
-   [
-    "2026-11-05",
-    201500.0
-   ],
-   [
-    "2026-11-06",
-    188700.0
-   ],
-   [
-    "2026-11-09",
-    189900.0
-   ],
-   [
-    "2026-11-10",
-    198900.0
-   ],
-   [
-    "2026-11-11",
-    206000.0
-   ],
-   [
-    "2026-11-12",
-    208000.0
-   ],
-   [
-    "2026-11-13",
-    206000.0
-   ],
-   [
-    "2026-11-16",
-    196800.0
-   ],
-   [
-    "2026-11-17",
-    190300.0
-   ],
-   [
-    "2026-11-18",
-    194700.0
-   ],
-   [
-    "2026-11-19",
-    196900.0
-   ],
-   [
-    "2026-11-20",
-    183100.0
-   ],
-   [
-    "2026-11-23",
-    177500.0
-   ],
-   [
-    "2026-11-24",
-    189400.0
-   ],
-   [
-    "2026-11-25",
-    170700.0
-   ],
-   [
-    "2026-11-26",
-    171300.0
-   ],
-   [
-    "2026-11-27",
-    179100.0
-   ],
-   [
-    "2026-11-30",
-    191700.0
-   ],
-   [
-    "2026-12-01",
-    193200.0
-   ],
-   [
-    "2026-12-02",
-    195500.0
-   ],
-   [
-    "2026-12-03",
-    201000.0
-   ],
-   [
-    "2026-12-04",
-    188800.0
-   ]
-  ],
-  "285A": [
-   [
-    "2026-07-23",
-    20626.666
-   ],
-   [
-    "2026-07-24",
-    18670.0
-   ],
-   [
-    "2026-07-27",
-    18183.334
-   ],
-   [
-    "2026-07-28",
-    14850.0
-   ],
-   [
-    "2026-07-29",
-    12793.333
-   ],
-   [
-    "2026-07-30",
-    13166.667
-   ],
-   [
-    "2026-07-31",
-    15500.0
-   ],
-   [
-    "2026-08-03",
-    16386.666
-   ],
-   [
-    "2026-08-04",
-    17363.334
-   ],
-   [
-    "2026-08-05",
-    18100.0
-   ],
-   [
-    "2026-08-06",
-    16246.667
-   ],
-   [
-    "2026-08-07",
-    15910.0
-   ],
-   [
-    "2026-08-10",
-    16003.333
-   ],
-   [
-    "2026-08-12",
-    16623.334
-   ],
-   [
-    "2026-08-13",
-    17266.666
-   ],
-   [
-    "2026-08-14",
-    17913.334
-   ],
-   [
-    "2026-08-17",
-    20613.334
-   ],
-   [
-    "2026-08-18",
-    19050.0
-   ],
-   [
-    "2026-08-19",
-    16650.0
-   ],
-   [
-    "2026-08-20",
-    17650.0
-   ],
-   [
-    "2026-08-21",
-    18106.666
-   ],
-   [
-    "2026-08-24",
-    16976.666
-   ],
-   [
-    "2026-08-25",
-    17086.666
-   ],
-   [
-    "2026-08-26",
-    16666.666
-   ],
-   [
-    "2026-08-27",
-    17500.0
-   ],
-   [
-    "2026-08-28",
-    15966.667
-   ],
-   [
-    "2026-08-31",
-    16663.334
-   ],
-   [
-    "2026-09-01",
-    17000.0
-   ],
-   [
-    "2026-09-02",
-    17000.0
-   ],
-   [
-    "2026-09-03",
-    17223.334
-   ],
-   [
-    "2026-09-04",
-    18153.334
-   ],
-   [
-    "2026-09-07",
-    19843.334
-   ],
-   [
-    "2026-09-08",
-    19136.666
-   ],
-   [
-    "2026-09-09",
-    19000.0
-   ],
-   [
-    "2026-09-10",
-    19363.334
-   ],
-   [
-    "2026-09-11",
-    18010.0
-   ],
-   [
-    "2026-09-14",
-    16863.334
-   ],
-   [
-    "2026-09-15",
-    17250.0
-   ],
-   [
-    "2026-09-16",
-    16926.666
-   ],
-   [
-    "2026-09-17",
-    16626.666
-   ],
-   [
-    "2026-09-18",
-    18190.0
-   ],
-   [
-    "2026-09-24",
-    18193.334
-   ],
-   [
-    "2026-09-25",
-    18593.334
-   ],
-   [
-    "2026-09-28",
-    17780.0
-   ],
-   [
-    "2026-09-29",
-    17880.0
-   ],
-   [
-    "2026-09-30",
-    18095.0
-   ],
-   [
-    "2026-10-01",
-    19100.0
-   ],
-   [
-    "2026-10-02",
-    19300.0
-   ],
-   [
-    "2026-10-05",
-    19120.0
-   ],
-   [
-    "2026-10-06",
-    18735.0
-   ],
-   [
-    "2026-10-07",
-    17900.0
-   ],
-   [
-    "2026-10-08",
-    17900.0
-   ],
-   [
-    "2026-10-09",
-    17505.0
-   ],
-   [
-    "2026-10-13",
-    15180.0
-   ],
-   [
-    "2026-10-14",
-    14690.0
-   ],
-   [
-    "2026-10-15",
-    12880.0
-   ],
-   [
-    "2026-10-16",
-    13375.0
-   ],
-   [
-    "2026-10-19",
-    13600.0
-   ],
-   [
-    "2026-10-20",
-    13140.0
-   ],
-   [
-    "2026-10-21",
-    13510.0
-   ],
-   [
-    "2026-10-22",
-    12595.0
-   ],
-   [
-    "2026-10-23",
-    12755.0
-   ],
-   [
-    "2026-10-26",
-    12550.0
-   ],
-   [
-    "2026-10-27",
-    12605.0
-   ],
-   [
-    "2026-10-28",
-    14340.0
-   ],
-   [
-    "2026-10-29",
-    14505.0
-   ],
-   [
-    "2026-10-30",
-    13470.0
-   ],
-   [
-    "2026-11-02",
-    11345.0
-   ],
-   [
-    "2026-11-04",
-    10735.0
-   ],
-   [
-    "2026-11-05",
-    9324.0
-   ],
-   [
-    "2026-11-06",
-    8511.0
-   ],
-   [
-    "2026-11-09",
-    8302.0
-   ],
-   [
-    "2026-11-10",
-    9068.0
-   ],
-   [
-    "2026-11-11",
-    9571.0
-   ],
-   [
-    "2026-11-12",
-    9300.0
-   ],
-   [
-    "2026-11-13",
-    9091.0
-   ],
-   [
-    "2026-11-16",
-    8392.0
-   ],
-   [
-    "2026-11-17",
-    7966.0
-   ],
-   [
-    "2026-11-18",
-    8025.0
-   ],
-   [
-    "2026-11-19",
-    8271.0
-   ],
-   [
-    "2026-11-20",
-    7307.0
-   ],
-   [
-    "2026-11-24",
-    8034.0
-   ],
-   [
-    "2026-11-25",
-    6895.0
-   ],
-   [
-    "2026-11-26",
-    7762.0
-   ],
-   [
-    "2026-11-27",
-    8450.0
-   ],
-   [
-    "2026-11-30",
-    9496.0
-   ],
-   [
-    "2026-12-01",
-    9480.0
-   ],
-   [
-    "2026-12-02",
-    9644.0
-   ],
-   [
-    "2026-12-03",
-    10370.0
-   ],
-   [
-    "2026-12-04",
-    9743.0
    ]
   ]
  },
