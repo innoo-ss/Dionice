@@ -222,7 +222,7 @@
     <div class="section-head">
       <div>
         <h2>Rang dionica</h2>
-        <div class="sub">Dvije ocjene (0–100): <b>momentum</b> (kako se cijena kreće) i <b>vrijednost</b> (je li tvrtka dobra i povoljna). Klikni redak za detalje.</div>
+        <div class="sub">Tri ocjene (0–100): <b>momentum</b> (kako se cijena kreće), <b>vrijednost</b> (je li tvrtka povoljna) i <b>kvaliteta</b> (koliko je tvrtka dobra), te koje kriterije poznatih investitora prolazi. Klikni redak za detalje.</div>
         <div class="controls" id="rank-by" style="margin-top:10px"><span class="muted" style="align-self:center;font-size:12px">Rangiraj po:</span>
           <button data-r="ocjena" aria-pressed="true">Momentumu</button><button data-r="ocjena_vrijednosti" aria-pressed="false">Vrijednosti</button><button data-r="ocjena_kvalitete" aria-pressed="false">Kvaliteti</button><button data-r="broj_filtara" aria-pressed="false">Filtrima investitora</button></div>
       </div>
@@ -497,6 +497,7 @@ function renderTable() {
       if (x == null && y == null) return 0;
       if (x == null) return 1;
       if (y == null) return -1;
+      if (x === y && sortKey === "broj_filtara") return (a.rang_filtara ?? 99) - (b.rang_filtara ?? 99);
       return (typeof x === "string" ? x.localeCompare(y, "hr") : x - y) * sortDir;
     });
   if (!rows.length) { tbody.innerHTML = `<tr><td colspan="${COLS.length}" class="left muted" style="padding:20px">Nema dionica za prikaz. Uključi ih u „⚙ Prikaz dionica”.</td></tr>`; return; }
