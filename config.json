@@ -188,14 +188,11 @@
     }
   ],
   "rangiranje": {
-    "_opis": "Težine za ukupnu ocjenu (0-100). Svaki pokazatelj se pretvara u percentil među praćenim dionicama.",
+    "_opis": "Težine za ocjenu momenta (0-100). Svaki pokazatelj se pretvara u percentil među dionicama istog tržišta. mom_12_1 i mom_6_1 su prinosi zadnjih 12 i 6 mjeseci bez zadnjeg mjeseca; trend = cijena iznad prosjeka 50 i 200 dana.",
     "tezine": {
-      "perf_1t": 0.1,
-      "perf_1m": 0.2,
-      "perf_3m": 0.25,
-      "perf_6m": 0.2,
-      "perf_1g": 0.15,
-      "trend": 0.1
+      "mom_12_1": 0.4,
+      "mom_6_1": 0.35,
+      "trend": 0.25
     }
   },
   "vijesti": {

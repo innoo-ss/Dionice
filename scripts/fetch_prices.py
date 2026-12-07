@@ -115,6 +115,13 @@ UNIVERSE_FIELDS = [
 ]
 MIN_PEERS = 15
 
+# Momentum: dionica se uspoređuje s dionicama istog tržišta, pa se valute i kretanje cijele burze izjednače.
+TRZISTA = {"US": ("američke dionice (NYSE i NASDAQ, iznad 1 mlrd. USD)", {"NYSE", "NASDAQ", "AMEX"}),
+           "DE": ("njemačke dionice (iznad 1 mlrd. USD)", {"XETR", "FWB"}),
+           "ZSE": ("dionice Zagrebačke burze kojima se redovito trguje", None)}
+BURZA_TRZISTE = {"NASDAQ": "US", "NYSE": "US", "XETRA": "DE", "ZSE": "ZSE"}
+ZSE_MIN_PROMET = 5000  # EUR dnevno (prosjek 30 dana); rijetko trgovane dionice ne ulaze u usporedbu
+
 # Usporedni indeksi po burzi; za Zagrebačku burzu računamo vlastiti prosjek tržišta (TradingView nema CROBEX).
 INDEKSI = {"SP:SPX": "S&P 500", "XETR:DAX": "DAX", "AMEX:URTH": "MSCI World (svjetsko tržište)"}
 BURZA_INDEKS = {"ZSE": "ZSE", "NASDAQ": "SP:SPX", "NYSE": "SP:SPX", "XETRA": "XETR:DAX"}
@@ -434,6 +441,20 @@ def trend_score(rec):
     return pts / total * 100 if total else None
 
 
+def momentum_inputs(r):
+    """Prinos zadnjih 12 i 6 mjeseci bez zadnjeg mjeseca (kratkoročni skokovi i padovi se često
+    djelomično vrate). Računa se samo uz barem ~200 dana trgovanja (postoji prosjek 200 dana), jer za
+    novije dionice TradingView za sva razdoblja daje prinos od uvrštenja na burzu."""
+    r["mom_12_1"] = r["mom_6_1"] = None
+    m1, m6, m12 = r.get("perf_1m"), r.get("perf_6m"), r.get("perf_1g")
+    if r.get("sma200") is None or m1 is None or m1 <= -100:
+        return
+    if m6 is not None:
+        r["mom_6_1"] = ((1 + m6 / 100) / (1 + m1 / 100) - 1) * 100
+    if m12 is not None and m12 != m6:
+        r["mom_12_1"] = ((1 + m12 / 100) / (1 + m1 / 100) - 1) * 100
+
+
 def prepare_fundamentals(r, tec):
     """Fundamenti (tržišna kap., EPS) na TradingViewu mogu biti u valuti izvještaja (npr. USD),
     pa ih preračunavamo u valutu trgovanja."""
@@ -452,36 +473,63 @@ def fetch_universe(tec):
     body = {"filter": [{"left": "market_cap_basic", "operation": "greater", "right": 1e9},
                        {"left": "type", "operation": "equal", "right": "stock"},
                        {"left": "is_primary", "operation": "equal", "right": True}],
-            "columns": UNIVERSE_FIELDS, "range": [0, 25000]}
-    try:
-        r = requests.post(TV_URL, json=body, headers=HEADERS, timeout=180)
-        r.raise_for_status()
-        rows = r.json().get("data", [])
-    except Exception as e:
-        print(f"Referentna skupina nije dostupna ({e}); uspoređujem samo praćene dionice", file=sys.stderr)
+            "columns": UNIVERSE_FIELDS + ["exchange"], "range": [0, 25000]}
+    rows = None
+    for pokusaj in range(2):
+        try:
+            r = requests.post(TV_URL, json=body, headers=HEADERS, timeout=180)
+            r.raise_for_status()
+            rows = r.json().get("data", [])
+            break
+        except Exception as e:
+            print(f"Referentna skupina nije dostupna ({e})", file=sys.stderr)
+            body["columns"] = UNIVERSE_FIELDS  # drugi pokušaj bez oznake burze
+    if rows is None:
+        print("Uspoređujem samo praćene dionice", file=sys.stderr)
         return []
     out = []
     for row in rows:
-        rec = {TV_FIELDS[f]: clean(v) for f, v in zip(UNIVERSE_FIELDS, row["d"])}
+        rec = {TV_FIELDS.get(f, f): clean(v) for f, v in zip(body["columns"], row["d"])}
         if rec.get("cijena") is None:
             continue
         prepare_fundamentals(rec, tec)
         value_inputs(rec, tec)
         rec["trend"] = trend_score(rec)
+        momentum_inputs(rec)
         out.append(rec)
     print(f"Referentna skupina: {len(out)} dionica")
     return out
 
 
-def build_ref(universe, records):
+def build_ref(universe, records, zse=None):
     """Indeksi za brzo traženje usporedivih tvrtki. Bez referentne skupine koriste se praćene dionice."""
     base = universe if len(universe) >= 100 else records
     ind, sek = {}, {}
     for x in base:
         ind.setdefault(x.get("industrija"), []).append(x)
         sek.setdefault(x.get("sektor"), []).append(x)
-    return {"svijet": base, "industrija": ind, "sektor": sek, "_c": {},
+    trz = {}
+    if base is universe:
+        for key, (_, burze) in TRZISTA.items():
+            if burze:
+                trz[key] = [x for x in universe if x.get("exchange") in burze]
+    if zse:
+        aktivne = [x for x in zse if (x.get("promet_eur") or 0) >= ZSE_MIN_PROMET]
+        if len(aktivne) < MIN_PEERS:
+            aktivne = sorted(zse, key=lambda x: -(x.get("promet_eur") or 0))[:20]
+        trz["ZSE"] = aktivne
+    print("Momentum, usporedne skupine: " + ", ".join(f"{k} {len(v)}" for k, v in trz.items()))
+    return {"svijet": base, "industrija": ind, "sektor": sek, "trziste": trz, "_c": {},
             "min": MIN_PEERS if base is universe else 1, "globalno": base is universe}
+
+
+def market_group(ref, r):
+    """Usporedna skupina za momentum: tržište na kojem dionica kotira, inače cijeli svijet."""
+    key = BURZA_TRZISTE.get(r.get("burza"))
+    rows = ref.get("trziste", {}).get(key) or []
+    if key and len([x for x in rows if x.get("mom_6_1") is not None]) >= MIN_PEERS:
+        return key, TRZISTA[key][0], rows
+    return "svijet", "dionice svijeta (iznad 1 mlrd. USD)", ref["svijet"]
 
 
 def peer_group(ref, r):
@@ -523,10 +571,22 @@ def rank(records, ref=None):
     weights = CONFIG["rangiranje"]["tezine"]
     for r in records:
         r["trend"] = trend_score(r)
+        momentum_inputs(r)
     for r in records:
+        key, naziv, rows = market_group(ref, r)
+        valjane = [x for x in rows if x.get("mom_6_1") is not None]
+        r["momentum_usporedba"] = {"trziste": naziv, "broj": len(valjane)}
+        r["momentum_napomena"] = None
+        if r.get("mom_6_1") is None:
+            r["ocjena"] = None
+            r["momentum_napomena"] = "premalo povijesti"
+            continue
         num = den = 0.0
         for k, w in weights.items():
-            p = pct_in(ref_values(ref, r, k, "svijet"), r.get(k), 1)
+            ck = ("trziste", key, k)
+            if ck not in ref["_c"]:
+                ref["_c"][ck] = sorted(x[k] for x in valjane if x.get(k) is not None)
+            p = pct_in(ref["_c"][ck], r.get(k), 1)
             if p is not None:
                 num += w * p
                 den += w
@@ -620,8 +680,9 @@ def fair_value(r):
 
 
 def fetch_indices():
-    """Prinosi usporednih indeksa; za Zagrebačku burzu tržišni prosjek svih dionica (približno CROBEX)."""
-    out = {}
+    """Prinosi usporednih indeksa; za Zagrebačku burzu tržišni prosjek svih dionica (približno CROBEX).
+    Vraća i popis dionica Zagrebačke burze (za usporedbu momentuma)."""
+    out, zse_dionice = {}, []
     polja = [k for k, _ in PERF_POLJA]
     try:
         for row in tv_scan(list(INDEKSI), polja + ["close"]):
@@ -630,13 +691,24 @@ def fetch_indices():
     except Exception as e:
         print(f"Indeksi nisu dostupni: {e}", file=sys.stderr)
     try:
+        stupci = ["market_cap_basic", "float_shares_percent_current"] + polja + ["close", "SMA50", "SMA200",
+                                                                                 "average_volume_30d_calc"]
         body = {"filter": [{"left": "exchange", "operation": "equal", "right": "ZSE"},
                            {"left": "type", "operation": "equal", "right": "stock"}],
-                "columns": ["market_cap_basic", "float_shares_percent_current"] + polja + ["close"], "range": [0, 500]}
+                "columns": stupci, "range": [0, 500]}
         r = requests.post(TV_URL, json=body, headers=HEADERS, timeout=60)
         r.raise_for_status()
         data = r.json().get("data", [])
-        rows = [x["d"] for x in data]
+        rows = [x["d"][:len(polja) + 3] for x in data]
+        for x in data:
+            d = {c: clean(v) for c, v in zip(stupci, x["d"])}
+            rec = {n: d.get(k) for k, n in PERF_POLJA}
+            rec.update({"oznaka_tv": x["s"], "cijena": d.get("close"), "sma50": d.get("SMA50"),
+                        "sma200": d.get("SMA200"),
+                        "promet_eur": (d.get("average_volume_30d_calc") or 0) * (d.get("close") or 0)})
+            rec["trend"] = trend_score(rec)
+            momentum_inputs(rec)
+            zse_dionice.append(rec)
         # ponder: slobodno dostupna tržišna kapitalizacija, najviše 10 % po dionici (kao kod CROBEX-a)
         w = [(clean(d[0]) or 0) * (clean(d[1]) or 100) / 100 for d in rows]
         for _ in range(5):
@@ -655,7 +727,7 @@ def fetch_indices():
         print(f"ZSE prosjek iz {len(rows)} dionica")
     except Exception as e:
         print(f"Prosjek Zagrebačke burze nije dostupan: {e}", file=sys.stderr)
-    return out
+    return out, zse_dionice
 
 
 def yahoo_extras(symbol):
@@ -897,7 +969,8 @@ def main():
         eur_returns(r, now)
 
     universe = fetch_universe(tec)
-    ref = build_ref(universe, records)
+    indeksi, zse_dionice = fetch_indices()
+    ref = build_ref(universe, records, zse_dionice)
     records = rank(records, ref)
     industry_context(records, ref)
     rank_value(records, ref)
@@ -907,7 +980,6 @@ def main():
         fair_value(r)
 
     # Usporedba s indeksom tržišta na kojem dionica kotira
-    indeksi = fetch_indices()
     for r in records:
         key = BURZA_INDEKS.get(r.get("burza"))
         idx = indeksi.get(key)

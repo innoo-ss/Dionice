@@ -140,6 +140,8 @@
   .spark { vertical-align: middle; }
   .spark path { fill: none; stroke-width: 1.5; }
   .legend-note { color: var(--text-2); font-size: 12px; margin-top: 10px; }
+  .mkt-strip { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; margin-top: 8px; }
+  .mkt-strip .chg { font-weight: 600; }
   .err td { color: var(--text-2); }
 
   /* Vijesti */
@@ -270,7 +272,8 @@
     <div class="section-head">
       <div>
         <h2>Rang dionica</h2>
-        <div class="sub">Tri ocjene (0–100) u odnosu na svjetsko tržište: <b>momentum</b> (kako se cijena kreće), <b>vrijednost</b> (je li tvrtka povoljna) i <b>kvaliteta</b> (koliko je tvrtka dobra), te koje kriterije poznatih investitora prolazi. Klikni redak za detalje.</div>
+        <div class="sub">Tri ocjene (0–100): <b>momentum</b> (kako se cijena kreće u odnosu na dionice istog tržišta), <b>vrijednost</b> (je li tvrtka povoljna) i <b>kvaliteta</b> (koliko je tvrtka dobra) u odnosu na svoju industriju u svijetu, te koje kriterije poznatih investitora prolazi. Klikni redak za detalje.</div>
+        <div class="mkt-strip" id="mkt-strip"></div>
         <div class="controls" id="rank-by" style="margin-top:10px"><span class="muted" style="align-self:center;font-size:12px">Rangiraj po:</span>
           <button data-r="ocjena" aria-pressed="true">Momentumu</button><button data-r="ocjena_vrijednosti" aria-pressed="false">Vrijednosti</button><button data-r="ocjena_kvalitete" aria-pressed="false">Kvaliteti</button><button data-r="broj_filtara" aria-pressed="false">Filtrima investitora</button></div>
       </div>
@@ -304,12 +307,14 @@
     </div>
     <div class="table-wrap" id="table-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
     <p class="legend-note" id="legend-note">
-      <b>Kako se računaju ocjene (0–100):</b> svaka dionica uspoređuje se sa svjetskim tržištem, a ne samo s ovih 12.
-      <b>Momentum</b> uspoređuje prinose (1 tj. 10 %, 1 mj. 20 %, 3 mj. 25 %, 6 mj. 20 %, 1 g. 15 %, trend 10 %) sa svim dionicama svijeta tržišne kapitalizacije iznad 1 mlrd. USD.
+      <b>Kako se računaju ocjene (0–100):</b> svaka dionica uspoređuje se sa širim tržištem, a ne samo s ovih 12.
+      <b>Momentum</b> gleda prinos zadnjih 12 mjeseci (40 %) i 6 mjeseci (35 %), oba bez zadnjeg mjeseca jer se kratkoročni skokovi i padovi često djelomično vrate, te trend (cijena iznad prosjeka 50 i 200 dana, 25 %).
+      Uspoređuje se s dionicama istog tržišta: američke s američkima, Mercedes s njemačkima, domaće s dionicama Zagrebačke burze kojima se redovito trguje. Tako valute i kretanje cijele burze ne utječu na ocjenu; kretanje burzi vidi se iznad tablice.
+      Za dionice s manje od oko 10 mjeseci trgovanja momentum se ne računa.
       <b>Vrijednost</b> (vrednovanje 35 %, rast 25 %, profitabilnost 20 %, financijska snaga 10 %, analitičari 10 %) i <b>Kvaliteta</b> uspoređuju tvrtku s tvrtkama iste industrije u svijetu, jer je npr. „jeftino” za banku drugačije nego za proizvođača čipova.
       Ocjena 70 znači da je dionica bolja od otprilike 70 % usporedivih tvrtki.
       <b>Investitori</b> pokazuje koje kriterije poznatih investitora dionica prolazi (detalji na kartici Investitori).
-      Svi prinosi su u eurima; kod stranih dionica uključuju promjenu tečaja.
+      Prinosi u tablici su u eurima; kod stranih dionica uključuju promjenu tečaja. Momentum se računa u valuti burze jer se uspoređuje s dionicama iste burze.
     </p>
   </section>
 
@@ -380,7 +385,8 @@ function refreshHome() { renderTable(); renderNews(); renderVisPanel(); }
 /* ---------- kratka objašnjenja pokazatelja ---------- */
 const TIPS = {
   "#": "Mjesto među praćenim dionicama prema odabranoj ocjeni.",
-  "Momentum": "Ocjena 0–100: koliko je cijena rasla u odnosu na sve dionice svijeta s tržišnom kapitalizacijom iznad 1 mlrd. USD. 80 = bolje od otprilike 80 % njih.",
+  "Momentum": "Ocjena 0–100: koliko je cijena rasla zadnjih 12 i 6 mjeseci (bez zadnjeg mjeseca) i je li u uzlaznom trendu, u usporedbi s dionicama istog tržišta (američke s američkima, njemačke s njemačkima, domaće s dionicama Zagrebačke burze). 80 = bolje od otprilike 80 % njih. Kretanje cijele burze ne ulazi u ocjenu. Za dionice s manje od oko 10 mjeseci trgovanja ocjena se ne računa.",
+  "Kretanje tržišta": "Kako se kretala sama burza, u njezinoj valuti. Momentum uspoređuje dionicu s dionicama njezina tržišta, pa kretanje cijele burze ne ulazi u ocjenu; ovdje se vidi zasebno. Zagrebačka burza: naš prosjek tržišta (približno CROBEX).",
   "Kvaliteta": "Ocjena 0–100: profitabilnost (ROE, ROIC, marže), novčani tok i zaduženost u usporedbi s tvrtkama iste industrije u svijetu.",
   "Promjena": "Promjena cijene u eurima za odabrano razdoblje. Kod stranih dionica uključuje promjenu tečaja.",
   "Prema indeksu": "Razlika prinosa dionice i indeksa njezine burze (S&P 500, DAX ili prosjek Zagrebačke burze) za odabrano razdoblje, u postotnim bodovima. Plus = bolja od tržišta.",
@@ -582,7 +588,7 @@ const ALLCOLS = [
   { k: "rangX", t: "#", r: s => medal(rankNum(s)), cls: "sticky-col", sets: ALL },
   { k: "naziv", t: "Dionica", left: true, cls: "sticky-col2", sets: ALL, r: s => `<div class="name-row"><span class="name">${esc(s.naziv)}</span>${pickChip(s)}</div><div class="ticker">${esc(s.oznaka)} ${marketChip(s)}</div>` },
   // pregled
-  { k: "ocjena", t: "Momentum", sets: ["pregled", "trziste"], r: s => scoreCell(s.ocjena) },
+  { k: "ocjena", t: "Momentum", sets: ["pregled", "trziste"], r: s => s.ocjena == null && s.momentum_napomena ? `<span class="muted" style="font-size:11.5px">${esc(s.momentum_napomena)}</span>` : scoreCell(s.ocjena) },
   { k: "ocjena_vrijednosti", t: "Vrijednost", sets: ["pregled", "vrednovanje"], r: s => scoreCell(s.ocjena_vrijednosti, "val") },
   { k: "ocjena_kvalitete", t: "Kvaliteta", sets: ["pregled", "kvaliteta"], r: s => scoreCell(s.ocjena_kvalitete, "kv") },
   { k: "broj_filtara", t: "Investitori", left: true, sets: ["pregled"], r: invBadges },
@@ -829,6 +835,18 @@ function perfChart(el, s) {
   </svg>`;
 }
 
+function momSkupina(s) {
+  const t = s.momentum_usporedba?.trziste || "";
+  return t.startsWith("američke") ? "američkih dionica" : t.startsWith("njemačke") ? "njemačkih dionica"
+    : t.startsWith("dionice Zagrebačke") ? "dionica Zagrebačke burze" : "svjetskih dionica";
+}
+function renderMarketStrip() {
+  const ix = refInfo?.indeksi || {}, el = document.getElementById("mkt-strip");
+  const ch = v => v == null ? "–" : `<span class="chg ${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)} %</span>`;
+  const items = [["ZSE", "Zagrebačka burza"], ["SP:SPX", "S&P 500"], ["XETR:DAX", "DAX"]].filter(([k]) => ix[k]);
+  el.innerHTML = !items.length ? "" : `<span class="muted"${tipAttr("Kretanje tržišta")}>Kretanje tržišta:</span>` +
+    items.map(([k, n]) => `<span><b>${n}</b> 12 mj. ${ch(ix[k].perf_1g)} · 3 mj. ${ch(ix[k].perf_3m)}</span>`).join("");
+}
 const recTxt = v => v == null ? "–" : v <= 1.5 ? "jaka kupnja" : v <= 2.5 ? "kupnja" : v <= 3.5 ? "držati" : v <= 4.5 ? "prodaja" : "jaka prodaja";
 function scoreCompare(el, s, key = "ocjena") {
   const list = stocks.filter(x => x[key] != null).sort((a, b) => b[key] - a[key]);
@@ -941,7 +959,7 @@ async function renderDetail(code) {
   const myNews = news.filter(n => n.oznaka === code);
   const n = refInfo?.broj_tvrtki;
   const tiles = [
-    ["Momentum", fmt(s.ocjena, 0), s.ocjena == null ? "" : `bolje od ~${fmt(s.ocjena, 0)} % svjetskih dionica`],
+    ["Momentum", fmt(s.ocjena, 0), s.ocjena == null ? (s.momentum_napomena || "premalo podataka") : `bolje od ~${fmt(s.ocjena, 0)} % ${momSkupina(s)}`],
     ["Vrijednost", fmt(s.ocjena_vrijednosti, 0), s.ocjena_vrijednosti == null ? "premalo podataka" : "u odnosu na svoju industriju"],
     ["Kvaliteta", fmt(s.ocjena_kvalitete, 0), s.ocjena_kvalitete == null ? "premalo podataka" : "u odnosu na svoju industriju"],
     ["Fer vrijednost", eurTxt(s.fer_vrijednost_eur), s.do_fer_vrijednosti == null ? "premalo podataka" : `${s.do_fer_vrijednosti > 0 ? "+" : ""}${fmt(s.do_fer_vrijednosti, 0)} % od današnje cijene`],
@@ -978,7 +996,7 @@ async function renderDetail(code) {
     </section>
     <div class="grid2">
       <section><h2>Prinos u eurima prema tržištu</h2><div class="sub" style="margin-bottom:10px">Dionica (u boji) i ${esc(s.indeks || "indeks")} (sivo), oboje u eurima</div><div class="chart" id="perf-chart"></div></section>
-      <section><div class="section-head" style="margin-bottom:6px"><div><h2>Praćene dionice</h2><div class="sub">Ocjene su u odnosu na svjetsko tržište</div></div>
+      <section><div class="section-head" style="margin-bottom:6px"><div><h2>Praćene dionice</h2><div class="sub">Momentum u odnosu na tržište dionice, vrijednost i kvaliteta u odnosu na industriju</div></div>
         <div class="controls" id="cmp-by"><button data-k="ocjena" aria-pressed="true">Momentum</button><button data-k="ocjena_vrijednosti" aria-pressed="false">Vrijednost</button><button data-k="ocjena_kvalitete" aria-pressed="false">Kvaliteta</button></div></div>
         <div id="score-cmp"></div></section>
     </div>
@@ -1264,7 +1282,7 @@ Promise.all([
     document.getElementById("updated").textContent = `Cijene ažurirane: ${when(p.azurirano)} · ${stocks.length} dionica`;
     document.querySelector('#market-filter button[data-f="agent"]').hidden = !stocks.some(s => s.odabrao_agent);
     stocks.filter(s => s.broj_filtara != null).sort((a, b) => b.broj_filtara - a.broj_filtara || (b.ocjena_kvalitete ?? 0) - (a.ocjena_kvalitete ?? 0)).forEach((s, i) => s.rang_filtara = i + 1);
-    renderTable(); renderVisPanel(); renderNews(); updScroll();
+    renderTable(); renderVisPanel(); renderNews(); updScroll(); renderMarketStrip();
     const sel = document.getElementById("news-filter");
     stocks.slice().sort((a, b) => a.naziv.localeCompare(b.naziv, "hr")).forEach(s => sel.add(new Option(s.naziv, s.oznaka)));
   } else {
