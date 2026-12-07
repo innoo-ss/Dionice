@@ -1193,7 +1193,7 @@ async function renderForecast() {
         <td>${r.u_rasponu ? '<span class="good">✓</span>' : '<span class="bad">✗</span>'}</td><td>${pct(r.greska_pct)}</td></tr>`; }).join("")}</tbody></table></div>`;
   v.innerHTML = `<section>
     <div class="section-head"><div><h2>Prognoza cijena</h2>
-      <div class="sub">Tri scenarija za svaku dionicu, izračunata ${fmtDate(fcData.datum)} iz podataka koje agent prikuplja. Ciljni datum: <b>${fmtDate(cilj)}</b>. Iznosi u eurima po današnjem tečaju.</div></div>
+      <div class="sub">Tri scenarija za svaku dionicu, izračunata ${fmtDate(fcData.datum)} iz podataka koje agent prikuplja. Ciljni datum: <b>${fmtDate(cilj)}</b> Iznosi su u eurima po današnjem tečaju.</div></div>
       <div class="controls" id="fc-h">${Object.entries(H_NAZIV).map(([h, n]) => `<button data-h="${h}" aria-pressed="${h === fcH}">${n}</button>`).join("")}</div></div>
     <details class="how"><summary>Kako nastaje prognoza</summary><ul>
       <li><b>Realna</b> = srednji scenarij: očekivani tržišni prinos prema beti dionice, uz male korekcije iz prognoza analitičara (umanjenih jer su u prosjeku preoptimistične), fer vrijednosti, momenta, ocjena vrijednosti i kvalitete, revizija prognoza, zadnjih rezultata, vijesti, stanja tržišta i RSI-ja. Cijena se umanjuje za dividendu jer nakon isplate padne za njezin iznos.</li>
