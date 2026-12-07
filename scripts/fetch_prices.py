@@ -624,17 +624,19 @@ def fetch_indices():
     out = {}
     polja = [k for k, _ in PERF_POLJA]
     try:
-        for row in tv_scan(list(INDEKSI), polja):
-            out[row["s"]] = {"naziv": INDEKSI[row["s"]], **{n: clean(v) for (_, n), v in zip(PERF_POLJA, row["d"])}}
+        for row in tv_scan(list(INDEKSI), polja + ["close"]):
+            out[row["s"]] = {"naziv": INDEKSI[row["s"]], **{n: clean(v) for (_, n), v in zip(PERF_POLJA, row["d"])},
+                             "razina": clean(row["d"][-1])}
     except Exception as e:
         print(f"Indeksi nisu dostupni: {e}", file=sys.stderr)
     try:
         body = {"filter": [{"left": "exchange", "operation": "equal", "right": "ZSE"},
                            {"left": "type", "operation": "equal", "right": "stock"}],
-                "columns": ["market_cap_basic", "float_shares_percent_current"] + polja, "range": [0, 500]}
+                "columns": ["market_cap_basic", "float_shares_percent_current"] + polja + ["close"], "range": [0, 500]}
         r = requests.post(TV_URL, json=body, headers=HEADERS, timeout=60)
         r.raise_for_status()
-        rows = [x["d"] for x in r.json().get("data", [])]
+        data = r.json().get("data", [])
+        rows = [x["d"] for x in data]
         # ponder: slobodno dostupna tržišna kapitalizacija, najviše 10 % po dionici (kao kod CROBEX-a)
         w = [(clean(d[0]) or 0) * (clean(d[1]) or 100) / 100 for d in rows]
         for _ in range(5):
@@ -644,6 +646,10 @@ def fetch_indices():
         for i, (_, n) in enumerate(PERF_POLJA):
             par = [(wi, clean(d[2 + i])) for wi, d in zip(w, rows) if clean(d[2 + i]) is not None and wi > 0]
             zse[n] = sum(a * b for a, b in par) / sum(a for a, _ in par) if par else None
+        # sastav (cijena i ponder svake dionice) za kasniji izračun prinosa tržišta između dva datuma
+        tot = sum(w) or 1
+        zse["_sastav"] = {x["s"]: [clean(d[-1]), round(wi / tot, 6)] for x, d, wi in zip(data, rows, w)
+                          if clean(d[-1]) and wi > 0}
         if len(rows) >= 10:
             out["ZSE"] = zse
         print(f"ZSE prosjek iz {len(rows)} dionica")
@@ -831,6 +837,12 @@ def init_db(con):
             PRIMARY KEY (datum, oznaka)
         )"""
     )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS indeksi (
+            datum TEXT NOT NULL, oznaka TEXT NOT NULL, razina REAL, sastav TEXT,
+            PRIMARY KEY (datum, oznaka)
+        )"""
+    )
 
 
 def main():
@@ -915,6 +927,12 @@ def main():
             (datum, r["oznaka"], json.dumps(r, ensure_ascii=False), r.get("cijena"),
              r.get("promjena_1d"), r.get("ocjena"), r.get("rang")),
         )
+    # dnevne razine indeksa (za provjeru prognoza u odnosu na tržište)
+    for key, idx in indeksi.items():
+        sastav = idx.pop("_sastav", None)
+        if idx.get("razina") is not None or sastav:
+            con.execute("INSERT OR REPLACE INTO indeksi VALUES (?,?,?,?)",
+                        (datum, key, idx.get("razina"), json.dumps(sastav) if sastav else None))
     con.commit()
 
     # Vlastita povijest dnevnih zapisa iz baze

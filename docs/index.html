@@ -408,7 +408,10 @@ const TIPS = {
   "Revizije prognoza": "Koliko je analitičara u zadnjih 30 dana podiglo (↑) ili spustilo (↓) prognozu dobiti za ovu godinu. Dostupno za strane dionice.",
   "Insideri (6 mj.)": "Broj kupnji i prodaja dionica od strane članova uprave i velikih dioničara u zadnjih 6 mjeseci (strane dionice).",
   "ROIC": "Povrat na ukupno uloženi kapital (vlastiti i posuđeni).",
-  "U rasponu": "Koliko je stvarnih cijena završilo između pesimistične i optimistične prognoze. Dobro podešen model ima oko 50 %.",
+  "U rasponu": "Koliko je stvarnih cijena završilo između slabijeg i boljeg ishoda. Dobro podešen model ima oko 50 %.",
+  "Ocjena raspona": "Interval score: širina raspona plus kazna za svaki promašaj, u % početne cijene. Niže je bolje. Kažnjava i preširok raspon (širina) i preuzak (promašaji), pa se ne može varati ni na jednu stranu.",
+  "Odnos s indeksom": "Koliko je puta model pogodio hoće li dionica proći bolje ili lošije od svog indeksa (S&P 500, DAX ili prosjek Zagrebačke burze). Kretanje cijelog tržišta tako se poništi, pa se vidi vrijede li naši pokazatelji. Iznad 50 % je bolje od slučajnosti.",
+  "Bolje od naivne": "Koliko je puta model bliže pogodio razliku između dionice i indeksa nego pretpostavka da dionica jednostavno prati indeks. Iznad 50 % znači da pokazatelji donose vrijednost. U zagradi je prosječna greška modela i te pretpostavke.",
   "Smjer pogođen": "Koliko je puta realna prognoza točno pogodila hoće li cijena rasti ili pasti.",
   "Greška": "Prosječno odstupanje realne prognoze od stvarne cijene, u postocima.",
   "Bruto marža": "Koliko posto prihoda ostaje nakon izravnih troškova proizvodnje.",
@@ -1122,14 +1125,16 @@ function renderInvestors() {
 
 /* ---------- stranica Prognoza ---------- */
 let fcData = null, fcH = localStorage.getItem("prognozaHorizont") || "3m", fcOpen = new Set();
-const H_NAZIV = { "1m": "1 mjesec", "3m": "3 mjeseca", "1g": "1 godina" };
+const H_NAZIV = { "1m": "1 mjesec", "3m": "3 mjeseca", "6m": "6 mjeseci", "1g": "1 godina" };
 function fanBar(f, lo, hi) {
   const P = v => (v - lo) / ((hi - lo) || 1) * 100;
-  return `<span class="fan" data-tip="Pesimistična ${fmt(f.pes_pct, 1)} % · realna ${fmt(f.realna_pct, 1)} % · optimistična ${fmt(f.opt_pct, 1)} %">
+  return `<span class="fan" data-tip="Slabiji ishod ${fmt(f.pes_pct, 1)} % · realna ${fmt(f.realna_pct, 1)} % · bolji ishod ${fmt(f.opt_pct, 1)} %">
     <span class="band" style="left:${P(f.pes_pct)}%;width:${P(f.opt_pct) - P(f.pes_pct)}%"></span>
     <span class="zero" style="left:${P(0)}%"></span><span class="real" style="left:${P(f.realna_pct)}%"></span></span>`;
 }
-const eurOf = (t, v) => v * (t.eur_tecaj || 1);
+const eurOf = (t, v) => fcData?.valuta === "EUR" ? v : v * (t.eur_tecaj || 1);
+const danasEur = t => t.cijena_eur ?? t.cijena * (t.eur_tecaj || 1);
+const sgn = v => `${v > 0 ? "+" : ""}${fmt(v, 1)} %`;
 const two = (eur, p) => `<div class="two"><b>${fmt(eur)} €</b><small class="chg ${p > 0 ? "up" : p < 0 ? "down" : ""}">${p > 0 ? "+" : ""}${fmt(p, 1)} %</small></div>`;
 function dopRows(f) {
   const max = Math.max(1, ...f.doprinosi.map(d => Math.abs(d[1])));
@@ -1150,7 +1155,8 @@ async function renderForecast() {
   }
   if (!fcData) { v.innerHTML = '<section><h2>Prognoza</h2><p class="muted">Prve prognoze još nisu izračunate. Pojavit će se nakon sljedećeg dnevnog ažuriranja.</p></section>'; return; }
   const kq = fcData.kvantil ?? 10, unutra = 100 - 2 * kq, jedanOd = `1 od ${Math.round(100 / kq)}`;
-  TIPS["U rasponu"] = `Koliko je stvarnih cijena završilo između pesimistične i optimistične prognoze. Dobro podešen model ima oko ${unutra} %.`;
+  TIPS["U rasponu"] = `Koliko je stvarnih cijena završilo između slabijeg i boljeg ishoda. Dobro podešen model ima oko ${unutra} %.`;
+  TIPS["Ocjena raspona"] = `Interval score: širina raspona plus kazna za svaki promašaj (${fmt(100 / kq, 0)} × koliko je cijena završila izvan raspona), u % početne cijene. Niže je bolje. Kažnjava i preširok raspon (širina) i preuzak (promašaji), pa se ne može varati ni na jednu stranu.`;
   const rows = fcData.trenutne.filter(t => t.horizonti[fcH]).sort((a, b) => b.horizonti[fcH].realna_pct - a.horizonti[fcH].realna_pct);
   const lo = Math.min(0, ...rows.map(t => t.horizonti[fcH].pes_pct)), hi = Math.max(0, ...rows.map(t => t.horizonti[fcH].opt_pct));
   const cilj = rows[0]?.horizonti[fcH].cilj_datum;
@@ -1159,7 +1165,7 @@ async function renderForecast() {
     return `<tr class="main" data-o="${esc(t.oznaka)}">
       <td>${medal(i + 1)}</td>
       <td class="left"><div class="name">${esc(t.naziv)}</div><div class="ticker">${esc(t.oznaka)} ${marketChip(s)}</div></td>
-      <td><b>${fmt(eurOf(t, t.cijena))} €</b></td>
+      <td><b>${fmt(danasEur(t))} €</b></td>
       <td class="group-start">${two(eurOf(t, f.pes), f.pes_pct)}</td>
       <td>${two(eurOf(t, f.realna), f.realna_pct)}</td>
       <td>${two(eurOf(t, f.opt), f.opt_pct)}</td>
@@ -1172,7 +1178,8 @@ async function renderForecast() {
           <div class="dop" style="margin-top:8px">${dopRows(f)}</div>
           <div class="muted" style="font-size:12px;margin-top:6px">Zbroj doprinosa = realna prognoza (${f.realna_pct > 0 ? "+" : ""}${fmt(f.realna_pct, 1)} %).</div></div>
         <div style="max-width:380px;font-size:13px">
-          <b>Raspon</b><div class="muted" style="margin:4px 0 8px">Temelji se na volatilnosti od ${fmt(f.volatilnost, 0)} % godišnje${t.info?.volatilnost_povijesna ? ` (povijesna ${fmt(t.info.volatilnost_povijesna, 0)} %, nedavna ${fmt(t.info.volatilnost_nedavna, 0)} %)` : ""}. Što dionica jače oscilira, raspon je širi.</div>
+          <b>Raspon</b><div class="muted" style="margin:4px 0 8px">Temelji se na volatilnosti od ${fmt(f.volatilnost, 0)} % godišnje${t.info?.volatilnost_povijesna ? ` (povijesna ${fmt(t.info.volatilnost_povijesna, 0)} %, nedavna ${fmt(t.info.volatilnost_nedavna, 0)} %)` : ""}. Što dionica jače oscilira, raspon je širi.${t.info?.tecaj_volatilnost != null ? ` Uključuje i kolebanje tečaja ${esc(t.valuta)}/EUR (${fmt(t.info.tecaj_volatilnost, 0)} % godišnje); sama dionica u ${esc(t.valuta)} oscilira ${fmt(f.volatilnost_lokalno, 0)} %.` : ""}</div>
+          ${f.prema_indeksu_pct != null && t.info?.indeks_naziv ? `<b>Prema tržištu</b><div class="muted" style="margin:4px 0 8px">${Math.abs(f.prema_indeksu_pct) < 0.5 ? `Model očekuje da će dionica proći otprilike jednako kao indeks ${esc(t.info.indeks_naziv)}.` : `Model očekuje da će dionica proći <b class="${f.prema_indeksu_pct > 0 ? "good" : "bad"}">${fmt(Math.abs(f.prema_indeksu_pct), 1)} postotnih bodova ${f.prema_indeksu_pct > 0 ? "bolje" : "lošije"}</b> od indeksa ${esc(t.info.indeks_naziv)}.`} Ovo provjeravamo kad prognoza dospije.</div>` : ""}
           ${t.info?.vijesti_broj ? `<b>Vijesti</b><div class="muted" style="margin:4px 0 8px">${t.info.vijesti_broj} vijesti zadnjih dana, ukupno ${t.info.vijesti_raspolozenje == null ? "premalo za ocjenu" : t.info.vijesti_raspolozenje > 0.15 ? "pozitivne" : t.info.vijesti_raspolozenje < -0.15 ? "negativne" : "neutralne"}.</div>` : ""}
           <a class="btn" href="#/${encodeURIComponent(t.oznaka)}">Otvori dionicu →</a>
         </div>
@@ -1181,38 +1188,43 @@ async function renderForecast() {
   const pv = fcData.provjera || {}, arh = fcData.arhiva || {};
   const cards = Object.entries(H_NAZIV).map(([h, n]) => {
     const p = pv[h] || {};
-    if (!p.broj) return `<div class="kvl"><h3>${n}</h3><div class="muted" style="font-size:13px">Još nema dospjelih prognoza.${p.sljedece_dospijeva ? ` Prve se provjeravaju <b>${fmtDate(p.sljedece_dospijeva)}</b>.` : ""}</div></div>`;
+    if (!p.broj) return `<div class="kvl"><h3>${n}</h3><div class="muted" style="font-size:13px">Još nema dospjelih prognoza.${p.sljedece_dospijeva ? ` Prve se provjeravaju <b>${fmtDate(p.sljedece_dospijeva)}</b>` : ""}</div></div>`;
     return `<div class="kvl"><h3>${n} <span class="muted" style="font-weight:400">· ${p.broj} provjerenih</span></h3>
       ${kv("Stvarna cijena u rasponu", `<b class="${p.u_rasponu_pct >= unutra - 10 ? "good" : "bad"}">${fmt(p.u_rasponu_pct, 0)} %</b> <span class="muted">(cilj ~${unutra} %)</span>`, "U rasponu")}
       ${kv("Smjer pogođen", `${fmt(p.smjer_pct, 0)} %`, "Smjer pogođen")}
-      ${kv("Prosječna greška realne", `${fmt(p.prosj_greska_pct, 1)} %`, "Greška")}</div>`;
+      ${kv("Prosječna greška realne", `${fmt(p.prosj_greska_pct, 1)} %`, "Greška")}
+      ${kv("Ocjena raspona", `<b>${fmt(p.interval_score, 1)} %</b><br><small class="muted">širina ${fmt(p.sirina_pct, 1)} + kazna ${fmt(p.kazna_pct, 1)}</small>`, "Ocjena raspona")}
+      ${p.indeks_broj ? kv("Odnos s indeksom pogođen", `<b class="${p.odnos_pct > 50 ? "good" : "bad"}">${fmt(p.odnos_pct, 0)} %</b>`, "Odnos s indeksom") +
+        kv("Bolje od „prati indeks”", `<b class="${p.bolje_od_naivne_pct > 50 ? "good" : "bad"}">${fmt(p.bolje_od_naivne_pct, 0)} %</b><br><small class="muted">greška ${fmt(p.greska_vs_indeks, 1)} prema ${fmt(p.greska_naivna, 1)}</small>`, "Bolje od naivne") : ""}</div>`;
   }).join("");
   const dosp = (fcData.dospjele || []).slice(0, 30);
   const dospTbl = !dosp.length ? "" : `<div class="table-wrap" style="max-height:none;margin-top:12px"><table class="fc-tbl"><thead><tr>
-      <th class="left">Prognoza od</th><th class="left">Dionica</th><th>Razdoblje</th><th>Tada</th><th>Pesimistična</th><th>Realna</th><th>Optimistična</th><th>Stvarno</th><th>U rasponu</th><th>Greška realne</th></tr></thead><tbody>
+      <th class="left">Prognoza od</th><th class="left">Dionica</th><th>Razdoblje</th><th>Tada</th><th>Slabiji ishod</th><th>Realna</th><th>Bolji ishod</th><th>Stvarno</th><th>U rasponu</th><th>Greška realne</th><th data-tip="Promjena indeksa u istom razdoblju.">Indeks</th><th data-tip="Je li model pogodio hoće li dionica proći bolje ili lošije od indeksa.">Prema indeksu</th></tr></thead><tbody>
       ${dosp.map(r => { const st = stocks.find(x => x.oznaka === r.oznaka); return `<tr><td class="left">${fmtDate(r.datum)}</td><td class="left">${esc(st?.naziv || r.oznaka)}</td><td>${H_NAZIV[r.horizont]}</td>
         <td>${fmt(r.cijena)} ${esc(r.valuta || "")}</td><td>${fmt(r.pes)}</td><td>${fmt(r.realna)}</td><td>${fmt(r.opt)}</td><td><b>${fmt(r.stvarno)}</b></td>
-        <td>${r.u_rasponu ? '<span class="good">✓</span>' : '<span class="bad">✗</span>'}</td><td>${pct(r.greska_pct)}</td></tr>`; }).join("")}</tbody></table></div>`;
+        <td>${r.u_rasponu ? '<span class="good">✓</span>' : '<span class="bad">✗</span>'}</td><td>${pct(r.greska_pct)}</td>
+        <td>${r.indeks_pct == null ? "–" : sgn(r.indeks_pct)}</td><td>${r.odnos_pogodjen == null ? "–" : r.odnos_pogodjen ? '<span class="good">✓</span>' : '<span class="bad">✗</span>'}</td></tr>`; }).join("")}</tbody></table></div>`;
   v.innerHTML = `<section>
     <div class="section-head"><div><h2>Prognoza cijena</h2>
-      <div class="sub">Tri scenarija za svaku dionicu, izračunata ${fmtDate(fcData.datum)} iz podataka koje agent prikuplja. Ciljni datum: <b>${fmtDate(cilj)}</b> Iznosi su u eurima po današnjem tečaju.</div></div>
+      <div class="sub">Tri scenarija za svaku dionicu, izračunata ${fmtDate(fcData.datum)} iz podataka koje agent prikuplja. Ciljni datum: <b>${fmtDate(cilj)}</b> Svi iznosi su u eurima.</div></div>
       <div class="controls" id="fc-h">${Object.entries(H_NAZIV).map(([h, n]) => `<button data-h="${h}" aria-pressed="${h === fcH}">${n}</button>`).join("")}</div></div>
     <details class="how"><summary>Kako nastaje prognoza</summary><ul>
       <li><b>Realna</b> = srednji scenarij: očekivani tržišni prinos prema beti dionice, uz male korekcije iz prognoza analitičara (umanjenih jer su u prosjeku preoptimistične), fer vrijednosti, momenta, ocjena vrijednosti i kvalitete, revizija prognoza, zadnjih rezultata, vijesti, stanja tržišta i RSI-ja. Cijena se umanjuje za dividendu jer nakon isplate padne za njezin iznos.</li>
-      <li><b>Pesimistična i optimistična</b> izračunate su iz volatilnosti (koliko je cijena dosad oscilirala). Postoji oko ${kq} % šanse (${jedanOd}) da cijena završi ispod pesimistične i isto toliko da završi iznad optimistične, pa bi u otprilike ${unutra} % slučajeva trebala biti između njih. Krajnji ishodi mogući su i izvan raspona.</li>
+      <li><b>Slabiji i bolji ishod</b> izračunati su iz volatilnosti (koliko je cijena dosad oscilirala). Postoji oko ${kq} % šanse (${jedanOd}) da cijena završi ispod slabijeg ishoda i isto toliko da završi iznad boljeg, pa bi u otprilike ${unutra} % slučajeva trebala biti između njih. Krajnji ishodi mogući su i izvan raspona.</li>
+      <li><b>Tečaj:</b> za dionice u dolarima prognoza je u eurima, a raspon uključuje i kolebanje tečaja (uz to koliko se tečaj i cijena dionice zajedno kreću). Očekivana promjena tečaja je nula.</li>
       <li>Kratkoročno se cijene kreću uglavnom nasumično, pa je realna prognoza za 1 mjesec gotovo uvijek blizu današnje cijene. Važniji je raspon: on pokazuje koliki je rizik.</li>
       <li>Političke prilike i velike vijesti ulaze preko ocjene vijesti i stanja tržišta, ali iznenadne događaje nijedan model ne može predvidjeti.</li>
-      <li>Prognoze se spremaju svaki dan, a prva u tjednu je službena i uspoređuje se sa stvarnom cijenom kad dospije (dolje). Ovo nije investicijski savjet.</li>
+      <li>Prognoze se spremaju svaki dan, a prva u tjednu je službena i uspoređuje se sa stvarnom cijenom kad dospije (dolje). Osim pogotka raspona i greške, provjeravamo i je li model pogodio hoće li dionica proći bolje ili lošije od svog indeksa. Ovo nije investicijski savjet.</li>
     </ul></details>
     <div class="table-wrap" style="max-height:none"><table class="fc-tbl"><thead><tr>
-      <th>#</th><th class="left">Dionica</th><th>Danas</th><th class="group-start" data-tip="Loš scenarij: oko ${kq} % šanse (${jedanOd}) da bude i lošije.">Pesimistična</th><th data-tip="Srednji, najvjerojatniji scenarij.">Realna</th><th data-tip="Dobar scenarij: oko ${kq} % šanse (${jedanOd}) da bude i bolje.">Optimistična</th>
-      <th class="group-start" data-tip="Crvena do zelena: raspon od pesimistične do optimistične. Crta: današnja cijena. Bijela točka: realna prognoza.">Raspon</th><th class="left">Glavni razlozi</th><th></th></tr></thead>
+      <th>#</th><th class="left">Dionica</th><th>Danas</th><th class="group-start" data-tip="Oko ${kq} % šanse (${jedanOd}) da bude i lošije.">Slabiji ishod</th><th data-tip="Srednji, najvjerojatniji scenarij.">Realna</th><th data-tip="Oko ${kq} % šanse (${jedanOd}) da bude i bolje.">Bolji ishod</th>
+      <th class="group-start" data-tip="Crvena do zelena: raspon od slabijeg do boljeg ishoda. Crta: današnja cijena. Bijela točka: realna prognoza.">Raspon</th><th class="left">Glavni razlozi</th><th></th></tr></thead>
       <tbody>${body}</tbody></table></div>
-    <p class="legend-note">Klikni redak za detalje. Prognoza je za cijenu dionice; dividenda se isplaćuje dodatno. Za strane dionice prognoza je izračunata u izvornoj valuti, a prikazana u eurima po današnjem tečaju.</p>
+    <p class="legend-note">Klikni redak za detalje. Prognoza je za cijenu dionice; dividenda se isplaćuje dodatno. Za strane dionice raspon uključuje i rizik promjene tečaja.</p>
   </section>
   <section>
     <div class="section-head"><div><h2>Provjera prognoza</h2>
-      <div class="sub">Kad prognoza dospije, uspoređujemo je sa stvarnom cijenom. Spremljeno je ${arh.sluzbenih_prognoza || 0} službenih prognoza${arh.od ? ` od ${fmtDate(arh.od)}` : ""}.</div></div></div>
+      <div class="sub">Kad prognoza dospije, uspoređujemo je sa stvarnom cijenom. Spremljeno je ${arh.sluzbenih_prognoza || 0} službenih prognoza${arh.od ? ` od ${fmtDate(arh.od)}` : "."}</div></div></div>
     <div class="fc-cards">${cards}</div>${dospTbl}
   </section>`;
   document.querySelectorAll("#fc-h button").forEach(b => b.onclick = () => { fcH = b.dataset.h; localStorage.setItem("prognozaHorizont", fcH); renderForecast(); });
