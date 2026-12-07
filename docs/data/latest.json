@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-07T07:43+00:00",
+ "azurirano": "2026-12-07T08:06+00:00",
  "dionice": [
   {
    "cijena": 324.61,
@@ -447,7 +447,7 @@
     "broj_tvrtki": 337,
     "medijani": {
      "pe": 33.19,
-     "fwd_pe": 24.77,
+     "fwd_pe": 24.78,
      "pb": 4.82,
      "ps": 5.03,
      "ev_ebitda": 16.87,
@@ -753,7 +753,7 @@
     "broj_tvrtki": 281,
     "medijani": {
      "pe": 25.98,
-     "fwd_pe": 21.44,
+     "fwd_pe": 21.48,
      "pb": 3.32,
      "ps": 2.22,
      "ev_ebitda": 14.1,
@@ -1067,7 +1067,7 @@
     "perf_5g": 99.63618370846199
    },
    "trend": 66.66666666666666,
-   "ocjena": 75.8,
+   "ocjena": 75.9,
    "rang": 4,
    "usporedba": {
     "razina": "industrija",
@@ -1096,7 +1096,7 @@
     "rast": 48.1,
     "profitabilnost": 24.8,
     "fin_snaga": 69.2,
-    "analiticari": 40.4
+    "analiticari": 40.5
    },
    "percentili": {
     "pe_eff": 29,
@@ -1707,7 +1707,7 @@
     "broj_tvrtki": 337,
     "medijani": {
      "pe": 33.19,
-     "fwd_pe": 24.77,
+     "fwd_pe": 24.78,
      "pb": 4.82,
      "ps": 5.03,
      "ev_ebitda": 16.87,
@@ -2336,7 +2336,7 @@
     "medijani": {
      "pe": 10.96,
      "fwd_pe": 10.62,
-     "pb": 1.18,
+     "pb": 1.19,
      "ps": 3.18,
      "ev_ebitda": 11.66,
      "p_fcf": 8.48,
@@ -2632,11 +2632,11 @@
     "broj_tvrtki": 184,
     "medijani": {
      "pe": 26.54,
-     "fwd_pe": 19.67,
-     "pb": 3.84,
+     "fwd_pe": 19.69,
+     "pb": 3.81,
      "ps": 2.51,
      "ev_ebitda": 11.22,
-     "p_fcf": 20.02,
+     "p_fcf": 20.1,
      "rast_prihoda": 7.31,
      "rast_eps": 11.56,
      "neto_marza": 7.7,
@@ -5370,7 +5370,7 @@
   "ZAR": 18.889
  },
  "referenca": {
-  "broj_tvrtki": 9554,
+  "broj_tvrtki": 9555,
   "indeksi": {
    "SP:SPX": {
     "naziv": "S&P 500",
