@@ -5,7 +5,8 @@ Model je namjerno jednostavan i proziran:
     (analitičari, fer vrijednost, momentum, vrijednost, kvaliteta, revizije prognoza, iznenađenje u
     rezultatima, vijesti, stanje tržišta, RSI) − dividenda (cijena padne za iznos dividende);
   * raspon = volatilnost iz povijesti cijena (log-normalna razdioba): pesimistična i optimistična
-    prognoza su 10. i 90. percentil, pa bi stvarna cijena u ~8 od 10 slučajeva trebala završiti između njih.
+    prognoza su 25. i 75. percentil (1 od 4 ishoda je lošiji, odnosno bolji), pa bi stvarna cijena
+    u otprilike polovici slučajeva trebala završiti između njih.
 
 Prognoze se spremaju svaki dan u data/dionice.db (tablica prognoze). Prva prognoza u svakom
 kalendarskom tjednu je "službena" i koristi se za provjeru točnosti kad dospije.
@@ -26,7 +27,8 @@ NEWS = ROOT / "docs" / "data" / "news.json"
 OUT = ROOT / "docs" / "data" / "prognoze.json"
 
 HORIZONTI = {"1m": (30, 1 / 12, "1 mjesec"), "3m": (91, 0.25, "3 mjeseca"), "1g": (365, 1.0, "1 godina")}
-Z90 = 1.2816  # 10. i 90. percentil normalne razdiobe
+KVANTIL = 25  # pesimistična = 25. percentil, optimistična = 75. percentil
+Z = statistics.NormalDist().inv_cdf(1 - KVANTIL / 100)  # ≈ 0,674
 NERIZICNA = 3.0  # % godišnje (približno kamate na državne obveznice)
 PREMIJA = 5.0  # % godišnje: dugoročna premija dionica iznad nerizične kamate
 
@@ -125,7 +127,7 @@ def forecast(s, news, indeksi):
         sig = (w * sig_rec + (1 - w) * sig_hist) / 100
         m = math.log(1 + mu / 100)
         sd = sig * math.sqrt(t)
-        pes, real, opt = c * math.exp(m - Z90 * sd), c * math.exp(m), c * math.exp(m + Z90 * sd)
+        pes, real, opt = c * math.exp(m - Z * sd), c * math.exp(m), c * math.exp(m + Z * sd)
         out[h] = {
             "dana": dana, "naziv": naziv,
             "pes": pes, "realna": real, "opt": opt,
@@ -148,6 +150,20 @@ def init_db(con):
     )
 
 
+def uskladi_raspon(con):
+    """Prognoze spremljene s drugim percentilom (do 7.12.2026. bio je 10./90.) preračunaj na trenutni.
+    Realna prognoza i volatilnost ostaju iste, mijenja se samo širina raspona."""
+    for d, o, h, real, vol, pod in con.execute(
+            "SELECT datum, oznaka, horizont, realna, volatilnost, podaci FROM prognoze").fetchall():
+        p = json.loads(pod or "{}")
+        if p.get("kvantil", 10) == KVANTIL or h not in HORIZONTI or not vol or not real:
+            continue
+        sd = vol / 100 * math.sqrt(HORIZONTI[h][1])
+        p["kvantil"] = KVANTIL
+        con.execute("UPDATE prognoze SET pes=?, opt=?, podaci=? WHERE datum=? AND oznaka=? AND horizont=?",
+                    (real * math.exp(-Z * sd), real * math.exp(Z * sd), json.dumps(p, ensure_ascii=False), d, o, h))
+
+
 def actual_price(con, oznaka, cilj):
     """Stvarna cijena na ciljni datum: prvi zapis na taj dan ili do 7 dana poslije."""
     do = (date.fromisoformat(cilj) + timedelta(days=7)).isoformat()
@@ -166,6 +182,7 @@ def main():
 
     con = sqlite3.connect(DB_PATH)
     init_db(con)
+    uskladi_raspon(con)
     tjedan = datum.isocalendar()[:2]
     trenutne = []
     for s in latest["dionice"]:
@@ -182,7 +199,7 @@ def main():
                 (s["oznaka"], h, datum_s)) if date.fromisoformat(r[0]).isocalendar()[:2] == tjedan]
             con.execute("INSERT OR REPLACE INTO prognoze VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                         (datum_s, s["oznaka"], h, cilj, s["cijena"], s.get("valuta"), f["pes"], f["realna"], f["opt"],
-                         f["volatilnost"], json.dumps({"doprinosi": f["doprinosi"]}, ensure_ascii=False),
+                         f["volatilnost"], json.dumps({"doprinosi": f["doprinosi"], "kvantil": KVANTIL}, ensure_ascii=False),
                          0 if vec else 1))
         trenutne.append({"oznaka": s["oznaka"], "naziv": s["naziv"], "burza": s.get("burza"), "valuta": s.get("valuta"),
                          "cijena": s["cijena"], "eur_tecaj": s.get("eur_tecaj"), "info": info, "horizonti": hz})
@@ -218,7 +235,7 @@ def main():
     con.close()
 
     OUT.write_text(json.dumps({
-        "azurirano": now.isoformat(timespec="minutes"), "datum": datum_s, "trenutne": trenutne,
+        "azurirano": now.isoformat(timespec="minutes"), "datum": datum_s, "kvantil": KVANTIL, "trenutne": trenutne,
         "provjera": provjera, "dospjele": dospjele[:60],
         "arhiva": {"sluzbenih_prognoza": ukupno[0], "dana": ukupno[1], "od": ukupno[2]},
     }, ensure_ascii=False, indent=1), encoding="utf-8")
