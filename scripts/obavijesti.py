@@ -23,6 +23,7 @@ import sqlite3
 import statistics
 import sys
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -44,6 +45,8 @@ OCFG.update({k: v for k, v in CONFIG.get("obavijesti", {}).items() if not k.star
 MJESECI = ["siječnja", "veljače", "ožujka", "travnja", "svibnja", "lipnja", "srpnja",
            "kolovoza", "rujna", "listopada", "studenoga", "prosinca"]
 DANI = ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"]
+DANI_KR = ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]
+KAL_PATH = OUT_PATH.parent / "kalendar.json"
 
 # Vijesti: strogi uzorci, jer ocjena po ključnim riječima hvata i komentare o tečaju, tuđe IPO-e i sl.
 VIJEST_UZORCI = {
@@ -331,7 +334,35 @@ def osobne(con, records, danas, razine):
 
 # ---------- poruka ----------
 
-def poruka(records, svi, danas_d, naslov=None):
+def kalendar_podsjetnik(con, danas_lok, sve=False, dana=14):
+    """Pon–čet: događaji sutra. Petak: cijeli sljedeći tjedan (vikendom nema provjere).
+    Vraća (tekst odjeljka ili None, pravilo za bilježenje, događaji)."""
+    if not KAL_PATH.exists():
+        return None, None, []
+    evs = json.loads(KAL_PATH.read_text(encoding="utf-8")).get("dogadjaji", [])
+    if sve:
+        od, do, naslov, pravilo = danas_lok, danas_lok + timedelta(days=dana), f"📅 Nadolazeći događaji ({dana} dana)", None
+    elif danas_lok.weekday() == 4:
+        od, do, naslov, pravilo = danas_lok + timedelta(days=1), danas_lok + timedelta(days=7), "📅 Sljedeći tjedan", "kalendar_tjedan"
+    elif danas_lok.weekday() < 4:
+        od = do = danas_lok + timedelta(days=1)
+        naslov, pravilo = "📅 Sutra", "kalendar"
+    else:
+        return None, None, []
+    izbor = [e for e in evs if od <= date.fromisoformat(e["datum"]) <= do and (sve or not con.execute(
+        "SELECT 1 FROM obavijesti WHERE pravilo=? AND kljuc=?", (pravilo, e["id"])).fetchone())]
+    if not izbor:
+        return None, pravilo, []
+    redovi = []
+    for e in izbor:
+        d = date.fromisoformat(e["datum"])
+        dan = "" if od == do else f"{DANI_KR[d.weekday()]} {d.day}. {d.month}. · "
+        tko = f'<b><a href="{OCFG["stranica"]}#/{e["oznaka"]}">{e["oznaka"]}</a></b> ' if e.get("oznaka") else ""
+        redovi.append(f"• {dan}{tko}{esc(e['opis'])}{' (okvirno)' if e.get('okvirno') else ''}")
+    return f"<b>{naslov}</b>\n" + "\n".join(redovi), pravilo, izbor
+
+
+def poruka(records, svi, danas_d, naslov=None, dodatak=None):
     po = {r["oznaka"]: r for r in records}
     blokovi = []
     for oz, evs in svi.items():
@@ -347,11 +378,12 @@ def poruka(records, svi, danas_d, naslov=None):
         zag = (f'<b><a href="{OCFG["stranica"]}#/{oz}">{oz}</a></b> · {esc(r.get("naziv"))} · {cijena}')
         tez = min(e["red"] for e in evs)
         blokovi.append((tez, -abs(r.get("promjena_1d") or 0), zag + "\n" + "\n".join(e["tekst"] for e in evs)))
-    if not blokovi:
+    if not blokovi and not dodatak:
         return None
     blokovi.sort(key=lambda b: (b[0], b[1]))
     glava = naslov or f"<b>Dionice – {datum_hr(danas_d)}</b>"
-    return glava + "\n\n" + "\n\n".join(b[2] for b in blokovi) + f'\n\n<a href="{OCFG["stranica"]}">Otvori pregled</a>'
+    dijelovi = [glava] + [b[2] for b in blokovi] + ([dodatak] if dodatak else [])
+    return "\n\n".join(dijelovi) + f'\n\n<a href="{OCFG["stranica"]}">Otvori pregled</a>'
 
 
 def podijeli(tekst, max_len=3800):
@@ -443,7 +475,11 @@ def main():
     if razine:
         print(f"  osobne razine: {len(razine)} postavljeno (detalji se ne ispisuju)")
 
-    tekst = poruka(records, svi, danas_d)
+    danas_lok = sada.astimezone(ZoneInfo("Europe/Zagreb")).date()
+    kal_txt, kal_pravilo, kal_evs = kalendar_podsjetnik(con, danas_lok)
+    for e in kal_evs:
+        print(f"  📅 {e['datum']} {e.get('oznaka') or '—'}: {e['opis']}")
+    tekst = poruka(records, svi, danas_d, dodatak=kal_txt)
 
     if nacin == "proba":
         if not token:
@@ -466,10 +502,12 @@ def main():
                 "• novi 52-tjedni maksimum ili minimum\n"
                 f"• volumen barem {g(o['volumen_puta'])}× veći od prosjeka\n"
                 "• važne vijesti: rezultati, dividende, promjene uprave\n"
-                f"• ZSE: samo uz promet od barem {broj(o['zse_min_promet'], 0)} €")
+                f"• ZSE: samo uz promet od barem {broj(o['zse_min_promet'], 0)} €\n"
+                "• kalendar: podsjetnik večer prije događaja, a petkom pregled cijelog sljedećeg tjedna")
         if stanje_razina:
             uvod += "\n\n<b>Tvoje razine</b>\n" + "\n".join(esc(s) for s in stanje_razina)
-        primjer = poruka(records, svi, danas_d, naslov=f"<b>Ovako bi izgledala poruka za {danas_d.day}. {MJESECI[danas_d.month - 1]} {danas_d.year}.</b>")
+        primjer = poruka(records, svi, danas_d, dodatak=kalendar_podsjetnik(con, danas_lok, sve=True)[0],
+                         naslov=f"<b>Ovako bi izgledala poruka za {danas_d.day}. {MJESECI[danas_d.month - 1]} {danas_d.year}.</b>")
         posalji(uvod + "\n\n" + (primjer or "Danas nema značajnih promjena."), token, chat)
         print("Probna poruka poslana.")
         return
@@ -494,6 +532,9 @@ def main():
             con.execute("INSERT OR REPLACE INTO obavijesti VALUES (?,?,?,?,?,?)",
                         (danas, oz, e["pravilo"], e["kljuc"], e.get("javno") or re.sub("<[^>]+>", "", e["tekst"]),
                          1 if e["salji"] else 0))
+    for e in kal_evs:
+        con.execute("INSERT OR REPLACE INTO obavijesti VALUES (?,?,?,?,?,?)",
+                    (danas, e.get("oznaka") or "-", kal_pravilo, e["id"], f"{e['datum']}: {e['opis']}", 1))
     con.commit()
     con.close()
 

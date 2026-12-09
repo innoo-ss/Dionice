@@ -10,6 +10,8 @@ Svaki radni dan automatski prikuplja cijene i pokazatelje praćenih dionica (Zag
 
 **Obavijesti na Telegram** (`scripts/obavijesti.py`, pravila u `config.json` pod `obavijesti`): nakon večernjeg ažuriranja stiže jedna poruka, samo kad se dogodi nešto značajno (neuobičajen dnevni ili tjedni pomak u odnosu na uobičajeno kretanje dionice, probijanje 200-dnevnog prosjeka, novi 52-tjedni maksimum ili minimum, skok volumena, važna vijest). Potrebne tajne: `TELEGRAM_TOKEN` i `TELEGRAM_CHAT_ID`; po želji `OBAVIJESTI_RAZINE` (osobne razine cijena u eurima, npr. `ZABA ispod 20`, jedna po retku). Proba: Actions → Proba obavijesti → Run workflow.
 
+**Kalendar događaja** (`scripts/kalendar.py` → `docs/data/kalendar.json`): objave rezultata i nadolazeći dani bez dividende s TradingViewa, ručno upisani događaji i sjednice ECB-a i Feda (`config.json` pod `kalendar`) te prve provjere prognoza. Prikazuje se na stranici, a Telegram podsjeća večer prije (petkom za cijeli sljedeći tjedan).
+
 Za rangiranje vijesti pomoću Claudea dodaj tajnu `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Bez nje se vijesti rangiraju po ključnim riječima.
 
 Ovo nije investicijski savjet.

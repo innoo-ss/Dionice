@@ -249,5 +249,150 @@
     "vijesti": true,
     "vijesti_max": 5,
     "vijesti_sati": 30
+  },
+  "kalendar": {
+    "_opis": "Ručno upisani događaji: datum (GGGG-MM-DD), oznaka dionice (null za cijelo tržište), vrsta, opis i izvor. Objave rezultata i nadolazeće dividende dolaze automatski s TradingViewa. Fedovi datumi su okvirni dok ih Fed ne potvrdi na prethodnoj sjednici.",
+    "dogadjaji": [
+      {
+        "datum": "2026-12-15",
+        "oznaka": "ANT",
+        "vrsta": "dionice",
+        "opis": "Za prodaju se oslobađa do 303 mil. dionica dosadašnjih vlasnika (istek zabrane prodaje)",
+        "izvor": "Nenad Bakić, tjedni AI newsletter"
+      },
+      {
+        "datum": "2026-12-17",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: sjednica o kamatama (odluka 17. ili 18. 12.)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2026-12-21",
+        "oznaka": "ANT",
+        "vrsta": "indeks",
+        "opis": "Ulazi u indeks Nasdaq-100 prije otvaranja burze; indeksni fondovi obično kupuju na zatvaranju prethodnog trgovinskog dana (18. 12.)",
+        "izvor": "Nenad Bakić, tjedni AI newsletter"
+      },
+      {
+        "datum": "2027-01-05",
+        "oznaka": "ANT",
+        "vrsta": "dionice",
+        "opis": "Za prodaju se oslobađa sljedeća tranša dionica dosadašnjih vlasnika",
+        "izvor": "Nenad Bakić, tjedni AI newsletter"
+      },
+      {
+        "datum": "2027-01-19",
+        "oznaka": "ANT",
+        "vrsta": "dionice",
+        "opis": "Za prodaju se oslobađa sljedeća tranša dionica dosadašnjih vlasnika",
+        "izvor": "Nenad Bakić, tjedni AI newsletter"
+      },
+      {
+        "datum": "2027-01-27",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-02-04",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-03-17",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-03-18",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-04-28",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-04-29",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-06-09",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-06-10",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-07-22",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-07-28",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-09-09",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-09-15",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-10-28",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      },
+      {
+        "datum": "2027-11-17",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+        "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)"
+      },
+      {
+        "datum": "2027-12-16",
+        "oznaka": null,
+        "vrsta": "kamate",
+        "opis": "ECB: odluka o kamatama (14:15)",
+        "izvor": "ECB, kalendar sjednica Upravnog vijeća"
+      }
+    ]
   }
 }

@@ -1,0 +1,226 @@
+{
+ "azurirano": "2026-12-09T09:02+00:00",
+ "danas": "2026-12-09",
+ "dogadjaji": [
+  {
+   "datum": "2026-12-09",
+   "oznaka": "AVGO",
+   "naziv": "Broadcom",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": false,
+   "id": "4198e40e1070"
+  },
+  {
+   "datum": "2026-12-15",
+   "oznaka": "ANT",
+   "naziv": "Anthropic",
+   "vrsta": "dionice",
+   "opis": "Za prodaju se oslobađa do 303 mil. dionica dosadašnjih vlasnika (istek zabrane prodaje)",
+   "izvor": "Nenad Bakić, tjedni AI newsletter",
+   "okvirno": false,
+   "id": "dca94f1b96e4"
+  },
+  {
+   "datum": "2026-12-17",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "kamate",
+   "opis": "ECB: sjednica o kamatama (odluka 17. ili 18. 12.)",
+   "izvor": "ECB, kalendar sjednica Upravnog vijeća",
+   "okvirno": false,
+   "id": "9d91f24e3cdb"
+  },
+  {
+   "datum": "2026-12-21",
+   "oznaka": "ANT",
+   "naziv": "Anthropic",
+   "vrsta": "indeks",
+   "opis": "Ulazi u indeks Nasdaq-100 prije otvaranja burze; indeksni fondovi obično kupuju na zatvaranju prethodnog trgovinskog dana (18. 12.)",
+   "izvor": "Nenad Bakić, tjedni AI newsletter",
+   "okvirno": false,
+   "id": "61f33166df57"
+  },
+  {
+   "datum": "2027-01-03",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "provjera",
+   "opis": "Prva provjera naših prognoza za 1 mjesec (rezultat na kartici Prognoza nakon prvog sljedećeg ažuriranja)",
+   "izvor": "ova stranica",
+   "okvirno": false,
+   "id": "e957bdd78c3f"
+  },
+  {
+   "datum": "2027-01-05",
+   "oznaka": "ANT",
+   "naziv": "Anthropic",
+   "vrsta": "dionice",
+   "opis": "Za prodaju se oslobađa sljedeća tranša dionica dosadašnjih vlasnika",
+   "izvor": "Nenad Bakić, tjedni AI newsletter",
+   "okvirno": false,
+   "id": "03bb9ef6963d"
+  },
+  {
+   "datum": "2027-01-19",
+   "oznaka": "ANT",
+   "naziv": "Anthropic",
+   "vrsta": "dionice",
+   "opis": "Za prodaju se oslobađa sljedeća tranša dionica dosadašnjih vlasnika",
+   "izvor": "Nenad Bakić, tjedni AI newsletter",
+   "okvirno": false,
+   "id": "738ae3ea3e59"
+  },
+  {
+   "datum": "2027-01-27",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "kamate",
+   "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+   "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)",
+   "okvirno": false,
+   "id": "45f1e6b91ede"
+  },
+  {
+   "datum": "2027-02-02",
+   "oznaka": "GOOGL",
+   "naziv": "Alphabet (Google)",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "ee3c87508e30"
+  },
+  {
+   "datum": "2027-02-04",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "kamate",
+   "opis": "ECB: odluka o kamatama (14:15)",
+   "izvor": "ECB, kalendar sjednica Upravnog vijeća",
+   "okvirno": false,
+   "id": "9db32d82c644"
+  },
+  {
+   "datum": "2027-02-17",
+   "oznaka": "PLTR",
+   "naziv": "Palantir",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "0b66a26f1e41"
+  },
+  {
+   "datum": "2027-02-18",
+   "oznaka": "MBG",
+   "naziv": "Mercedes-Benz Group",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "839fad31a759"
+  },
+  {
+   "datum": "2027-02-24",
+   "oznaka": "ANT",
+   "naziv": "Anthropic",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "e29e3a1e9322"
+  },
+  {
+   "datum": "2027-02-24",
+   "oznaka": "NVDA",
+   "naziv": "NVIDIA",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "59af7cdb0138"
+  },
+  {
+   "datum": "2027-02-25",
+   "oznaka": "LNG",
+   "naziv": "Cheniere Energy",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "d1804391961f"
+  },
+  {
+   "datum": "2027-03-02",
+   "oznaka": "ATGR",
+   "naziv": "Atlantic Grupa",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "36c2acf21ff3"
+  },
+  {
+   "datum": "2027-03-03",
+   "oznaka": "ADRS2",
+   "naziv": "Adris grupa (povlaštena)",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "0ad9b4561c15"
+  },
+  {
+   "datum": "2027-03-03",
+   "oznaka": "KOEI",
+   "naziv": "Končar - Elektroindustrija",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "fd6c56ff05fc"
+  },
+  {
+   "datum": "2027-03-04",
+   "oznaka": "PODR",
+   "naziv": "Podravka",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "dc64bfa695e8"
+  },
+  {
+   "datum": "2027-03-05",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "provjera",
+   "opis": "Prva provjera naših prognoza za 3 mjeseca (rezultat na kartici Prognoza nakon prvog sljedećeg ažuriranja)",
+   "izvor": "ova stranica",
+   "okvirno": false,
+   "id": "fe11eb71d9e0"
+  },
+  {
+   "datum": "2027-03-17",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "kamate",
+   "opis": "Fed: odluka o kamatama (20:00 po našem vremenu)",
+   "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)",
+   "okvirno": false,
+   "id": "cd6e4e22c362"
+  },
+  {
+   "datum": "2027-03-18",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "kamate",
+   "opis": "ECB: odluka o kamatama (14:15)",
+   "izvor": "ECB, kalendar sjednica Upravnog vijeća",
+   "okvirno": false,
+   "id": "eaa5ed3c30fd"
+  }
+ ]
+}

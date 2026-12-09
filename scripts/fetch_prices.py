@@ -185,6 +185,25 @@ def fetch_tradingview(stocks):
     return result
 
 
+# Polja koja TradingView možda nema za sve dionice. Traže se zasebno, da greška ne pokrene provjeru
+# svih polja jedno po jedno u glavnom upitu.
+TV_EXTRA = {"dividend_ex_date_upcoming": "div_sljedeca_datum", "dividend_amount_upcoming": "div_sljedeca_iznos"}
+
+
+def fetch_tv_extra(stocks):
+    tickers = [s["tv"] for s in stocks]
+    out = {}
+    for f, k in TV_EXTRA.items():
+        try:
+            rows = tv_scan(tickers, [f])
+        except Exception as e:
+            print(f"TradingView polje '{f}' nije dostupno: {e}", file=sys.stderr)
+            continue
+        for row in rows:
+            out.setdefault(row["s"], {})[k] = clean(row["d"][0])
+    return out
+
+
 def fetch_yahoo(symbol):
     import yfinance as yf
 
@@ -925,6 +944,10 @@ def main():
     except Exception as e:
         print(f"TradingView nedostupan: {e}", file=sys.stderr)
         tv = {}
+    if tv:
+        for sym, extra in fetch_tv_extra(stocks).items():
+            if sym in tv:
+                tv[sym].update(extra)
 
     records = []
     for s in stocks:
@@ -959,10 +982,13 @@ def main():
         r["promet_eur"] = r["prosj_volumen_30d"] * r["cijena_eur"] if r.get("prosj_volumen_30d") and r.get("cijena_eur") else None
         if r.get("piotroski") is None:
             r["piotroski"] = r.get("piotroski_god")
-        for key in ("sljedeci_rezultati", "zadnji_rezultati"):
+        for key in ("sljedeci_rezultati", "zadnji_rezultati", "div_sljedeca_datum"):
             r[key] = tv_date(r.get(key))
-        if r.get("sljedeci_rezultati") and r["sljedeci_rezultati"] < now.strftime("%Y-%m-%d"):
-            r["sljedeci_rezultati"] = None
+        for key in ("sljedeci_rezultati", "div_sljedeca_datum"):
+            if r.get(key) and r[key] < now.strftime("%Y-%m-%d"):
+                r[key] = None
+        if not r.get("div_sljedeca_datum") or (r.get("valuta_fundamenta") and r.get("valuta_fundamenta") != r.get("valuta")):
+            r["div_sljedeca_iznos"] = None  # iznos je u valuti izvještaja; bez preračuna ga ne prikazujemo
         value_inputs(r, tec)
         if r.get("banka"):
             r["altman_z"] = None  # Altmanov Z-score nije primjenjiv na banke

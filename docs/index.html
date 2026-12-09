@@ -161,6 +161,11 @@
   .news a { text-decoration: none; font-weight: 600; font-size: 15px; }
   .news a:hover { text-decoration: underline; }
   .summary { margin: 3px 0 4px; }
+  .kal-d { text-align: center; line-height: 1.15; }
+  .kal-d b { display: block; font-size: 20px; }
+  .kal-d small { color: var(--text-2); font-size: 11px; }
+  .kal-opis { font-size: 14.5px; margin: 2px 0 3px; }
+  .chip.trz { color: var(--text-2); }
   .more { margin-top: 10px; }
 
   /* Detalji dionice */
@@ -321,6 +326,17 @@
   <section>
     <div class="section-head">
       <div>
+        <h2>Nadolazeći događaji</h2>
+        <div class="sub">Objave rezultata, dividende, sjednice o kamatama ECB-a i Feda te drugi događaji koji mogu pomaknuti cijenu. Večer prije stiže podsjetnik na Telegram.</div>
+      </div>
+    </div>
+    <ul class="news" id="kal"></ul>
+    <div class="controls more"><button id="kal-more" hidden>Prikaži sve</button></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div>
         <h2>Najvažnije vijesti</h2>
         <div class="sub" id="news-sub">Vijesti iz zadnjih 36 sati, rangirane po mogućem utjecaju na cijenu (1–10).</div>
       </div>
@@ -356,7 +372,7 @@ const pickChip = s => s.odabrao_agent ? `<span class="chip pick" title="Dodao ag
 const when = iso => new Date(iso).toLocaleString("hr-HR", { dateStyle: "long", timeStyle: "short" });
 const dshort = d => new Date(d).toLocaleDateString("hr-HR", { day: "numeric", month: "short" });
 
-let stocks = [], spark = {}, news = [], newsMeta = null;
+let stocks = [], spark = {}, news = [], newsMeta = null, kal = [], kalAll = false;
 let rankBy = "ocjena";
 let sortKey = "ocjena", sortDir = -1, marketFilter = "sve", showAll = false, refInfo = null;
 let colSet = localStorage.getItem("stupci") || "pregled", period = localStorage.getItem("razdoblje") || "perf_1m";
@@ -380,7 +396,7 @@ function renderVisPanel() {
   const n = [...hidden].filter(o => stocks.some(s => s.oznaka === o)).length;
   document.getElementById("vis-btn").textContent = n ? `⚙ Prikaz dionica (${n} skriveno)` : "⚙ Prikaz dionica";
 }
-function refreshHome() { renderTable(); renderNews(); renderVisPanel(); }
+function refreshHome() { renderTable(); renderNews(); renderKal(); renderVisPanel(); }
 
 /* ---------- kratka objašnjenja pokazatelja ---------- */
 const TIPS = {
@@ -734,6 +750,36 @@ function renderNews() {
   more.textContent = `Prikaži sve vijesti (${list.length})`;
 }
 document.getElementById("news-filter").onchange = renderNews;
+
+/* ---------- kalendar događaja ---------- */
+const MJ_KR = ["sij", "velj", "ožu", "tra", "svi", "lip", "srp", "kol", "ruj", "lis", "stu", "pro"];
+const DAN_KR = ["ned", "pon", "uto", "sri", "čet", "pet", "sub"];
+function kalDana(iso) {
+  const [y, m, d] = iso.split("-").map(Number), t = new Date(), a = Date.UTC(y, m - 1, d), b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+  return Math.round((a - b) / 864e5);
+}
+const kalKad = n => n === 0 ? "danas" : n === 1 ? "sutra" : n < 0 ? "prošlo" : `za ${n} dana`;
+const kalItems = (list, prazno) => list.length ? list.map(e => {
+  const [y, m, d] = e.datum.split("-").map(Number), dan = DAN_KR[new Date(y, m - 1, d).getDay()], n = kalDana(e.datum);
+  const tko = e.oznaka ? `<a class="chip" href="#/${encodeURIComponent(e.oznaka)}" style="font-size:11px">${esc(e.naziv || e.oznaka)}</a>` : '<span class="chip trz">Cijelo tržište</span>';
+  return `<li>
+    <div class="kal-d"><b>${d}.</b><small>${MJ_KR[m - 1]} · ${dan}</small></div>
+    <div>
+      <div class="meta">${tko}<span>${kalKad(n)}</span>${e.okvirno ? '<span title="Datum je okviran i može se promijeniti">okvirni datum</span>' : ""}</div>
+      <div class="kal-opis">${esc(e.opis)}</div>
+      <div class="meta"><span>Izvor: ${esc(e.izvor)}</span></div>
+    </div>
+  </li>`;
+}).join("") : `<li><div></div><div class="muted">${prazno}</div></li>`;
+function renderKal() {
+  const list = kal.filter(e => kalDana(e.datum) >= 0 && (!e.oznaka || !hidden.has(e.oznaka)));
+  const kratko = list.filter(e => kalDana(e.datum) <= 30);
+  document.getElementById("kal").innerHTML = kalItems(kalAll ? list : kratko, "Nema poznatih događaja u sljedećih 30 dana.");
+  const more = document.getElementById("kal-more");
+  more.hidden = kalAll || list.length <= kratko.length;
+  more.textContent = `Prikaži sve do ${list.length ? fmtDate(list[list.length - 1].datum) : ""} (${list.length})`;
+}
+document.getElementById("kal-more").onclick = () => { kalAll = true; renderKal(); };
 document.getElementById("vis-btn").onclick = () => {
   const p = document.getElementById("vis-panel"), open = p.classList.toggle("open");
   document.getElementById("vis-btn").setAttribute("aria-expanded", open);
@@ -1023,6 +1069,10 @@ async function renderDetail(code) {
       <div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${invCards(s)}</div>
     </section>
     <section>
+      <div class="section-head"><div><h2>Nadolazeći događaji: ${esc(s.naziv)}</h2><div class="sub">Sljedeća 4 mjeseca. Događaji za cijelo tržište (kamate) su na početnoj stranici.</div></div></div>
+      <ul class="news">${kalItems(kal.filter(e => e.oznaka === code && kalDana(e.datum) >= 0), "Nema poznatih događaja u sljedeća 4 mjeseca.")}</ul>
+    </section>
+    <section>
       <div class="section-head"><div><h2>Vijesti: ${esc(s.naziv)}</h2><div class="sub">Zadnjih 36 sati, rangirano po važnosti za cijenu</div></div></div>
       <ul class="news">${newsItems(myNews)}</ul>
     </section>`;
@@ -1268,7 +1318,9 @@ window.addEventListener("hashchange", route);
 Promise.all([
   fetch("data/latest.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
   fetch("data/news.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([p, n]) => {
+  fetch("data/kalendar.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([p, n, k]) => {
+  if (k) { kal = k.dogadjaji || []; renderKal(); }
   if (n) {
     news = n.vijesti;
     const by = news[0]?.ocijenio;
