@@ -1,9 +1,14 @@
 """Prognoza cijena za 1, 3 i 6 mjeseci te 1 godinu (slabiji ishod, realna, bolji ishod), u eurima.
 
-Model je namjerno jednostavan i proziran:
-  * očekivani prinos = tržišni prinos prema beti + male korekcije iz pokazatelja koje već prikupljamo
-    (analitičari, fer vrijednost, momentum, vrijednost, kvaliteta, revizije prognoza, iznenađenje u
-    rezultatima, vijesti, stanje tržišta, RSI) − dividenda (cijena padne za iznos dividende);
+Model je namjerno jednostavan i proziran (inačica 2, od 9.12.2026.):
+  * očekivani (prosječni) prinos = dugoročni prinos dionica, isti za sve + korekcije iz pokazatelja s
+    najboljom povijesnom potvrdom (momentum, revizije prognoza analitičara, iznenađenje u rezultatima,
+    vrijednost, kvaliteta, otkup ili izdavanje dionica), uz malu težinu ciljne cijene analitičara te
+    vijesti, stanje tržišta i RSI − dividenda (cijena padne za iznos dividende);
+  * beta ne povećava očekivani prinos: rizičnije dionice povijesno nisu donosile veći prinos;
+  * realna prognoza je medijan (srednji ishod), a ne prosjek: kod dionice koja jako oscilira medijan je
+    niži od prosjeka za otprilike σ²/2 godišnje (nekoliko velikih dobitaka podiže prosjek, a većina
+    ishoda je ispod njega);
   * raspon = volatilnost iz povijesti cijena (log-normalna razdioba): slabiji i bolji ishod su 25. i
     75. percentil (1 od 4 ishoda je lošiji, odnosno bolji), pa bi stvarna cijena u otprilike polovici
     slučajeva trebala završiti između njih;
@@ -46,6 +51,8 @@ PREMIJA = 5.0  # % godišnje: dugoročna premija dionica iznad nerizične kamate
 # (bez dividendi), a DAX uključuje reinvestirane dividende
 INDEKS_DIVIDENDA = {"SP:SPX": 1.3, "AMEX:URTH": 1.8, "ZSE": 3.0, "XETR:DAX": 0.0}
 FX_ZADANO = 8.0  # % godišnje, ako povijesni tečajevi nisu dostupni
+INDEKS_VOL = 16.0  # % godišnje, približna volatilnost širokog indeksa (za medijan indeksa)
+MODEL = 2  # inačica modela, sprema se uz svaku prognozu
 
 
 def clamp(v, lo, hi):
@@ -142,29 +149,34 @@ def forecast(s, news, indeksi):
     # --- tečaj: za ulagača u eurima kolebanje tečaja je dodatni rizik ---
     sig_fx, rho = fx_risk(s["oznaka"], valuta)
 
-    # --- godišnji očekivani prinos: tržište prema beti ---
+    # --- godišnji očekivani (prosječni) prinos: isti za sve dionice ---
+    # Beta se ne koristi: povijesno rizičnije dionice nisu donosile veći prinos (ravna "linija tržišta").
     beta = s.get("beta")
-    beta_adj = clamp(0.67 * beta + 0.33, 0.3, 2.0) if beta is not None else 1.0
-    godisnje = [("Tržišni prinos (prema beti)", NERIZICNA + PREMIJA * beta_adj)]
+    godisnje = [("Dugoročni prinos dionica", NERIZICNA + PREMIJA)]
 
-    # --- korekcije (godišnje, %) ---
-    n_an = s.get("broj_analiticara") or 0
-    if n_an >= 3 and s.get("potencijal") is not None:
-        # ciljne cijene su u prosjeku preoptimistične, pa ih jako umanjujemo (+10 % je "neutralno")
-        godisnje.append(("Ciljna cijena analitičara", clamp(0.35 * (s["potencijal"] - 10), -10, 10)))
-    if s.get("do_fer_vrijednosti") is not None:
-        godisnje.append(("Fer vrijednost", clamp(0.10 * s["do_fer_vrijednosti"], -6, 6)))
+    # --- korekcije (godišnje, %): najveće težine imaju pokazatelji s najboljom povijesnom potvrdom ---
     if s.get("ocjena") is not None:
-        godisnje.append(("Momentum", 0.12 * (s["ocjena"] - 50)))
-    if s.get("ocjena_vrijednosti") is not None:
-        godisnje.append(("Ocjena vrijednosti", 0.06 * (s["ocjena_vrijednosti"] - 50)))
-    if s.get("ocjena_kvalitete") is not None:
-        godisnje.append(("Kvaliteta tvrtke", 0.04 * (s["ocjena_kvalitete"] - 50)))
+        godisnje.append(("Momentum", 0.12 * (s["ocjena"] - 50)))  # ±6
     gore, dolje = s.get("revizije_gore"), s.get("revizije_dolje")
     if gore is not None and dolje is not None and gore + dolje >= 3:
-        godisnje.append(("Revizije prognoza analitičara", 3 * (gore - dolje) / (gore + dolje)))
+        godisnje.append(("Revizije prognoza analitičara", 4 * (gore - dolje) / (gore + dolje)))  # ±4
     if s.get("eps_iznenadjenje") is not None:
-        godisnje.append(("Zadnji rezultati prema očekivanjima", 2 * clamp(s["eps_iznenadjenje"] / 10, -1, 1)))
+        godisnje.append(("Zadnji rezultati prema očekivanjima", 3 * clamp(s["eps_iznenadjenje"] / 10, -1, 1)))  # ±3
+    if s.get("ocjena_vrijednosti") is not None:
+        godisnje.append(("Ocjena vrijednosti", 0.08 * (s["ocjena_vrijednosti"] - 50)))  # ±4
+    if s.get("ocjena_kvalitete") is not None:
+        godisnje.append(("Kvaliteta tvrtke", 0.06 * (s["ocjena_kvalitete"] - 50)))  # ±3
+    razv = s.get("razvodnjavanje")
+    if razv is not None and abs(razv) < 50:
+        # tvrtke koje otkupljuju dionice povijesno prolaze bolje od onih koje izdaju nove
+        godisnje.append(("Otkup ili izdavanje dionica", clamp(-0.5 * razv, -3, 3)))
+    n_an = s.get("broj_analiticara") or 0
+    if n_an >= 3 and s.get("potencijal") is not None:
+        # ciljne cijene su u prosjeku preoptimistične i kasne za cijenom (nakon pada izgledaju kao velik
+        # potencijal), pa im dajemo malu težinu; +15 % je "neutralno"
+        godisnje.append(("Ciljna cijena analitičara", clamp(0.15 * (s["potencijal"] - 15), -4, 4)))
+    # Fer vrijednost se više ne koristi: kod velikih tvrtki njezin medijan je najčešće upravo ciljna
+    # cijena analitičara (dvostruko brojanje), a jeftinoću bolje mjeri ocjena vrijednosti.
     idx_key = BURZA_INDEKS.get(s.get("burza"))
     idx = indeksi.get(idx_key)
     stanje = 0.0
@@ -179,6 +191,7 @@ def forecast(s, news, indeksi):
         godisnje.append(("Isplata dividende (cijena padne za dividendu)", -s["div_prinos"]))
     # što bi model očekivao za sam indeks (godišnje, cjenovno): za usporedbu "bolje ili lošije od tržišta"
     idx_god = NERIZICNA + PREMIJA + stanje - INDEKS_DIVIDENDA.get(idx_key, 1.5)
+    idx_drag = INDEKS_VOL / 100
 
     # --- kratkoročne korekcije (u % za horizont, ne godišnje) ---
     sent, n_news = news_sentiment(news, s["oznaka"])
@@ -200,15 +213,20 @@ def forecast(s, news, indeksi):
         sig_lok = (w * sig_rec + (1 - w) * sig_hist) / 100
         sfx = sig_fx / 100
         sig = math.sqrt(max(sig_lok ** 2 + sfx ** 2 + 2 * rho * sig_lok * sfx, 1e-6))
-        m = math.log(1 + mu / 100)
         sd = sig * math.sqrt(t)
+        # medijan je niži od prosjeka: exp(-σ²t/2)
+        m = math.log(1 + mu / 100) - sd ** 2 / 2
+        # doprinos je izražen tako da zbroj svih doprinosa točno daje realnu prognozu
+        dopr.append(("Kolebanje cijene", (1 + mu / 100) * (math.exp(-sd ** 2 / 2) - 1) * 100))
+        idx_med = ((1 + idx_god * t / 100) * math.exp(-idx_drag ** 2 * t / 2) - 1) * 100
         pes, real, opt = c_eur * math.exp(m - Z * sd), c_eur * math.exp(m), c_eur * math.exp(m + Z * sd)
         out[h] = {
             "dana": dana, "naziv": naziv,
             "pes": pes, "realna": real, "opt": opt,
             "pes_pct": (pes / c_eur - 1) * 100, "realna_pct": (real / c_eur - 1) * 100, "opt_pct": (opt / c_eur - 1) * 100,
             "volatilnost": sig * 100, "volatilnost_lokalno": sig_lok * 100,
-            "indeks_ocekivano_pct": idx_god * t, "prema_indeksu_pct": mu - idx_god * t,
+            "indeks_ocekivano_pct": idx_med, "prema_indeksu_pct": (math.exp(m) - 1) * 100 - idx_med,
+            "prosjek_pct": mu,
             "doprinosi": [[n, round(v, 2)] for n, v in sorted(dopr, key=lambda x: -abs(x[1]))],
         }
     info = {"volatilnost_nedavna": sig_rec, "volatilnost_povijesna": sig_hist, "beta": beta,
@@ -313,7 +331,7 @@ def main():
             vec = [r[0] for r in con.execute(
                 "SELECT datum FROM prognoze WHERE oznaka=? AND horizont=? AND sluzbena=1 AND datum<>?",
                 (s["oznaka"], h, datum_s)) if date.fromisoformat(r[0]).isocalendar()[:2] == tjedan]
-            podaci = {"doprinosi": f["doprinosi"], "kvantil": KVANTIL, "valuta_izvorna": s.get("valuta"),
+            podaci = {"doprinosi": f["doprinosi"], "kvantil": KVANTIL, "model": MODEL, "valuta_izvorna": s.get("valuta"),
                       "cijena_izvorna": s["cijena"], "indeks": info["indeks"],
                       "indeks_ocekivano_pct": f["indeks_ocekivano_pct"], "prema_indeksu_pct": f["prema_indeksu_pct"]}
             con.execute("INSERT OR REPLACE INTO prognoze VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -337,7 +355,7 @@ def main():
         p = json.loads(pod or "{}")
         stv = a[2] if val == "EUR" else a[1]
         rec = {"datum": d, "oznaka": o, "horizont": h, "cilj_datum": cilj, "stvarni_datum": a[0], "cijena": c0,
-               "valuta": val, "pes": pes, "realna": real, "opt": opt, "stvarno": stv,
+               "valuta": val, "pes": pes, "realna": real, "opt": opt, "stvarno": stv, "model": p.get("model", 1),
                "u_rasponu": pes <= stv <= opt, "greska_pct": (real / stv - 1) * 100,
                "smjer_pogodjen": (real - c0) * (stv - c0) > 0 or abs(stv / c0 - 1) < 0.005}
         # interval score: širina raspona + kazna za promašaj (2/α puta udaljenost od granice), u % početne cijene
