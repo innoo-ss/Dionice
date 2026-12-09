@@ -892,10 +892,10 @@ def investor_filters(records, ref=None):
         p_ey = pct_in(gb_ey, ey, 1) if gb else None
         p_zbr = pct_in(gb_zbr, gb_zbroj(roc, ey), 1) if gb and roc is not None and ey is not None else None
         f["greenblatt"] = [
-            _uvjet("Povrat na uloženi kapital (ROIC)",
-                   "–" if roc is None else f"{_f(roc, 1, ' %')} · {bolji(p_roc)}", None, info=True),
-            _uvjet("Prinos zarade (100 / EV/EBITDA)",
-                   "–" if ey is None else f"{_f(ey, 1, ' %')} · {bolji(p_ey)}", None, info=True),
+            _uvjet("Povrat na kapital (ROIC)",
+                   "–" if roc is None else f"{_f(roc, 1, ' %')} · bolji od {p_roc:.0f} %", None, info=True),
+            _uvjet("Prinos zarade",
+                   "–" if ey is None else f"{_f(ey, 1, ' %')} · bolji od {p_ey:.0f} %", None, info=True),
             _uvjet("Zbroj obaju rangova u gornjoj trećini svjetskih tvrtki",
                    "–" if p_zbr is None else bolji(p_zbr), ok(p_zbr is not None and p_zbr >= 200 / 3, p_zbr)),
         ]
