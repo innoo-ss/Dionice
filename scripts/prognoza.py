@@ -53,6 +53,8 @@ INDEKS_DIVIDENDA = {"SP:SPX": 1.3, "AMEX:URTH": 1.8, "ZSE": 3.0, "XETR:DAX": 0.0
 FX_ZADANO = 8.0  # % godišnje, ako povijesni tečajevi nisu dostupni
 INDEKS_VOL = 16.0  # % godišnje, približna volatilnost širokog indeksa (za medijan indeksa)
 MODEL = 2  # inačica modela, sprema se uz svaku prognozu
+# Službene prognoze starijih inačica se ne provjeravaju (odluka od 9.12.2026.: vrijedi samo novi model).
+MODEL_PROVJERA_OD = 2
 
 
 def clamp(v, lo, hi):
@@ -268,6 +270,18 @@ def uskladi_raspon(con):
                     (real * math.exp(-Z * sd), real * math.exp(Z * sd), json.dumps(p, ensure_ascii=False), d, o, h))
 
 
+def zanemari_stari_model(con):
+    """Službene prognoze modela starijeg od MODEL_PROVJERA_OD postaju obične dnevne prognoze: ostaju u
+    bazi, ali se ne provjeravaju, ne broje u arhivi i ne određuju službenu prognozu tjedna."""
+    n = 0
+    for d, o, h, pod in con.execute("SELECT datum, oznaka, horizont, podaci FROM prognoze WHERE sluzbena=1").fetchall():
+        if json.loads(pod or "{}").get("model", 1) < MODEL_PROVJERA_OD:
+            con.execute("UPDATE prognoze SET sluzbena=0 WHERE datum=? AND oznaka=? AND horizont=?", (d, o, h))
+            n += 1
+    if n:
+        print(f"Zanemareno službenih prognoza starog modela: {n}")
+
+
 def actual_price(con, oznaka, cilj):
     """Stvarna cijena na ciljni datum: prvi zapis na taj dan ili do 7 dana poslije.
     Vraća (datum, cijena u izvornoj valuti, cijena u eurima)."""
@@ -317,6 +331,7 @@ def main():
     con = sqlite3.connect(DB_PATH)
     init_db(con)
     uskladi_raspon(con)
+    zanemari_stari_model(con)
     tjedan = datum.isocalendar()[:2]
     trenutne = []
     for s in latest["dionice"]:
