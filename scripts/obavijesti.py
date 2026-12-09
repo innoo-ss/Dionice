@@ -109,14 +109,15 @@ def esc(s):
 def tipicni_pomak(r, danas):
     """Uobičajeni dnevni pomak u % (standardna devijacija dnevnih prinosa), bez današnjeg dana.
 
-    Vlastita ili Yahoo povijest: zadnjih 40 dana, pomiješano s cijelom godinom kad je ima.
-    Bez dovoljno povijesti: mjesečna volatilnost s TradingViewa."""
+    Vlastita ili Yahoo povijest (barem 20 dnevnih promjena): zadnjih 40 dana, pomiješano s cijelom
+    godinom kad je ima. Inače mjesečna volatilnost s TradingViewa, a ako je ni nje nema (ili je
+    nevjerojatna, npr. kod tek uvrštenih dionica), i kraća vlastita povijest."""
     p = HIST_DIR / f"{r['oznaka']}.json"
     rows = []
     if p.exists():
         rows = [c for d, c, *_ in json.loads(p.read_text(encoding="utf-8")).get("podaci", []) if c and d < danas]
     lr = [math.log(rows[i] / rows[i - 1]) for i in range(1, len(rows))]
-    if len(lr) >= 10:
+    if len(lr) >= 20:
         s40 = statistics.pstdev(lr[-40:]) * 100
         if len(lr) >= 120:
             s1g = statistics.pstdev(lr[-252:]) * 100
@@ -125,6 +126,8 @@ def tipicni_pomak(r, danas):
     v = r.get("volatilnost_m")
     if v and 0.3 <= v <= 15:
         return v, "TradingView"
+    if len(lr) >= 5:
+        return statistics.pstdev(lr) * 100, "kratka povijest"
     return 2.5, "zadano"
 
 
