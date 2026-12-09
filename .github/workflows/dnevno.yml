@@ -2,7 +2,8 @@ name: Dnevno ažuriranje
 
 on:
   schedule:
-    # 21:37 UTC (22:37 po hrvatskom zimskom vremenu), pon-pet, nakon zatvaranja ZSE i XETRA, a uoči zatvaranja SAD burzi
+    # 21:37 UTC (22:37 po hrvatskom zimskom vremenu), pon-pet, nakon zatvaranja ZSE, XETRA i SAD burzi (SAD zatvara u 21:00 UTC zimi, 20:00 UTC ljeti)
+    # Ovo pokretanje šalje i Telegram obavijesti.
     - cron: "37 21 * * 1-5"
     # 06:17 UTC, uto-sub: konačne cijene SAD burzi od prethodnog dana i jutarnje vijesti
     - cron: "17 6 * * 2-6"
@@ -33,6 +34,15 @@ jobs:
         run: python scripts/fetch_news.py
       - name: Prognoza i provjera starih prognoza
         run: python scripts/prognoza.py
+      - name: Obavijesti na Telegram
+        # Šalje samo večernje zakazano pokretanje; ostala pokretanja samo ispišu pregled u zapisnik.
+        # Ako slanje ne uspije, podaci se svejedno spremaju.
+        continue-on-error: true
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          OBAVIJESTI_RAZINE: ${{ secrets.OBAVIJESTI_RAZINE }}
+        run: python scripts/obavijesti.py ${{ github.event.schedule == '37 21 * * 1-5' && '--salji' || '' }}
       - name: Spremi promjene
         run: |
           git config user.name "dionice-agent"

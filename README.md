@@ -5,8 +5,10 @@ Svaki radni dan automatski prikuplja cijene i pokazatelje praćenih dionica (Zag
 - **Web stranica:** https://innoo-ss.github.io/Dionice/
 - **Popis dionica:** `config.json` (dodaj/ukloni dionicu i pojmove za vijesti)
 - **Baza:** `data/dionice.db` (SQLite, tablice `cijene` i `vijesti`, cijela povijest)
-- **Skripte:** `scripts/fetch_prices.py` (cijene), `scripts/fetch_news.py` (vijesti)
+- **Skripte:** `scripts/fetch_prices.py` (cijene), `scripts/fetch_news.py` (vijesti), `scripts/prognoza.py` (prognoze), `scripts/obavijesti.py` (Telegram obavijesti)
 - **Raspored:** `.github/workflows/dnevno.yml` (pon–pet navečer + jutarnje dopunjavanje); ručno pokretanje: Actions → Dnevno ažuriranje → Run workflow
+
+**Obavijesti na Telegram** (`scripts/obavijesti.py`, pravila u `config.json` pod `obavijesti`): nakon večernjeg ažuriranja stiže jedna poruka, samo kad se dogodi nešto značajno (neuobičajen dnevni ili tjedni pomak u odnosu na uobičajeno kretanje dionice, probijanje 200-dnevnog prosjeka, novi 52-tjedni maksimum ili minimum, skok volumena, važna vijest). Potrebne tajne: `TELEGRAM_TOKEN` i `TELEGRAM_CHAT_ID`; po želji `OBAVIJESTI_RAZINE` (osobne razine cijena u eurima, npr. `ZABA ispod 20`, jedna po retku). Proba: Actions → Proba obavijesti → Run workflow.
 
 Za rangiranje vijesti pomoću Claudea dodaj tajnu `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Bez nje se vijesti rangiraju po ključnim riječima.
 

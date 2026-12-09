@@ -199,5 +199,24 @@
     "max_starost_sati": 36,
     "max_po_upitu": 15,
     "claude_model": "claude-opus-5-5"
+  },
+  "obavijesti": {
+    "_opis": "Telegram obavijesti nakon večernjeg ažuriranja. Uobičajeni pomak = standardna devijacija dnevnih promjena dionice (zadnjih 40 dana, pomiješano s godinom). Prag = sigma puta uobičajeni pomak, ali najmanje 'min' i uvijek od 'max' posto. Pauze su u kalendarskim danima. ZSE pravila vrijede samo uz promet od barem zse_min_promet eura.",
+    "stranica": "https://innoo-ss.github.io/Dionice/",
+    "dnevni_sigma": 3.0,
+    "dnevni_min": 3.0,
+    "dnevni_max": 10.0,
+    "tjedni_sigma": 2.5,
+    "tjedni_min": 6.0,
+    "tjedni_max": 20.0,
+    "tjedni_pauza_dana": 7,
+    "trend_pojas": 2.0,
+    "trend_pauza_dana": 28,
+    "ekstrem_pauza_dana": 28,
+    "volumen_puta": 3.0,
+    "zse_min_promet": 5000,
+    "vijesti": true,
+    "vijesti_max": 5,
+    "vijesti_sati": 30
   }
 }

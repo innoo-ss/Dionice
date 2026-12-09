@@ -1,0 +1,26 @@
+name: Proba obavijesti
+
+# Ručno pokretanje: Actions → Proba obavijesti → Run workflow.
+# Bez tajne TELEGRAM_CHAT_ID bot ti pošalje tvoj chat ID; s njom stiže probna poruka s današnjim stanjem.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Probna poruka
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          OBAVIJESTI_RAZINE: ${{ secrets.OBAVIJESTI_RAZINE }}
+        run: python scripts/obavijesti.py --proba
