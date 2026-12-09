@@ -439,7 +439,7 @@ const TIPS = {
   "Bruto marža": "Koliko posto prihoda ostaje nakon izravnih troškova proizvodnje.",
   "ROA": "Povrat na imovinu: dobit kao postotak ukupne imovine. Kod banaka iznad 1 % je dobro.",
   "Rast dobiti": "Rast dobiti po dionici u zadnjih 12 mjeseci u odnosu na godinu prije.",
-  "Investitori": "Zadovoljava li dionica pojednostavljene kriterije poznatih investitora. Zeleno = prolazi. G Graham, B Buffett, L Lynch, Gr Greenblatt, O O'Neil, T Templeton.",
+  "Investitori": "Zadovoljava li dionica pojednostavljene kriterije poznatih investitora. Zeleno = prolazi. B Buffett (kvaliteta), G Greenblatt (kvaliteta i cijena), O O'Neil (trend i rast dobiti).",
   "PEG": "P/E podijeljen s rastom dobiti (Peter Lynch). Ispod 1 = rast je jeftino plaćen.",
   "Vrijednost": "Ocjena 0–100: vrednovanje, rast, profitabilnost i zaduženost u usporedbi s tvrtkama iste industrije u svijetu, uz prognoze analitičara.",
   "Rang (momentum)": "Mjesto na rang-listi prema ocjeni momenta.",
@@ -533,20 +533,17 @@ function range52(s) {
   return `<span data-tip="${esc(tip)}" style="white-space:nowrap"><span class="muted">${f(lo)}</span><span class="range"><b style="left:${P(lo)}%;right:${100 - P(hi)}%"></b>${tgt != null ? `<u style="left:${P(tgt)}%"></u>` : ""}<i style="left:${P(c)}%"></i></span><span class="muted">${f(hi)} €</span></span>`;
 }
 const INV = [
-  ["graham", "G", "Benjamin Graham", "Duboka vrijednost: jeftino po zaradi i imovini, uz dividendu."],
   ["buffett", "B", "Warren Buffett", "Izvrsna tvrtka: visok povrat na kapital, visoke marže, malo duga, stvara novac."],
-  ["lynch", "L", "Peter Lynch", "Rast po razumnoj cijeni: PEG ispod 1 i umjereno zaduženje."],
-  ["greenblatt", "Gr", "Joel Greenblatt", "Čarobna formula: među najboljima i po povratu na kapital i po jeftinoći."],
+  ["greenblatt", "G", "Joel Greenblatt", "Čarobna formula: dobra tvrtka po povoljnoj cijeni, po zbroju rangova povrata na kapital i jeftinoće."],
   ["oneil", "O", "William O'Neil", "Momentum i rast: cijena u uzlaznom trendu blizu vrha, dobit snažno raste."],
-  ["templeton", "T", "John Templeton", "Kupuj u pesimizmu: kvalitetna i jeftina tvrtka koja je jako pala."],
 ];
 const rankNum = s => ({ ocjena: s.rang, ocjena_vrijednosti: s.rang_vrijednosti, ocjena_kvalitete: s.rang_kvalitete, broj_filtara: s.rang_filtara })[rankBy];
 function invBadges(s) {
   if (!s.filtri) return "–";
   return `<span class="inv">${INV.map(([k, l, n]) => {
     const f = s.filtri[k], st = f.prolazi === true ? "da" : f.prolazi === null ? "nn" : "";
-    const ok = f.uvjeti.filter(u => u.ok).length;
-    const t = f.napomena ? `${n}: ${f.napomena}` : `${n}: ${f.prolazi ? "PROLAZI" : f.prolazi === null ? "nedovoljno podataka" : "ne prolazi"} (${ok}/${f.uvjeti.length} uvjeta)`;
+    const uv = f.uvjeti.filter(u => !u.info), ok = uv.filter(u => u.ok).length;
+    const t = f.napomena ? `${n}: ${f.napomena}` : `${n}: ${f.prolazi ? "PROLAZI" : f.prolazi === null ? "nedovoljno podataka" : "ne prolazi"} (${ok}/${uv.length} ${uv.length === 1 ? "uvjet" : "uvjeta"})`;
     return `<b class="${st}" data-tip="${esc(t)}">${l}</b>`;
   }).join("")}</span>`;
 }
@@ -558,7 +555,7 @@ function invCards(s) {
     return `<div class="inv-card ${f.prolazi ? "da" : ""}">
       <div style="display:flex;justify-content:space-between;gap:8px"><b>${n}</b>${st}</div>
       <div class="phil">${phil}${f.napomena ? `<br><i>${esc(f.napomena)}</i>` : ""}</div>
-      ${f.uvjeti.map(u => `<div class="u"><span style="color:${u.ok === true ? "var(--good)" : u.ok === false ? "var(--bad)" : "var(--text-2)"}">${u.ok === true ? "✓" : u.ok === false ? "✗" : "?"}</span><span>${esc(u.opis)}</span><span class="muted">${esc(u.vrijednost)}</span></div>`).join("")}
+      ${f.uvjeti.map(u => `<div class="u"><span style="color:${u.info ? "var(--text-2)" : u.ok === true ? "var(--good)" : u.ok === false ? "var(--bad)" : "var(--text-2)"}">${u.info ? "·" : u.ok === true ? "✓" : u.ok === false ? "✗" : "?"}</span><span>${esc(u.opis)}</span><span class="muted">${esc(u.vrijednost)}</span></div>`).join("")}
     </div>`;
   }).join("");
 }
@@ -1110,14 +1107,6 @@ async function renderDetail(code) {
 
 /* ---------- stranica Investitori ---------- */
 const INV_INFO = {
-  graham: {
-    tko: "1894–1976 · otac vrijednosnog ulaganja, Buffettov učitelj · knjige „Inteligentni investitor” i „Security Analysis”",
-    ideja: "Dionica je dio stvarne tvrtke, a tržište je raspoloženi „gospodin Tržište” koji ponekad nudi tvrtke daleko ispod njihove vrijednosti. Kupuj samo uz veliku „marginu sigurnosti”: kad je cijena toliko niska da i uz pogrešku u procjeni ne gubiš mnogo.",
-    gleda: ["Nizak P/E (cijena prema dobiti)", "Nizak P/B (cijena prema knjigovodstvenoj vrijednosti)", "Stabilna dobit kroz više godina i neprekinuta dividenda", "Jaka bilanca: malo duga, tekuća imovina veća od obveza"],
-    kriteriji: ["P/E veći od 0 i manji od 15", "P/E × P/B najviše 22,5 (tzv. Grahamov broj)", "Tvrtka isplaćuje dividendu"],
-    oprez: "Najbolje radi za zrele, stabilne tvrtke. Brzorastuće tehnološke tvrtke gotovo nikad ne prolaze, a jeftina dionica ponekad je jeftina s razlogom (tzv. „zamka vrijednosti”).",
-    citat: "Na kratki rok tržište je glasački stroj, a na dugi rok vaga.",
-  },
   buffett: {
     tko: "rođen 1930. · Berkshire Hathaway · najpoznatiji investitor na svijetu",
     ideja: "Bolje je kupiti izvrsnu tvrtku po razumnoj cijeni nego osrednju tvrtku po izvrsnoj cijeni. Traži tvrtke s trajnom konkurentskom prednošću („opkopom”) koje godinama zarađuju visok povrat na uloženi kapital, i drži ih dugo.",
@@ -1126,20 +1115,12 @@ const INV_INFO = {
     oprez: "Filtar mjeri samo kvalitetu, ne i cijenu. Tvrtka može proći, a dionica i dalje biti preskupa. Za cijenu gledaj ocjenu vrijednosti i P/E.",
     citat: "Pravilo br. 1: nikad ne gubi novac. Pravilo br. 2: nikad ne zaboravi pravilo br. 1.",
   },
-  lynch: {
-    tko: "rođen 1944. · vodio Fidelity Magellan fond 1977–1990 uz prosječno oko 29 % godišnje · knjiga „One Up on Wall Street”",
-    ideja: "Ulaži u ono što poznaješ i razumiješ. Traži tvrtke koje brzo rastu, ali za taj rast nisi preplatio: P/E ne bi smio biti veći od stope rasta dobiti.",
-    gleda: ["PEG = P/E podijeljen s godišnjim rastom dobiti u %", "Umjereni dug", "Priču koju možeš objasniti u dvije rečenice"],
-    kriteriji: ["PEG veći od 0 i manji od 1", "Dug / kapital ispod 1", "Rast za PEG je prosjek prošlog i očekivanog rasta EPS-a, ograničen na najviše 50 %"],
-    oprez: "Ovisi o procjeni rasta. Ako rast dobiti naglo uspori, nizak PEG brzo postane visok. Kod cikličkih tvrtki rast je često privremen.",
-    citat: "Iza svake dionice stoji tvrtka. Otkrij što ona radi.",
-  },
   greenblatt: {
     tko: "rođen 1957. · Gotham Capital · knjiga „The Little Book That Beats the Market”",
     ideja: "„Čarobna formula”: kupuj dobre tvrtke (visok povrat na kapital) kad su jeftine (visok prinos zarade). Rangiraj sve dionice po oba mjerila i kupuj one koje su visoko na obje liste.",
-    gleda: ["Povrat na uloženi kapital (ROIC)", "Prinos zarade = EBIT / vrijednost poduzeća, tj. obrnuto od EV/EBITDA"],
-    kriteriji: ["U gornjoj trećini praćenih dionica po povratu na uloženi kapital", "U gornjoj trećini praćenih dionica po prinosu zarade (100 / EV/EBITDA)"],
-    oprez: "Original se primjenjuje na tisuće dionica i drži košaricu od 20–30 dionica godinu dana. Mi uspoređujemo samo dionice koje pratimo, pa je to tek gruba provjera. Banke i osiguravatelji se ne mogu dobro mjeriti ovom formulom.",
+    gleda: ["Povrat na uloženi kapital (ROIC): koliko je tvrtka dobra", "Prinos zarade = EBIT / vrijednost poduzeća s dugom: koliko je jeftina", "Rangira sve tvrtke po oba mjerila i zbraja rangove"],
+    kriteriji: ["Tvrtka se rangira među svjetskim tvrtkama vrijednim više od 1 mlrd. USD (bez financijskih) po povratu na kapital i po prinosu zarade", "Zbroj obaju rangova mora biti u gornjoj trećini, pa prolazi i tvrtka izvrsna po jednom mjerilu, a solidna po drugom", "Prinos zarade računamo kao 100 / EV/EBITDA, jer EBIT nije dostupan za sve tvrtke"],
+    oprez: "Original se primjenjuje na tisuće dionica i drži košaricu od 20–30 dionica godinu dana, pa za pojedinačnu dionicu služi tek kao gruba provjera. Brzorastuće tvrtke rijetko prolaze jer su skupe. Banke i osiguravatelji se ne mogu dobro mjeriti ovom formulom.",
     citat: "Kupuj dobre tvrtke po povoljnim cijenama. To je sve.",
   },
   oneil: {
@@ -1150,21 +1131,13 @@ const INV_INFO = {
     oprez: "Ovo je strategija trgovca: traži disciplinu i brzu prodaju kad se trend okrene. Kod pada cijelog tržišta gotovo ništa ne prolazi.",
     citat: "Kupuj dionice koje rastu, a ne one koje padaju jer izgledaju jeftino.",
   },
-  templeton: {
-    tko: "1912–2008 · Templeton Growth Fund · pionir globalnog ulaganja",
-    ideja: "Kupuj u trenutku „najvećeg pesimizma”, kada svi prodaju. Traži kvalitetne tvrtke koje su pale zbog straha, a ne zbog trajno pokvarenog posla.",
-    gleda: ["Velik pad cijene od vrha", "Kvalitetu tvrtke koja će preživjeti krizu", "Nisku cijenu prema dobiti", "Prilike po cijelom svijetu, ne samo doma"],
-    kriteriji: ["Cijena barem 30 % ispod 52-tjednog vrha", "Ocjena kvalitete 60 ili više", "P/E manji od 20"],
-    oprez: "Pad može trajati dulje nego što očekuješ („ne hvataj nož koji pada”). Kupnja u pesimizmu traži strpljenje i ulaganje u više navrata.",
-    citat: "Bikovska tržišta rađaju se u pesimizmu, rastu u skepticizmu, sazrijevaju u optimizmu i umiru u euforiji.",
-  },
 };
 function renderInvestors() {
   const v = document.getElementById("view-detail");
   v.innerHTML = `<section>
     <a class="btn" href="#">← Natrag na dionice</a>
     <h2 style="margin-top:14px">Investitori i njihovi kriteriji</h2>
-    <div class="sub">Šest poznatih investitora, svaki s drugačijim pristupom. U tablici dionica stupac <b>Investitori</b> pokazuje oznaku svakog od njih: zelena znači da dionica prolazi sve uvjete, siva da ne prolazi, a isprekidana da nema dovoljno podataka. Uvjeti su pojednostavljeni i služe kao brza provjera, a ne kao preporuka za kupnju.</div>
+    <div class="sub">Tri poznata investitora, svaki za jedan kriterij s dobrom povijesnom potvrdom: Buffett za kvalitetu tvrtke, Greenblatt za kvalitetu po povoljnoj cijeni, a O'Neil za trend cijene i rast dobiti. U tablici dionica stupac <b>Investitori</b> pokazuje oznaku svakog od njih: zelena znači da dionica prolazi sve uvjete, siva da ne prolazi, a isprekidana da nema dovoljno podataka. Uvjeti su pojednostavljeni i služe kao brza provjera, a ne kao preporuka za kupnju.</div>
     ${INV.map(([k, l, n, phil]) => {
       const i = INV_INFO[k], prolaze = stocks.filter(s => s.filtri && s.filtri[k]?.prolazi);
       return `<div class="inv-full" id="inv-${k}">
@@ -1173,7 +1146,7 @@ function renderInvestors() {
         <div><b>${phil}</b> ${i.ideja}</div>
         <div class="cols">
           <div><h4>Što gleda</h4><ul>${i.gleda.map(x => `<li>${x}</li>`).join("")}</ul></div>
-          <div><h4>Naš filtar (svi uvjeti moraju vrijediti)</h4><ul>${i.kriteriji.map(x => `<li>${x}</li>`).join("")}</ul></div>
+          <div><h4>Naš filtar</h4><ul>${i.kriteriji.map(x => `<li>${x}</li>`).join("")}</ul></div>
           <div><h4>Na što paziti</h4><div style="font-size:13.5px;line-height:1.55">${i.oprez}</div></div>
         </div>
         <blockquote>„${i.citat.replace(/^„|”$/g, "")}”</blockquote>
@@ -1183,9 +1156,9 @@ function renderInvestors() {
     <div class="inv-full">
       <h3>Pojmovi</h3>
       <div class="cols">
-        <div><ul><li><b>P/E</b>: cijena dionice podijeljena s dobiti po dionici. Koliko godina dobiti plaćaš.</li><li><b>P/B</b>: cijena prema knjigovodstvenoj vrijednosti (imovina minus dugovi).</li><li><b>PEG</b>: P/E podijeljen s rastom dobiti. Ispod 1 znači jeftino plaćen rast.</li></ul></div>
-        <div><ul><li><b>ROE</b>: dobit kao % vlastitog kapitala dioničara.</li><li><b>ROIC</b>: dobit kao % ukupno uloženog kapitala (vlastitog i posuđenog).</li><li><b>Slobodni novčani tok</b>: novac koji ostane nakon ulaganja u poslovanje.</li></ul></div>
-        <div><ul><li><b>Dug / kapital</b>: koliko duga tvrtka ima na svaki euro vlastitog kapitala.</li><li><b>EV/EBITDA</b>: vrijednost tvrtke s dugom prema operativnoj zaradi.</li><li><b>52-tjedni vrh</b>: najviša cijena u zadnjih godinu dana.</li></ul></div>
+        <div><ul><li><b>ROE</b>: dobit kao % vlastitog kapitala dioničara.</li><li><b>Dug / kapital</b>: koliko duga tvrtka ima na svaki euro vlastitog kapitala.</li><li><b>Slobodni novčani tok</b>: novac koji ostane nakon ulaganja u poslovanje.</li></ul></div>
+        <div><ul><li><b>ROIC</b>: dobit kao % ukupno uloženog kapitala (vlastitog i posuđenog).</li><li><b>EV/EBITDA</b>: vrijednost tvrtke s dugom prema operativnoj zaradi.</li><li><b>Prinos zarade</b>: obrnuto od EV/EBITDA. Viši znači jeftinije.</li></ul></div>
+        <div><ul><li><b>Prosjek 200 dana</b>: prosječna cijena zadnjih 200 trgovinskih dana, mjera dugoročnog trenda.</li><li><b>Rast dobiti</b>: promjena dobiti po dionici (EPS) u odnosu na godinu prije.</li><li><b>52-tjedni vrh</b>: najviša cijena u zadnjih godinu dana.</li></ul></div>
       </div>
     </div>
   </section>`;

@@ -838,8 +838,12 @@ def value_inputs(r, tec):
         r["potencijal_eff_napomena"] = "premalo analitičara" if n else None
 
 
-def _uvjet(opis, vrijednost, ok):
-    return {"opis": opis, "vrijednost": vrijednost, "ok": ok}
+def _uvjet(opis, vrijednost, ok, info=False):
+    """info=True: redak samo objašnjava (npr. sastavnice ranga) i ne odlučuje prolazi li dionica."""
+    u = {"opis": opis, "vrijednost": vrijednost, "ok": ok}
+    if info:
+        u["info"] = True
+    return u
 
 
 def _f(v, d=1, suf=""):
@@ -847,29 +851,32 @@ def _f(v, d=1, suf=""):
 
 
 def investor_filters(records, ref=None):
-    """Pojednostavljeni kriteriji poznatih investitora. ok: True/False, None = nema podataka."""
+    """Pojednostavljeni kriteriji poznatih investitora. ok: True/False, None = nema podataka.
+
+    Tri filtra, po jedan za kriterij s najboljom povijesnom potvrdom:
+    Buffett (kvaliteta), Greenblatt (kvaliteta i cijena), O'Neil (trend i rast dobiti)."""
     ref = _ref(ref, records)
 
-    # Greenblatt: gornja trećina referentne skupine po povratu na kapital i po prinosu zarade (1 / EV/EBITDA)
-    def top_third(key):
-        vals = [x[key] for x in ref["svijet"] if x.get(key) is not None and x.get("sektor") != "Finance"]
-        return sorted(vals)[int(len(vals) * 2 / 3)] if vals else None
-    prag_roc, prag_ey = top_third("roic_eff"), top_third("prinos_zarade")
+    # Greenblatt, kao u originalu: zbroj rangova po povratu na kapital i po prinosu zarade,
+    # prolazi gornja trećina svjetskih tvrtki (bez financijskih) po tom zbroju.
+    gb = [x for x in ref["svijet"] if x.get("sektor") != "Finance"
+          and x.get("roic_eff") is not None and x.get("prinos_zarade") is not None]
+    gb_roc = sorted(x["roic_eff"] for x in gb)
+    gb_ey = sorted(x["prinos_zarade"] for x in gb)
+
+    def gb_zbroj(roc, ey):
+        return pct_in(gb_roc, roc, 1) + pct_in(gb_ey, ey, 1)
+    gb_zbr = sorted(gb_zbroj(x["roic_eff"], x["prinos_zarade"]) for x in gb) if gb else []
+
+    def bolji(p):
+        return None if p is None else f"bolji od {p:.0f} % tvrtki"
 
     for r in records:
-        pe, pb, de = r.get("pe"), r.get("pb"), r.get("dug_kapital")
-        eps_neg = (r.get("eps") or 0) < 0
-        pe_ok = None if pe is None and not eps_neg else (pe is not None and 0 < pe)
-        c, f = r.get("cijena"), {}
+        de, c, f = r.get("dug_kapital"), r.get("cijena"), {}
 
         def ok(cond, *vals):
             return None if any(v is None for v in vals) else bool(cond)
 
-        f["graham"] = [
-            _uvjet("P/E pozitivan i ispod 15", _f(pe), False if eps_neg else ok(pe is not None and 0 < pe < 15, pe)),
-            _uvjet("P/E × P/B ispod 22,5", _f(pe * pb if pe and pb else None), False if eps_neg else ok(pe and pb and 0 < pe * pb <= 22.5, pe, pb)),
-            _uvjet("Isplaćuje dividendu", _f(r.get("div_prinos"), 2, " %"), ok((r.get("div_prinos") or 0) > 0, r.get("div_prinos"))),
-        ]
         banka = r.get("banka")
         f["buffett"] = [
             _uvjet("ROE iznad 15 %", _f(r.get("roe"), 1, " %"), ok((r.get("roe") or 0) > 15, r.get("roe"))),
@@ -879,16 +886,20 @@ def investor_filters(records, ref=None):
         ]
         if not banka:
             f["buffett"].append(_uvjet("Pozitivan slobodni novčani tok", _f(r.get("fcf_marza"), 1, " %"), ok((r.get("fcf_marza") or 0) > 0, r.get("fcf_marza"))))
-        peg = r.get("peg")
-        f["lynch"] = [
-            _uvjet("PEG između 0 i 1", _f(peg, 2), False if eps_neg else ok(peg is not None and 0 < peg < 1, peg)),
-        ]
-        if not banka:
-            f["lynch"].append(_uvjet("Dug / kapital ispod 1", _f(de, 2), ok(de is not None and de < 1, de)))
+
+        roc, ey = r.get("roic_eff"), r.get("prinos_zarade")
+        p_roc = pct_in(gb_roc, roc, 1) if gb else None
+        p_ey = pct_in(gb_ey, ey, 1) if gb else None
+        p_zbr = pct_in(gb_zbr, gb_zbroj(roc, ey), 1) if gb and roc is not None and ey is not None else None
         f["greenblatt"] = [
-            _uvjet("Gornja trećina svjetskih tvrtki po povratu na kapital", _f(r.get("roic_eff"), 1, " %"), ok(r.get("roic_eff") is not None and prag_roc is not None and r["roic_eff"] >= prag_roc, r.get("roic_eff"))),
-            _uvjet("Gornja trećina svjetskih tvrtki po prinosu zarade", _f(r.get("prinos_zarade"), 1, " %"), ok(r.get("prinos_zarade") is not None and prag_ey is not None and r["prinos_zarade"] >= prag_ey, r.get("prinos_zarade"))),
+            _uvjet("Povrat na uloženi kapital (ROIC)",
+                   "–" if roc is None else f"{_f(roc, 1, ' %')} · {bolji(p_roc)}", None, info=True),
+            _uvjet("Prinos zarade (100 / EV/EBITDA)",
+                   "–" if ey is None else f"{_f(ey, 1, ' %')} · {bolji(p_ey)}", None, info=True),
+            _uvjet("Zbroj obaju rangova u gornjoj trećini svjetskih tvrtki",
+                   "–" if p_zbr is None else bolji(p_zbr), ok(p_zbr is not None and p_zbr >= 200 / 3, p_zbr)),
         ]
+
         mx = r.get("max_52t")
         od_vrha = (c / mx - 1) * 100 if c and mx else None
         r["od_vrha_52t"] = od_vrha
@@ -897,15 +908,9 @@ def investor_filters(records, ref=None):
             _uvjet("Rast dobiti iznad 25 %", _f(r.get("rast_eps"), 1, " %"), ok((r.get("rast_eps") or 0) > 25, r.get("rast_eps"))),
             _uvjet("Najviše 15 % ispod godišnjeg vrha", _f(od_vrha, 1, " %"), ok(od_vrha is not None and od_vrha >= -15, od_vrha)),
         ]
-        kv = r.get("ocjena_kvalitete")
-        f["templeton"] = [
-            _uvjet("Barem 30 % ispod godišnjeg vrha", _f(od_vrha, 1, " %"), ok(od_vrha is not None and od_vrha <= -30, od_vrha)),
-            _uvjet("Kvalitetna tvrtka (kvaliteta 60+)", _f(kv, 0), ok(kv is not None and kv >= 60, kv)),
-            _uvjet("Jeftina (P/E ispod 20)", _f(pe), False if eps_neg else ok(pe is not None and 0 < pe < 20, pe)),
-        ]
         out = {}
         for k, uvjeti in f.items():
-            vals = [u["ok"] for u in uvjeti]
+            vals = [u["ok"] for u in uvjeti if not u.get("info")]
             out[k] = {"uvjeti": uvjeti,
                       "prolazi": False if False in vals else (None if None in vals else True)}
         if r.get("sektor") == "Finance":
