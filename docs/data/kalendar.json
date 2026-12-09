@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-09T11:45+00:00",
+ "azurirano": "2026-12-09T11:54+00:00",
  "danas": "2026-12-09",
  "dogadjaji": [
   {
@@ -43,16 +43,6 @@
    "id": "61f33166df57"
   },
   {
-   "datum": "2027-01-03",
-   "oznaka": null,
-   "naziv": null,
-   "vrsta": "provjera",
-   "opis": "Prva provjera naših prognoza za 1 mjesec (rezultat na kartici Prognoza nakon prvog sljedećeg ažuriranja)",
-   "izvor": "ova stranica",
-   "okvirno": false,
-   "id": "e957bdd78c3f"
-  },
-  {
    "datum": "2027-01-05",
    "oznaka": "ANT",
    "naziv": "Anthropic",
@@ -61,6 +51,16 @@
    "izvor": "Nenad Bakić, tjedni AI newsletter",
    "okvirno": false,
    "id": "03bb9ef6963d"
+  },
+  {
+   "datum": "2027-01-07",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "provjera",
+   "opis": "Prva provjera naših prognoza za 1 mjesec (rezultat na kartici Prognoza nakon prvog sljedećeg ažuriranja)",
+   "izvor": "ova stranica",
+   "okvirno": false,
+   "id": "2abcc3592603"
   },
   {
    "datum": "2027-01-19",
@@ -193,14 +193,14 @@
    "id": "dc64bfa695e8"
   },
   {
-   "datum": "2027-03-05",
+   "datum": "2027-03-09",
    "oznaka": null,
    "naziv": null,
    "vrsta": "provjera",
    "opis": "Prva provjera naših prognoza za 3 mjeseca (rezultat na kartici Prognoza nakon prvog sljedećeg ažuriranja)",
    "izvor": "ova stranica",
    "okvirno": false,
-   "id": "fe11eb71d9e0"
+   "id": "a46e76e4bdb5"
   },
   {
    "datum": "2027-03-17",
