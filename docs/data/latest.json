@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-09T09:43+00:00",
+ "azurirano": "2026-12-09T10:00+00:00",
  "dionice": [
   {
    "cijena": 325.79,
@@ -31,7 +31,7 @@
    "ps": 2.7723890816369208,
    "ev_ebitda": 10.215334935216653,
    "eps_razrijedjeni": 14.3419,
-   "eps_prognoza": 14.330123,
+   "eps_prognoza": 14.31424,
    "prihodi": 23923000000,
    "prihodi_prognoza": 24334400429,
    "rast_prihoda": 27.698302551510622,
@@ -86,14 +86,14 @@
    "trzisna_kap_eur": 61338367831.4586,
    "promet_eur": 720520450.1355338,
    "pe_eff": 22.71595813664856,
-   "eps_prognoza_lokalno": 14.330123,
-   "fwd_pe": 22.734626911436838,
-   "fwd_pe_eff": 22.734626911436838,
+   "eps_prognoza_lokalno": 14.31424,
+   "fwd_pe": 22.759853125279445,
+   "fwd_pe_eff": 22.759853125279445,
    "pb_eff": 8.74261363331419,
    "ev_ebitda_eff": 10.215334935216653,
    "rast_prihoda_prognoza": 1.7196857793754905,
-   "rast_eps_prognoza": -0.08211603762402729,
-   "rast_za_peg": -10.149923580690702,
+   "rast_eps_prognoza": -0.1928614758156235,
+   "rast_za_peg": -10.2052962997865,
    "peg": null,
    "roic_eff": 9.6255835371082,
    "p_fcf_eff": 17.7993005017164,
@@ -339,27 +339,27 @@
    "max_pad_1g": -24.26661277828298
   },
   {
-   "cijena": 1204,
+   "cijena": 1200,
    "valuta": "EUR",
-   "promjena_1d": 0.33333333333333337,
-   "volumen": 19,
-   "prosj_volumen_30d": 1466.1,
+   "promjena_1d": 0,
+   "volumen": 34,
+   "prosj_volumen_30d": 1466.6,
    "trzisna_kap": 3059185686.3336716,
-   "pe": 16.04757760216669,
-   "pb": 4.868998070194452,
+   "pe": 15.99426339086381,
+   "pb": 4.852821996871548,
    "eps": 78.36388843444588,
    "div_prinos": 0.336134453781513,
-   "perf_1t": 4.332755632582322,
-   "perf_1m": 8.468468468468469,
-   "perf_3m": 17.120622568093385,
-   "perf_6m": 17.80821917808219,
-   "perf_ytd": 70.53824362606233,
-   "perf_1g": 75.51020408163265,
+   "perf_1t": 3.9861351819757367,
+   "perf_1m": 8.108108108108109,
+   "perf_3m": 16.731517509727627,
+   "perf_6m": 17.416829745596868,
+   "perf_ytd": 69.97167138810198,
+   "perf_1g": 74.92711370262391,
    "max_52t": 1230,
    "min_52t": 686,
-   "sma50": 1153.8,
-   "sma200": 985.365,
-   "rsi": 63.35013807733105,
+   "sma50": 1153.72,
+   "sma200": 985.345,
+   "rsi": 62.55186253209569,
    "volatilnost_m": 2.4264154861978064,
    "beta": null,
    "tehnicka_preporuka": 0.49090909090909096,
@@ -379,20 +379,20 @@
    "dug_kapital": 0.100001378360775,
    "tekuca_likvidnost": 2.05072687162966,
    "ciljna_cijena": 1379.966667,
-   "potencijal": 14.615171677740847,
+   "potencijal": 14.997222249999997,
    "preporuka_analiticara": 1.5,
    "broj_analiticara": 3,
    "bruto_marza": 23.2992211084278,
    "roa": 11.5349549879407,
    "roic": 26.3905273622107,
-   "div_zadnja_iznos": 4.05,
+   "div_zadnja_iznos": 4.03,
    "div_zadnja_datum": "2026-06-25",
    "div_zadnja_isplata": 1783684740,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 4.180352012051726,
+   "div_po_dionici_god": 4.1664637993871025,
    "industrija": "Electrical Products",
-   "perf_3g": 547.3118279569892,
-   "perf_5g": 1034.627910211238,
+   "perf_3g": 545.1612903225806,
+   "perf_5g": 1030.858382270337,
    "piotroski": 7,
    "piotroski_god": 6,
    "altman_z": 4.05693887272301,
@@ -405,7 +405,7 @@
    "sljedeci_rezultati": "2027-03-03",
    "zadnji_rezultati": "2026-10-29",
    "eps_iznenadjenje": null,
-   "p_fcf": 14.08058563205456,
+   "p_fcf": 14.033806277795243,
    "free_float": 99.8445,
    "div_sljedeca_datum": null,
    "div_sljedeca_iznos": null,
@@ -418,46 +418,46 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "eur_tecaj": 1.0,
-   "cijena_eur": 1204.0,
+   "cijena_eur": 1200.0,
    "valuta_fundamenta_izvorna": "USD",
    "trzisna_kap_eur": 3059185686.3336716,
-   "promet_eur": 1765184.4,
-   "pe_eff": 16.04757760216669,
+   "promet_eur": 1759920.0,
+   "pe_eff": 15.99426339086381,
    "eps_prognoza_lokalno": 77.31390319833118,
-   "fwd_pe": 15.572878230082534,
-   "fwd_pe_eff": 15.572878230082534,
-   "pb_eff": 4.868998070194452,
+   "fwd_pe": 15.521141093105516,
+   "fwd_pe_eff": 15.521141093105516,
+   "pb_eff": 4.852821996871548,
    "ev_ebitda_eff": 10.510874173017713,
    "rast_prihoda_prognoza": 4.757138061591593,
    "rast_eps_prognoza": -1.3398840423711962,
    "rast_za_peg": 15.97135081824337,
-   "peg": 1.0047727199027054,
+   "peg": 1.0014346045541915,
    "roic_eff": 26.3905273622107,
-   "p_fcf_eff": 14.08058563205456,
-   "fcf_prinos": 7.1019773334107095,
+   "p_fcf_eff": 14.033806277795243,
+   "fcf_prinos": 7.125650591188745,
    "prinos_zarade": 9.513956532436502,
    "banka": false,
    "preporuka_eff": 1.5,
    "perf_eur": {
-    "promjena_1d": 0.33333333333333337,
-    "perf_1t": 4.332755632582322,
-    "perf_1m": 8.468468468468469,
-    "perf_3m": 17.120622568093385,
-    "perf_6m": 17.80821917808219,
-    "perf_ytd": 70.53824362606233,
-    "perf_1g": 75.51020408163265,
-    "perf_3g": 547.3118279569892,
-    "perf_5g": 1034.627910211238
+    "promjena_1d": 0,
+    "perf_1t": 3.9861351819757367,
+    "perf_1m": 8.108108108108109,
+    "perf_3m": 16.731517509727627,
+    "perf_6m": 17.416829745596868,
+    "perf_ytd": 69.97167138810198,
+    "perf_1g": 74.92711370262391,
+    "perf_3g": 545.1612903225806,
+    "perf_5g": 1030.858382270337
    },
    "trend": 100.0,
    "mom_12_1": 61.80758017492711,
-   "mom_6_1": 8.610567514677104,
+   "mom_6_1": 8.610567514677081,
    "momentum_usporedba": {
     "trziste": "dionice Zagrebačke burze kojima se redovito trguje",
     "broj": 38
    },
    "momentum_napomena": null,
-   "ocjena": 74.0,
+   "ocjena": 74.3,
    "rang": 2,
    "usporedba": {
     "razina": "industrija",
@@ -482,11 +482,11 @@
     }
    },
    "vrijednost_skupine": {
-    "vrednovanje": 64.7,
+    "vrednovanje": 64.8,
     "rast": 46.7,
     "profitabilnost": 83.3,
     "fin_snaga": 72.6,
-    "analiticari": 35.5
+    "analiticari": 35.9
    },
    "percentili": {
     "pe_eff": 81,
@@ -504,17 +504,17 @@
     "fcf_marza": 85,
     "dug_kapital": 80,
     "tekuca_likvidnost": 66,
-    "potencijal": 36,
+    "potencijal": 37,
     "preporuka_eff": 35,
     "roic_eff": 89,
     "roa": 81,
     "bruto_marza": 43
    },
-   "ocjena_vrijednosti": 61.8,
+   "ocjena_vrijednosti": 61.9,
    "rang_vrijednosti": 2,
    "ocjena_kvalitete": 77.7,
    "rang_kvalitete": 5,
-   "od_vrha_52t": -2.1138211382113803,
+   "od_vrha_52t": -2.4390243902439046,
    "filtri": {
     "graham": {
      "uvjeti": [
@@ -525,7 +525,7 @@
       },
       {
        "opis": "P/E × P/B ispod 22,5",
-       "vrijednost": "78,1",
+       "vrijednost": "77,6",
        "ok": false
       },
       {
@@ -595,7 +595,7 @@
      "uvjeti": [
       {
        "opis": "Cijena iznad prosjeka 200 dana",
-       "vrijednost": "1 204,00 / 985,37",
+       "vrijednost": "1 200,00 / 985,35",
        "ok": true
       },
       {
@@ -605,7 +605,7 @@
       },
       {
        "opis": "Najviše 15 % ispod godišnjeg vrha",
-       "vrijednost": "-2,1 %",
+       "vrijednost": "-2,4 %",
        "ok": true
       }
      ],
@@ -615,7 +615,7 @@
      "uvjeti": [
       {
        "opis": "Barem 30 % ispod godišnjeg vrha",
-       "vrijednost": "-2,1 %",
+       "vrijednost": "-2,4 %",
        "ok": false
       },
       {
@@ -643,28 +643,28 @@
      "eur": 2064.1048213633044
     },
     "analiticari": {
-     "iznos": 1379.9666669999997,
-     "eur": 1379.9666669999997
+     "iznos": 1379.966667,
+     "eur": 1379.966667
     }
    },
-   "fer_vrijednost": 1379.9666669999997,
-   "fer_vrijednost_eur": 1379.9666669999997,
-   "do_fer_vrijednosti": 14.615171677740847,
+   "fer_vrijednost": 1379.966667,
+   "fer_vrijednost_eur": 1379.966667,
+   "do_fer_vrijednosti": 14.997222249999997,
    "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
    "vs_indeks": {
-    "promjena_1d": -0.1655963416087597,
-    "perf_1t": 3.9724893338826313,
-    "perf_1m": 5.611739118673447,
-    "perf_3m": 12.677820652564339,
-    "perf_6m": 8.601373381253774,
-    "perf_ytd": 45.359366438483214,
-    "perf_1g": 48.05490023165251,
-    "perf_3g": 371.01650760900566,
-    "perf_5g": 585.0466497637228
+    "promjena_1d": -0.470677011297088,
+    "perf_1t": 3.6693032057729686,
+    "perf_1m": 5.269031881243151,
+    "perf_3m": 12.282554220674646,
+    "perf_6m": 8.235871568347061,
+    "perf_ytd": 44.83342343307763,
+    "perf_1g": 47.50635445988259,
+    "perf_3g": 369.0095594658393,
+    "perf_5g": 581.5988031794323
    },
-   "div_zadnja": 4.05,
+   "div_zadnja": 4.03,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 4.05,
+   "div_zadnja_eur": 4.03,
    "ima_dividendu": true,
    "max_pad_1g": null
   },
@@ -672,8 +672,8 @@
    "cijena": 110,
    "valuta": "EUR",
    "promjena_1d": 0,
-   "volumen": 1600,
-   "prosj_volumen_30d": 1394.8,
+   "volumen": 2100,
+   "prosj_volumen_30d": 1411.4666666666667,
    "trzisna_kap": 2349326446.133367,
    "pe": 18.166204254194742,
    "pb": 1.194568751992758,
@@ -751,7 +751,7 @@
    "cijena_eur": 110.0,
    "valuta_fundamenta_izvorna": "USD",
    "trzisna_kap_eur": 2349326446.133367,
-   "promet_eur": 153428.0,
+   "promet_eur": 155261.33333333334,
    "pe_eff": 18.166204254194742,
    "eps_prognoza_lokalno": 5.782669555596533,
    "fwd_pe": 19.022356187297746,
@@ -788,7 +788,7 @@
     "broj": 38
    },
    "momentum_napomena": null,
-   "ocjena": 68.4,
+   "ocjena": 68.7,
    "rang": 3,
    "usporedba": {
     "razina": "industrija",
@@ -977,15 +977,15 @@
    "do_fer_vrijednosti": -11.055503494595486,
    "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
    "vs_indeks": {
-    "promjena_1d": -0.49892967494209306,
-    "perf_1t": 1.4915855531521607,
-    "perf_1m": -1.9392981571344714,
-    "perf_3m": 1.8373913211859305,
-    "perf_6m": 5.376487536504918,
-    "perf_ytd": 8.316268443488845,
-    "perf_1g": 24.478397807478416,
-    "perf_3g": -76.2953203479835,
-    "perf_5g": -348.5019235639764
+    "promjena_1d": -0.470677011297088,
+    "perf_1t": 1.535019875649084,
+    "perf_1m": -1.9216450342044065,
+    "perf_3m": 1.8312299476619947,
+    "perf_6m": 5.402375156083528,
+    "perf_ytd": 8.356897676043598,
+    "perf_1g": 24.51294241471723,
+    "perf_3g": -76.15173085674135,
+    "perf_5g": -348.18024220736595
    },
    "div_zadnja": 3.09,
    "div_izvor": "TradingView",
@@ -994,30 +994,30 @@
    "max_pad_1g": null
   },
   {
-   "cijena": 14.5,
+   "cijena": 14.55,
    "valuta": "EUR",
-   "promjena_1d": -1.3605442176870701,
-   "volumen": 1058,
-   "prosj_volumen_30d": 7228.333333333333,
+   "promjena_1d": 0.34482758620690146,
+   "volumen": 175,
+   "prosj_volumen_30d": 7147.5,
    "trzisna_kap": 598979805.7429005,
-   "pe": 30.798640611724725,
-   "pb": 7.209482707185617,
+   "pe": 30.90484282073067,
+   "pb": 7.2343429923828095,
    "eps": 0.49173987829614607,
    "div_prinos": 0.748299319727891,
-   "perf_1t": 0,
-   "perf_1m": -2.684563758389264,
-   "perf_3m": -10.216718266253862,
-   "perf_6m": 2.1126760563380333,
-   "perf_ytd": 65.52511415525115,
-   "perf_1g": 70.58823529411765,
+   "perf_1t": -0.6825938566552877,
+   "perf_1m": -2.999999999999995,
+   "perf_3m": -7.324840764331202,
+   "perf_6m": 3.9285714285714337,
+   "perf_ytd": 66.09589041095892,
+   "perf_1g": 71.1764705882353,
    "max_52t": 19.8,
    "min_52t": 8.2,
-   "sma50": 15.833,
-   "sma200": 14.177549999999998,
-   "rsi": 41.70545167160099,
-   "volatilnost_m": 2.5524072030872764,
+   "sma50": 15.800999999999998,
+   "sma200": 14.19205,
+   "rsi": 42.93355826347301,
+   "volatilnost_m": 2.471696952885501,
    "beta": null,
-   "tehnicka_preporuka": -0.26666666666666666,
+   "tehnicka_preporuka": -0.02121212121212121,
    "sektor": "Industrial Services",
    "valuta_fundamenta": "EUR",
    "ps": 2.0485374999651595,
@@ -1044,10 +1044,10 @@
    "div_zadnja_datum": "2026-07-09",
    "div_zadnja_isplata": 1786363140,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 0.11149948037140998,
+   "div_po_dionici_god": 0.11188396133820797,
    "industrija": "Engineering & Construction",
-   "perf_3g": 489.4308943089431,
-   "perf_5g": 37.499421672691085,
+   "perf_3g": 491.4634146341464,
+   "perf_5g": 32.98656141457603,
    "piotroski": 8,
    "piotroski_god": 8,
    "altman_z": 5.67041822585342,
@@ -1060,7 +1060,7 @@
    "sljedeci_rezultati": null,
    "zadnji_rezultati": null,
    "eps_iznenadjenje": null,
-   "p_fcf": 13.384594042180261,
+   "p_fcf": 13.430747814739503,
    "free_float": 24.8427,
    "div_sljedeca_datum": null,
    "div_sljedeca_iznos": null,
@@ -1073,51 +1073,51 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "eur_tecaj": 1.0,
-   "cijena_eur": 14.5,
+   "cijena_eur": 14.55,
    "valuta_fundamenta_izvorna": "USD",
    "trzisna_kap_eur": 598979805.7429005,
-   "promet_eur": 104810.83333333333,
-   "pe_eff": 30.798640611724725,
+   "promet_eur": 103996.125,
+   "pe_eff": 30.90484282073067,
    "eps_prognoza_lokalno": null,
-   "pb_eff": 7.209482707185617,
+   "pb_eff": 7.2343429923828095,
    "ev_ebitda_eff": 11.050184473559844,
    "rast_za_peg": 50.0,
-   "peg": 0.6159728122344945,
+   "peg": 0.6180968564146134,
    "roic_eff": 19.4247055913127,
-   "p_fcf_eff": 13.384594042180261,
-   "fcf_prinos": 7.471276281137823,
+   "p_fcf_eff": 13.430747814739503,
+   "fcf_prinos": 7.445601792199205,
    "prinos_zarade": 9.049622677275066,
    "banka": false,
    "preporuka_eff": null,
    "potencijal_eff_napomena": null,
    "perf_eur": {
-    "promjena_1d": -1.3605442176870701,
-    "perf_1t": 0,
-    "perf_1m": -2.684563758389264,
-    "perf_3m": -10.216718266253862,
-    "perf_6m": 2.1126760563380333,
-    "perf_ytd": 65.52511415525115,
-    "perf_1g": 70.58823529411765,
-    "perf_3g": 489.4308943089431,
-    "perf_5g": 37.499421672691085
+    "promjena_1d": 0.34482758620690146,
+    "perf_1t": -0.6825938566552877,
+    "perf_1m": -2.999999999999995,
+    "perf_3m": -7.324840764331202,
+    "perf_6m": 3.9285714285714337,
+    "perf_ytd": 66.09589041095892,
+    "perf_1g": 71.1764705882353,
+    "perf_3g": 491.4634146341464,
+    "perf_5g": 32.98656141457603
    },
    "trend": 66.66666666666666,
-   "mom_12_1": 75.29411764705884,
-   "mom_6_1": 4.929577464788748,
+   "mom_12_1": 76.47058823529412,
+   "mom_6_1": 7.14285714285714,
    "momentum_usporedba": {
     "trziste": "dionice Zagrebačke burze kojima se redovito trguje",
     "broj": 38
    },
    "momentum_napomena": null,
-   "ocjena": 63.2,
+   "ocjena": 66.3,
    "rang": 4,
    "usporedba": {
     "razina": "industrija",
     "skupina": "Engineering & Construction",
     "broj_tvrtki": 228,
     "medijani": {
-     "pe": 18.57,
-     "fwd_pe": 16.33,
+     "pe": 18.54,
+     "fwd_pe": 16.39,
      "pb": 2.54,
      "ps": 1.04,
      "ev_ebitda": 10.83,
@@ -1134,7 +1134,7 @@
     }
    },
    "vrijednost_skupine": {
-    "vrednovanje": 33.4,
+    "vrednovanje": 33.3,
     "rast": 78.6,
     "profitabilnost": 75.6,
     "fin_snaga": 86.9
@@ -1156,22 +1156,22 @@
     "roa": 84,
     "bruto_marza": 69
    },
-   "ocjena_vrijednosti": 61.3,
+   "ocjena_vrijednosti": 61.2,
    "rang_vrijednosti": 4,
    "ocjena_kvalitete": 77.3,
    "rang_kvalitete": 6,
-   "od_vrha_52t": -26.767676767676775,
+   "od_vrha_52t": -26.515151515151516,
    "filtri": {
     "graham": {
      "uvjeti": [
       {
        "opis": "P/E pozitivan i ispod 15",
-       "vrijednost": "30,8",
+       "vrijednost": "30,9",
        "ok": false
       },
       {
        "opis": "P/E × P/B ispod 22,5",
-       "vrijednost": "222,0",
+       "vrijednost": "223,6",
        "ok": false
       },
       {
@@ -1241,7 +1241,7 @@
      "uvjeti": [
       {
        "opis": "Cijena iznad prosjeka 200 dana",
-       "vrijednost": "14,50 / 14,18",
+       "vrijednost": "14,55 / 14,19",
        "ok": true
       },
       {
@@ -1251,7 +1251,7 @@
       },
       {
        "opis": "Najviše 15 % ispod godišnjeg vrha",
-       "vrijednost": "-26,8 %",
+       "vrijednost": "-26,5 %",
        "ok": false
       }
      ],
@@ -1261,7 +1261,7 @@
      "uvjeti": [
       {
        "opis": "Barem 30 % ispod godišnjeg vrha",
-       "vrijednost": "-26,8 %",
+       "vrijednost": "-26,5 %",
        "ok": false
       },
       {
@@ -1271,7 +1271,7 @@
       },
       {
        "opis": "Jeftina (P/E ispod 20)",
-       "vrijednost": "30,8",
+       "vrijednost": "30,9",
        "ok": false
       }
      ],
@@ -1285,24 +1285,24 @@
      "eur": 4.717272044153026
     },
     "pe_industrije": {
-     "iznos": 9.131609539959433,
-     "eur": 9.131609539959433
+     "iznos": 9.116857343610548,
+     "eur": 9.116857343610548
     }
    },
-   "fer_vrijednost": 6.924440792056229,
-   "fer_vrijednost_eur": 6.924440792056229,
-   "do_fer_vrijednosti": -52.245235916853595,
+   "fer_vrijednost": 6.917064693881787,
+   "fer_vrijednost_eur": 6.917064693881787,
+   "do_fer_vrijednosti": -52.460036468166415,
    "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
    "vs_indeks": {
-    "promjena_1d": -1.8594738926291632,
-    "perf_1t": -0.3602662986996912,
-    "perf_1m": -5.541293108184286,
-    "perf_3m": -14.659520181782907,
-    "perf_6m": -7.094169740490383,
-    "perf_ytd": 40.346236967672034,
-    "perf_1g": 43.13293144413751,
-    "perf_3g": 313.1355739609596,
-    "perf_5g": -412.0818387748241
+    "promjena_1d": -0.12584942509018654,
+    "perf_1t": -0.9994258328580556,
+    "perf_1m": -5.839076226864952,
+    "perf_3m": -11.773804053384183,
+    "perf_6m": -5.252386748678372,
+    "perf_ytd": 40.95764245593456,
+    "perf_1g": 43.75571134549398,
+    "perf_3g": 315.31168377740505,
+    "perf_5g": -416.2730176763287
    },
    "div_zadnja": 0.11,
    "div_izvor": "TradingView",
@@ -1436,7 +1436,7 @@
     "skupina": "Packaged Software",
     "broj_tvrtki": 336,
     "medijani": {
-     "pe": 33.96,
+     "pe": 33.92,
      "fwd_pe": 24.91,
      "pb": 4.94,
      "ps": 4.96,
@@ -1611,17 +1611,17 @@
      "eur": 9.182018675457329
     },
     "pe_industrije": {
-     "iznos": 48.454128000000004,
-     "eur": 44.67465240641712
+     "iznos": 48.397056000000006,
+     "eur": 44.62203208556151
     },
     "analiticari": {
      "iznos": 224.46875,
      "eur": 206.95993914807303
     }
    },
-   "fer_vrijednost": 48.454128000000004,
-   "fer_vrijednost_eur": 44.67465240641712,
-   "do_fer_vrijednosti": -73.72620756967791,
+   "fer_vrijednost": 48.397056000000006,
+   "fer_vrijednost_eur": 44.62203208556151,
+   "do_fer_vrijednosti": -73.75715432165708,
    "indeks": "S&P 500",
    "vs_indeks": {
     "promjena_1d": 3.3852576544475896,
@@ -1762,7 +1762,7 @@
     "broj": 38
    },
    "momentum_napomena": null,
-   "ocjena": 56.9,
+   "ocjena": 57.2,
    "rang": 6,
    "usporedba": {
     "razina": "industrija",
@@ -1809,7 +1809,7 @@
     "fcf_marza": 21,
     "dug_kapital": 34,
     "tekuca_likvidnost": 60,
-    "potencijal": 29,
+    "potencijal": 30,
     "roic_eff": 34,
     "roa": 38,
     "bruto_marza": 14
@@ -1952,15 +1952,15 @@
    "do_fer_vrijednosti": 9.575706810253326,
    "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
    "vs_indeks": {
-    "promjena_1d": 0.41850151771845745,
-    "perf_1t": -0.3602662986996912,
-    "perf_1m": 0.9168555558653555,
-    "perf_3m": 3.4003353393729148,
-    "perf_6m": -2.4107292919740475,
-    "perf_ytd": -7.657509666211585,
-    "perf_1g": -2.4553038499801403,
-    "perf_3g": -176.2953203479835,
-    "perf_5g": -447.1911689131563
+    "promjena_1d": 0.4467541813634625,
+    "perf_1t": -0.3168319762027679,
+    "perf_1m": 0.9345086787954204,
+    "perf_3m": 3.394173965848979,
+    "perf_6m": -2.3848416723954378,
+    "perf_ytd": -7.616880433656831,
+    "perf_1g": -2.420759242741326,
+    "perf_3g": -176.15173085674135,
+    "perf_5g": -446.86948755654583
    },
    "div_zadnja": 1.77,
    "div_izvor": "TradingView",
@@ -2095,8 +2095,8 @@
     "broj_tvrtki": 282,
     "medijani": {
      "pe": 39.98,
-     "fwd_pe": 31.45,
-     "pb": 4.9,
+     "fwd_pe": 31.44,
+     "pb": 4.89,
      "ps": 5.45,
      "ev_ebitda": 16.27,
      "p_fcf": 46.22,
@@ -2421,7 +2421,7 @@
     "broj": 38
    },
    "momentum_napomena": null,
-   "ocjena": 32.0,
+   "ocjena": 32.4,
    "rang": 8,
    "usporedba": {
     "razina": "industrija",
@@ -2595,336 +2595,19 @@
    "do_fer_vrijednosti": -11.58001833502571,
    "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
    "vs_indeks": {
-    "promjena_1d": -0.49892967494209306,
-    "perf_1t": 0.07641492400773864,
-    "perf_1m": -2.420048127087592,
-    "perf_3m": -4.442801915529046,
-    "perf_6m": -6.984623574606194,
-    "perf_ytd": -29.34554385424578,
-    "perf_1g": -32.01961920267724,
-    "perf_3g": -110.82769444870293,
-    "perf_5g": -271.743641211402
+    "promjena_1d": -0.470677011297088,
+    "perf_1t": 0.11984924650466194,
+    "perf_1m": -2.402395004157527,
+    "perf_3m": -4.4489632890529816,
+    "perf_6m": -6.958735955027584,
+    "perf_ytd": -29.304914621691026,
+    "perf_1g": -31.985074595438427,
+    "perf_3g": -110.68410495746078,
+    "perf_5g": -271.42195985479157
    },
    "div_zadnja": 1.26,
    "div_izvor": "TradingView",
    "div_zadnja_eur": 1.26,
-   "ima_dividendu": true,
-   "max_pad_1g": null
-  },
-  {
-   "cijena": 28,
-   "valuta": "EUR",
-   "promjena_1d": 2.1897810218978155,
-   "volumen": 392,
-   "prosj_volumen_30d": 469.1666666666667,
-   "trzisna_kap": 493489587.43661255,
-   "pe": 1115.5378486055777,
-   "pb": 5.668268627347777,
-   "eps": 0.026216378388345937,
-   "div_prinos": 0.62043795620438,
-   "perf_1t": 0,
-   "perf_1m": -2.7777777777777803,
-   "perf_3m": -3.4482758620689653,
-   "perf_6m": -7.894736842105259,
-   "perf_ytd": 7.6923076923076925,
-   "perf_1g": 10.23622047244095,
-   "max_52t": 33,
-   "min_52t": 25.4,
-   "sma50": 28.66,
-   "sma200": 28.808000000000003,
-   "rsi": 46.77745295309057,
-   "volatilnost_m": 1.5938962844279883,
-   "beta": null,
-   "tehnicka_preporuka": -0.2,
-   "sektor": "Commercial Services",
-   "valuta_fundamenta": "EUR",
-   "ps": 0.6697983045056354,
-   "ev_ebitda": 11.371267798692365,
-   "eps_razrijedjeni": 0.026216378388345937,
-   "eps_prognoza": null,
-   "prihodi": 817396186.49976,
-   "prihodi_prognoza": null,
-   "rast_prihoda": 33.28552490329704,
-   "rast_eps": -92.06449573190008,
-   "neto_marza": 0.058350503201588,
-   "roe": 0.277086075150014,
-   "fcf_marza": 6.61867144622602,
-   "dug_kapital": 1.54622489100503,
-   "tekuca_likvidnost": 2.22000760623169,
-   "ciljna_cijena": null,
-   "potencijal": null,
-   "preporuka_analiticara": null,
-   "broj_analiticara": null,
-   "bruto_marza": 8.08068825393028,
-   "roa": 0.0504190988640413,
-   "roic": 0.0934354833067463,
-   "div_zadnja_iznos": 0.17,
-   "div_zadnja_datum": "2026-08-27",
-   "div_zadnja_isplata": 1788436740,
-   "div_po_dionici_kv": null,
-   "div_po_dionici_god": 0.1751061688277777,
-   "industrija": "Miscellaneous Commercial Services",
-   "perf_3g": 27.272727272727273,
-   "perf_5g": 149.8975286258958,
-   "piotroski": 6,
-   "piotroski_god": 5,
-   "altman_z": 1.67114314356094,
-   "neto_dug_ebitda": 2.0112722622378216,
-   "pokrivenost_kamata": 0.9145551200962322,
-   "omjer_isplate": 40.4184498335711,
-   "div_godina_zaredom": 6,
-   "div_rast_godina_zaredom": 0,
-   "div_rast": -26.08695652173913,
-   "sljedeci_rezultati": null,
-   "zadnji_rezultati": null,
-   "eps_iznenadjenje": null,
-   "p_fcf": 10.341432207712584,
-   "free_float": 40.300999999999995,
-   "div_sljedeca_datum": null,
-   "div_sljedeca_iznos": null,
-   "izvor": "TradingView",
-   "naziv": "Bosqar Invest",
-   "oznaka": "BSQR",
-   "burza": "ZSE",
-   "odabrao_agent": false,
-   "opis": "Hrvatska investicijska grupa nastala iz poslovanja s ljudskim potencijalima i zapošljavanjem (Meritus), koja se preuzimanjima širi i u druge djelatnosti.",
-   "razlog_odabira": null,
-   "vrsta_odabira": null,
-   "eur_tecaj": 1.0,
-   "cijena_eur": 28.0,
-   "valuta_fundamenta_izvorna": "USD",
-   "trzisna_kap_eur": 493489587.43661255,
-   "promet_eur": 13136.666666666668,
-   "pe_eff": 1115.5378486055777,
-   "eps_prognoza_lokalno": null,
-   "pb_eff": 5.668268627347777,
-   "ev_ebitda_eff": 11.371267798692365,
-   "rast_za_peg": -92.06449573190008,
-   "peg": null,
-   "roic_eff": 0.0934354833067463,
-   "p_fcf_eff": 10.341432207712584,
-   "fcf_prinos": 9.669840500953102,
-   "prinos_zarade": 8.794094182840322,
-   "banka": false,
-   "preporuka_eff": null,
-   "potencijal_eff_napomena": null,
-   "perf_eur": {
-    "promjena_1d": 2.1897810218978155,
-    "perf_1t": 0,
-    "perf_1m": -2.7777777777777803,
-    "perf_3m": -3.4482758620689653,
-    "perf_6m": -7.894736842105259,
-    "perf_ytd": 7.6923076923076925,
-    "perf_1g": 10.23622047244095,
-    "perf_3g": 27.272727272727273,
-    "perf_5g": 149.8975286258958
-   },
-   "trend": 0.0,
-   "mom_12_1": 13.38582677165354,
-   "mom_6_1": -5.263157894736848,
-   "momentum_usporedba": {
-    "trziste": "dionice Zagrebačke burze kojima se redovito trguje",
-    "broj": 38
-   },
-   "momentum_napomena": null,
-   "ocjena": 24.8,
-   "rang": 9,
-   "usporedba": {
-    "razina": "industrija",
-    "skupina": "Miscellaneous Commercial Services",
-    "broj_tvrtki": 186,
-    "medijani": {
-     "pe": 26.67,
-     "fwd_pe": 19.65,
-     "pb": 3.82,
-     "ps": 2.56,
-     "ev_ebitda": 11.34,
-     "p_fcf": 19.3,
-     "rast_prihoda": 7.46,
-     "rast_eps": 12.18,
-     "neto_marza": 7.84,
-     "bruto_marza": 31.91,
-     "roe": 13.23,
-     "roic": 9.01,
-     "roa": 5.15,
-     "fcf_marza": 9.07,
-     "dug_kapital": 0.52
-    }
-   },
-   "vrijednost_skupine": {
-    "vrednovanje": 51.7,
-    "rast": 46.0,
-    "profitabilnost": 18.5,
-    "fin_snaga": 43.2
-   },
-   "percentili": {
-    "pe_eff": 10,
-    "ps": 86,
-    "pb_eff": 34,
-    "ev_ebitda_eff": 50,
-    "p_fcf_eff": 79,
-    "rast_prihoda": 88,
-    "rast_eps": 4,
-    "neto_marza": 10,
-    "roe": 9,
-    "fcf_marza": 37,
-    "dug_kapital": 18,
-    "tekuca_likvidnost": 69,
-    "roic_eff": 9,
-    "roa": 9,
-    "bruto_marza": 6
-   },
-   "ocjena_vrijednosti": 41.8,
-   "rang_vrijednosti": 13,
-   "ocjena_kvalitete": 13.7,
-   "rang_kvalitete": 13,
-   "od_vrha_52t": -15.151515151515149,
-   "filtri": {
-    "graham": {
-     "uvjeti": [
-      {
-       "opis": "P/E pozitivan i ispod 15",
-       "vrijednost": "1 115,5",
-       "ok": false
-      },
-      {
-       "opis": "P/E × P/B ispod 22,5",
-       "vrijednost": "6 323,2",
-       "ok": false
-      },
-      {
-       "opis": "Isplaćuje dividendu",
-       "vrijednost": "0,62 %",
-       "ok": true
-      }
-     ],
-     "prolazi": false
-    },
-    "buffett": {
-     "uvjeti": [
-      {
-       "opis": "ROE iznad 15 %",
-       "vrijednost": "0,3 %",
-       "ok": false
-      },
-      {
-       "opis": "Neto marža iznad 10 %",
-       "vrijednost": "0,1 %",
-       "ok": false
-      },
-      {
-       "opis": "Dug / kapital ispod 0,5",
-       "vrijednost": "1,55",
-       "ok": false
-      },
-      {
-       "opis": "Pozitivan slobodni novčani tok",
-       "vrijednost": "6,6 %",
-       "ok": true
-      }
-     ],
-     "prolazi": false
-    },
-    "lynch": {
-     "uvjeti": [
-      {
-       "opis": "PEG između 0 i 1",
-       "vrijednost": "–",
-       "ok": null
-      },
-      {
-       "opis": "Dug / kapital ispod 1",
-       "vrijednost": "1,55",
-       "ok": false
-      }
-     ],
-     "prolazi": false
-    },
-    "greenblatt": {
-     "uvjeti": [
-      {
-       "opis": "Gornja trećina svjetskih tvrtki po povratu na kapital",
-       "vrijednost": "0,1 %",
-       "ok": false
-      },
-      {
-       "opis": "Gornja trećina svjetskih tvrtki po prinosu zarade",
-       "vrijednost": "8,8 %",
-       "ok": false
-      }
-     ],
-     "prolazi": false
-    },
-    "oneil": {
-     "uvjeti": [
-      {
-       "opis": "Cijena iznad prosjeka 200 dana",
-       "vrijednost": "28,00 / 28,81",
-       "ok": false
-      },
-      {
-       "opis": "Rast dobiti iznad 25 %",
-       "vrijednost": "-92,1 %",
-       "ok": false
-      },
-      {
-       "opis": "Najviše 15 % ispod godišnjeg vrha",
-       "vrijednost": "-15,2 %",
-       "ok": false
-      }
-     ],
-     "prolazi": false
-    },
-    "templeton": {
-     "uvjeti": [
-      {
-       "opis": "Barem 30 % ispod godišnjeg vrha",
-       "vrijednost": "-15,2 %",
-       "ok": false
-      },
-      {
-       "opis": "Kvalitetna tvrtka (kvaliteta 60+)",
-       "vrijednost": "14",
-       "ok": false
-      },
-      {
-       "opis": "Jeftina (P/E ispod 20)",
-       "vrijednost": "1 115,5",
-       "ok": false
-      }
-     ],
-     "prolazi": false
-    }
-   },
-   "broj_filtara": 0,
-   "fer_procjene": {
-    "graham": {
-     "iznos": 1.7069917067143672,
-     "eur": 1.7069917067143672
-    },
-    "pe_industrije": {
-     "iznos": 0.6991908116171862,
-     "eur": 0.6991908116171862
-    }
-   },
-   "fer_vrijednost": 1.2030912591657767,
-   "fer_vrijednost_eur": 1.2030912591657767,
-   "do_fer_vrijednosti": -95.70324550297937,
-   "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
-   "vs_indeks": {
-    "promjena_1d": 1.6908513469557225,
-    "perf_1t": -0.3602662986996912,
-    "perf_1m": -5.634507127572802,
-    "perf_3m": -7.891077777598011,
-    "perf_6m": -17.101582638933674,
-    "perf_ytd": -17.486569495271418,
-    "perf_1g": -17.219083377539192,
-    "perf_3g": -149.02259307525622,
-    "perf_5g": -299.6837318216194
-   },
-   "div_zadnja": 0.17,
-   "div_izvor": "TradingView",
-   "div_zadnja_eur": 0.17,
    "ima_dividendu": true,
    "max_pad_1g": null
   },
@@ -3048,14 +2731,14 @@
    },
    "momentum_napomena": null,
    "ocjena": 20.0,
-   "rang": 10,
+   "rang": 9,
    "usporedba": {
     "razina": "industrija",
     "skupina": "Internet Software/Services",
     "broj_tvrtki": 68,
     "medijani": {
      "pe": 23.94,
-     "fwd_pe": 21.46,
+     "fwd_pe": 21.43,
      "pb": 3.99,
      "ps": 4.78,
      "ev_ebitda": 15.94,
@@ -3385,15 +3068,15 @@
    },
    "momentum_napomena": null,
    "ocjena": 17.2,
-   "rang": 11,
+   "rang": 10,
    "usporedba": {
     "razina": "industrija",
     "skupina": "Semiconductors",
     "broj_tvrtki": 282,
     "medijani": {
      "pe": 39.98,
-     "fwd_pe": 31.45,
-     "pb": 4.9,
+     "fwd_pe": 31.44,
+     "pb": 4.89,
      "ps": 5.45,
      "ev_ebitda": 16.27,
      "p_fcf": 46.22,
@@ -3606,24 +3289,24 @@
    "cijena": 37,
    "valuta": "EUR",
    "promjena_1d": 0.1488699418053856,
-   "volumen": 332640,
-   "prosj_volumen_30d": 2492728.1666666665,
+   "volumen": 360157,
+   "prosj_volumen_30d": 2493674.8333333335,
    "trzisna_kap": 35628595791.011665,
    "pe": 6.587380714997864,
    "pb": 0.3798236837928824,
    "eps": 5.866619686520376,
    "div_prinos": 9.32960149273624,
-   "perf_1t": -3.0275229357798197,
-   "perf_1m": -10.39118323846433,
-   "perf_3m": -20.781584582441123,
-   "perf_6m": -23.66656349943259,
-   "perf_ytd": -38.39300582847627,
-   "perf_1g": -39.80637813211846,
+   "perf_1t": -3.014416775884662,
+   "perf_1m": -10.379072302288959,
+   "perf_3m": -20.770877944325484,
+   "perf_6m": -23.65624677602394,
+   "perf_ytd": -38.384679433805154,
+   "perf_1g": -39.79824275951839,
    "max_52t": 62.34,
    "min_52t": 36.675,
-   "sma50": 39.746900000000004,
-   "sma200": 46.231,
-   "rsi": 34.457002476714464,
+   "sma50": 39.747,
+   "sma200": 46.231025,
+   "rsi": 34.50947853763215,
    "volatilnost_m": 2.1702220961279677,
    "beta": 0.7781454,
    "tehnicka_preporuka": -0.4454545454545455,
@@ -3655,8 +3338,8 @@
    "div_po_dionici_kv": null,
    "div_po_dionici_god": 4.110785,
    "industrija": "Motor Vehicles",
-   "perf_3g": -40.75112012734017,
-   "perf_5g": -48.21466433324935,
+   "perf_3g": -40.74311243983203,
+   "perf_5g": -48.207665369110046,
    "piotroski": 6,
    "piotroski_god": 6,
    "altman_z": 1.26298048746842,
@@ -3685,7 +3368,7 @@
    "cijena_eur": 37.0,
    "valuta_fundamenta_izvorna": "USD",
    "trzisna_kap_eur": 35628595791.011665,
-   "promet_eur": 92230942.16666666,
+   "promet_eur": 92265968.83333334,
    "pe_eff": 6.587380714997864,
    "eps_prognoza_lokalno": 5.503362284473539,
    "fwd_pe": 6.723162693538625,
@@ -3704,14 +3387,14 @@
    "preporuka_eff": 1.75,
    "perf_eur": {
     "promjena_1d": 0.1488699418053856,
-    "perf_1t": -3.0275229357798197,
-    "perf_1m": -10.39118323846433,
-    "perf_3m": -20.781584582441123,
-    "perf_6m": -23.66656349943259,
-    "perf_ytd": -38.39300582847627,
-    "perf_1g": -39.80637813211846,
-    "perf_3g": -40.75112012734017,
-    "perf_5g": -48.21466433324935
+    "perf_1t": -3.014416775884662,
+    "perf_1m": -10.379072302288959,
+    "perf_3m": -20.770877944325484,
+    "perf_6m": -23.65624677602394,
+    "perf_ytd": -38.384679433805154,
+    "perf_1g": -39.79824275951839,
+    "perf_3g": -40.74311243983203,
+    "perf_5g": -48.207665369110046
    },
    "trend": 0.0,
    "mom_12_1": -32.826228441262614,
@@ -3721,8 +3404,8 @@
     "broj": 138
    },
    "momentum_napomena": null,
-   "ocjena": 15.3,
-   "rang": 12,
+   "ocjena": 15.2,
+   "rang": 11,
    "usporedba": {
     "razina": "industrija",
     "skupina": "Motor Vehicles",
@@ -3730,7 +3413,7 @@
     "medijani": {
      "pe": 14.04,
      "fwd_pe": 12.39,
-     "pb": 1.43,
+     "pb": 1.42,
      "ps": 0.67,
      "ev_ebitda": 9.41,
      "p_fcf": 11.46,
@@ -3746,7 +3429,7 @@
     }
    },
    "vrijednost_skupine": {
-    "vrednovanje": 78.4,
+    "vrednovanje": 78.2,
     "rast": 29.3,
     "profitabilnost": 46.4,
     "fin_snaga": 35.3,
@@ -3754,7 +3437,7 @@
    },
    "percentili": {
     "pe_eff": 88,
-    "fwd_pe_eff": 83,
+    "fwd_pe_eff": 82,
     "ps": 83,
     "pb_eff": 86,
     "ev_ebitda_eff": 54,
@@ -3774,7 +3457,7 @@
     "roa": 36,
     "bruto_marza": 44
    },
-   "ocjena_vrijednosti": 51.4,
+   "ocjena_vrijednosti": 51.3,
    "rang_vrijednosti": 9,
    "ocjena_kvalitete": 41.0,
    "rang_kvalitete": 9,
@@ -3916,15 +3599,15 @@
    "do_fer_vrijednosti": 122.61443351012451,
    "indeks": "DAX",
    "vs_indeks": {
-    "promjena_1d": -0.49405122862869166,
-    "perf_1t": -4.224614191786836,
-    "perf_1m": -10.8145755678194,
-    "perf_3m": -22.225256943084513,
-    "perf_6m": -29.268974978398337,
-    "perf_ytd": -44.209816042231566,
-    "perf_1g": -47.39969939931964,
-    "perf_3g": -96.50476038789526,
-    "perf_5g": -113.27715983654014
+    "promjena_1d": -0.5972773256146378,
+    "perf_1t": -4.315302522703388,
+    "perf_1m": -10.905465565198936,
+    "perf_3m": -22.31859770581863,
+    "perf_6m": -29.366971136238607,
+    "perf_ytd": -44.310022430461004,
+    "perf_1g": -47.50191891792309,
+    "perf_3g": -96.65650402902972,
+    "perf_5g": -113.43945998426496
    },
    "div_zadnja": 3.5,
    "div_isplata_godisnje": 2,
@@ -3940,30 +3623,30 @@
    "max_pad_1g": -40.34393670272889
   },
   {
-   "cijena": 146,
+   "cijena": 145.5,
    "valuta": "EUR",
-   "promjena_1d": 1.0380622837370241,
-   "volumen": 230,
-   "prosj_volumen_30d": 262.8666666666667,
+   "promjena_1d": 0.6920415224913495,
+   "volumen": 280,
+   "prosj_volumen_30d": 264.53333333333336,
    "trzisna_kap": 1015077421.7545639,
    "pe": null,
-   "pb": 1.4185388059264996,
+   "pb": 1.4136807963171625,
    "eps": 13.86042169278997,
    "div_prinos": 2.22222222222222,
-   "perf_1t": 2.097902097902098,
-   "perf_1m": 2.816901408450704,
-   "perf_3m": -8.75,
-   "perf_6m": -2.990033222591362,
-   "perf_ytd": -3.6303630363036303,
-   "perf_1g": -8.176100628930818,
+   "perf_1t": 1.7482517482517483,
+   "perf_1m": 2.464788732394366,
+   "perf_3m": -9.0625,
+   "perf_6m": -3.3222591362126246,
+   "perf_ytd": -3.9603960396039604,
+   "perf_1g": -8.49056603773585,
    "max_52t": 168.5,
    "min_52t": 140.5,
-   "sma50": 149.03,
-   "sma200": 152.56,
-   "rsi": 50.19488877694467,
+   "sma50": 149.02,
+   "sma200": 152.5575,
+   "rsi": 48.298399642403446,
    "volatilnost_m": 0.7059182485248653,
    "beta": null,
-   "tehnicka_preporuka": 0.13636363636363635,
+   "tehnicka_preporuka": 0.024242424242424246,
    "sektor": "Consumer Non-Durables",
    "valuta_fundamenta": "EUR",
    "ps": 0.9928524884584932,
@@ -3980,20 +3663,20 @@
    "dug_kapital": 0.5259924490097709,
    "tekuca_likvidnost": 1.49498961007804,
    "ciljna_cijena": 178,
-   "potencijal": 21.91780821917808,
+   "potencijal": 22.33676975945018,
    "preporuka_analiticara": 1.5,
    "broj_analiticara": 3,
    "bruto_marza": 10.1826819721349,
    "roa": 6.90431614210041,
    "roic": 9.56477680481085,
-   "div_zadnja_iznos": 3.24,
+   "div_zadnja_iznos": 3.23,
    "div_zadnja_datum": "2026-06-29",
    "div_zadnja_isplata": 1783684740,
    "div_po_dionici_kv": null,
-   "div_po_dionici_god": 3.336221664247338,
+   "div_po_dionici_god": 3.3247962475889565,
    "industrija": "Food: Major Diversified",
-   "perf_3g": -6.7092651757188495,
-   "perf_5g": 76.92995948731468,
+   "perf_3g": -7.0287539936102235,
+   "perf_5g": 76.3240349685225,
    "piotroski": 3,
    "piotroski_god": 4,
    "altman_z": 2.55947433983811,
@@ -4019,15 +3702,15 @@
    "razlog_odabira": null,
    "vrsta_odabira": null,
    "eur_tecaj": 1.0,
-   "cijena_eur": 146.0,
+   "cijena_eur": 145.5,
    "valuta_fundamenta_izvorna": "USD",
    "trzisna_kap_eur": 1015077421.7545639,
-   "promet_eur": 38378.53333333333,
+   "promet_eur": 38489.600000000006,
    "pe_eff": null,
    "eps_prognoza_lokalno": 14.185949658860409,
-   "fwd_pe": 10.291873544666768,
-   "fwd_pe_eff": 10.291873544666768,
-   "pb_eff": 1.4185388059264996,
+   "fwd_pe": 10.256627402390512,
+   "fwd_pe_eff": 10.256627402390512,
+   "pb_eff": 1.4136807963171625,
    "ev_ebitda_eff": 10.035974889366736,
    "rast_prihoda_prognoza": 9.869586579858613,
    "rast_eps_prognoza": 2.3486151668803465,
@@ -4040,26 +3723,26 @@
    "banka": false,
    "preporuka_eff": 1.5,
    "perf_eur": {
-    "promjena_1d": 1.0380622837370241,
-    "perf_1t": 2.097902097902098,
-    "perf_1m": 2.816901408450704,
-    "perf_3m": -8.75,
-    "perf_6m": -2.990033222591362,
-    "perf_ytd": -3.6303630363036303,
-    "perf_1g": -8.176100628930818,
-    "perf_3g": -6.7092651757188495,
-    "perf_5g": 76.92995948731468
+    "promjena_1d": 0.6920415224913495,
+    "perf_1t": 1.7482517482517483,
+    "perf_1m": 2.464788732394366,
+    "perf_3m": -9.0625,
+    "perf_6m": -3.3222591362126246,
+    "perf_ytd": -3.9603960396039604,
+    "perf_1g": -8.49056603773585,
+    "perf_3g": -7.0287539936102235,
+    "perf_5g": 76.3240349685225
    },
    "trend": 0.0,
-   "mom_12_1": -10.691823899371066,
-   "mom_6_1": -5.647840531561455,
+   "mom_12_1": -10.691823899371078,
+   "mom_6_1": -5.6478405315614655,
    "momentum_usporedba": {
     "trziste": "dionice Zagrebačke burze kojima se redovito trguje",
     "broj": 38
    },
    "momentum_napomena": null,
-   "ocjena": 13.4,
-   "rang": 13,
+   "ocjena": 13.0,
+   "rang": 12,
    "usporedba": {
     "razina": "industrija",
     "skupina": "Food: Major Diversified",
@@ -4087,7 +3770,7 @@
     "rast": 63.3,
     "profitabilnost": 38.5,
     "fin_snaga": 50.8,
-    "analiticari": 42.5
+    "analiticari": 42.9
    },
    "percentili": {
     "fwd_pe_eff": 76,
@@ -4102,7 +3785,7 @@
     "fcf_marza": 10,
     "dug_kapital": 47,
     "tekuca_likvidnost": 55,
-    "potencijal": 50,
+    "potencijal": 51,
     "preporuka_eff": 35,
     "roic_eff": 50,
     "roa": 60,
@@ -4112,7 +3795,7 @@
    "rang_vrijednosti": 7,
    "ocjena_kvalitete": 39.2,
    "rang_kvalitete": 10,
-   "od_vrha_52t": -13.353115727002962,
+   "od_vrha_52t": -13.649851632047483,
    "filtri": {
     "graham": {
      "uvjeti": [
@@ -4193,7 +3876,7 @@
      "uvjeti": [
       {
        "opis": "Cijena iznad prosjeka 200 dana",
-       "vrijednost": "146,00 / 152,56",
+       "vrijednost": "145,50 / 152,56",
        "ok": false
       },
       {
@@ -4203,7 +3886,7 @@
       },
       {
        "opis": "Najviše 15 % ispod godišnjeg vrha",
-       "vrijednost": "-13,4 %",
+       "vrijednost": "-13,6 %",
        "ok": true
       }
      ],
@@ -4213,7 +3896,7 @@
      "uvjeti": [
       {
        "opis": "Barem 30 % ispod godišnjeg vrha",
-       "vrijednost": "-13,4 %",
+       "vrijednost": "-13,6 %",
        "ok": false
       },
       {
@@ -4247,22 +3930,22 @@
    },
    "fer_vrijednost": 179.15762567961002,
    "fer_vrijednost_eur": 179.15762567961002,
-   "do_fer_vrijednosti": 22.710702520280847,
+   "do_fer_vrijednosti": 23.132388783237133,
    "indeks": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
    "vs_indeks": {
-    "promjena_1d": 0.5391326087949311,
-    "perf_1t": 1.7376357992024067,
-    "perf_1m": -0.039827941344317885,
-    "perf_3m": -13.192801915529046,
-    "perf_6m": -12.196879019419779,
-    "perf_ytd": -28.809240223882743,
-    "perf_1g": -35.63140447891096,
-    "perf_3g": -183.00458552370236,
-    "perf_5g": -372.6513009602005
+    "promjena_1d": 0.22136451119426154,
+    "perf_1t": 1.4314197720489805,
+    "perf_1m": -0.37428749447059095,
+    "perf_3m": -13.511463289052982,
+    "perf_6m": -12.50321731346243,
+    "perf_ytd": -29.09864399462832,
+    "perf_1g": -35.91132528047717,
+    "perf_3g": -183.18048485035158,
+    "perf_5g": -372.9355441223823
    },
-   "div_zadnja": 3.24,
+   "div_zadnja": 3.23,
    "div_izvor": "TradingView",
-   "div_zadnja_eur": 3.24,
+   "div_zadnja_eur": 3.23,
    "ima_dividendu": true,
    "max_pad_1g": null
   },
@@ -4298,7 +3981,7 @@
    "eps_razrijedjeni": -9.1453,
    "eps_prognoza": 0.594213,
    "prihodi": 35282000000,
-   "prihodi_prognoza": 54871085679,
+   "prihodi_prognoza": 54856281395,
    "rast_prihoda": null,
    "rast_eps": null,
    "neto_marza": -342.659146306899,
@@ -4356,7 +4039,7 @@
    "fwd_pe_eff": 196.56251209583095,
    "pb_eff": 1000000000.0,
    "ev_ebitda_eff": null,
-   "rast_prihoda_prognoza": 55.521471795816566,
+   "rast_prihoda_prognoza": 55.479511918258595,
    "rast_eps_prognoza": 106.49746864509639,
    "rast_za_peg": 50.0,
    "peg": null,
@@ -4392,7 +4075,7 @@
     "skupina": "Packaged Software",
     "broj_tvrtki": 336,
     "medijani": {
-     "pe": 33.96,
+     "pe": 33.92,
      "fwd_pe": 24.91,
      "pb": 4.94,
      "ps": 4.96,
@@ -4431,7 +4114,7 @@
     "bruto_marza": 39
    },
    "ocjena_vrijednosti": 34.3,
-   "rang_vrijednosti": 14,
+   "rang_vrijednosti": 13,
    "ocjena_kvalitete": null,
    "od_vrha_52t": -8.942075309893205,
    "filtri": {
@@ -4608,7 +4291,7 @@
    ],
    [
     "2026-12-08",
-    1204.0
+    1200.0
    ]
   ],
   "DLKV": [
@@ -4622,7 +4305,7 @@
    ],
    [
     "2026-12-08",
-    14.5
+    14.55
    ]
   ],
   "ATGR": [
@@ -4650,7 +4333,7 @@
    ],
    [
     "2026-12-08",
-    146.0
+    145.5
    ]
   ],
   "ZABA": [
@@ -4665,20 +4348,6 @@
    [
     "2026-12-08",
     23.0
-   ]
-  ],
-  "BSQR": [
-   [
-    "2026-12-04",
-    27.6
-   ],
-   [
-    "2026-12-07",
-    27.4
-   ],
-   [
-    "2026-12-08",
-    28.0
    ]
   ],
   "NVDA": [
@@ -6957,16 +6626,16 @@
    },
    "XETR:DAX": {
     "naziv": "DAX",
-    "promjena_1d": 0.6429211704340773,
-    "perf_1t": 1.1970912560070164,
-    "perf_1m": 0.4233923293550696,
-    "perf_3m": 1.4436723606433906,
-    "perf_6m": 5.602411478965746,
-    "perf_ytd": 5.8168102137552955,
-    "perf_1g": 7.593321267201177,
-    "perf_3g": 55.75364026055508,
-    "perf_5g": 65.06249550329078,
-    "razina": 25924.6
+    "promjena_1d": 0.7461472674200234,
+    "perf_1t": 1.3008857468187258,
+    "perf_1m": 0.5263932629099775,
+    "perf_3m": 1.5477197614931442,
+    "perf_6m": 5.710724360214666,
+    "perf_ytd": 5.925342996655853,
+    "perf_1g": 7.7036761584047015,
+    "perf_3g": 55.91339158919769,
+    "perf_5g": 65.23179461515491,
+    "razina": 25951.19
    },
    "AMEX:URTH": {
     "naziv": "MSCI World (svjetsko tržište)",
@@ -6984,15 +6653,15 @@
    "ZSE": {
     "naziv": "Zagrebačka burza (prosjek tržišta, približno CROBEX)",
     "broj": 54,
-    "promjena_1d": 0.49892967494209306,
-    "perf_1t": 0.3602662986996912,
-    "perf_1m": 2.856729349795022,
-    "perf_3m": 4.442801915529046,
-    "perf_6m": 9.206845796828416,
-    "perf_ytd": 25.17887718757911,
-    "perf_1g": 27.45530384998014,
-    "perf_3g": 176.2953203479835,
-    "perf_5g": 449.5812604475152
+    "promjena_1d": 0.470677011297088,
+    "perf_1t": 0.3168319762027679,
+    "perf_1m": 2.839076226864957,
+    "perf_3m": 4.4489632890529816,
+    "perf_6m": 9.180958177249806,
+    "perf_ytd": 25.138247955024358,
+    "perf_1g": 27.420759242741326,
+    "perf_3g": 176.15173085674135,
+    "perf_5g": 449.25957909090477
    }
   }
  }
