@@ -1,17 +1,7 @@
 {
- "azurirano": "2026-12-09T11:54+00:00",
+ "azurirano": "2026-12-09T22:44+00:00",
  "danas": "2026-12-09",
  "dogadjaji": [
-  {
-   "datum": "2026-12-09",
-   "oznaka": "AVGO",
-   "naziv": "Broadcom",
-   "vrsta": "rezultati",
-   "opis": "Objava rezultata",
-   "izvor": "TradingView",
-   "okvirno": false,
-   "id": "4198e40e1070"
-  },
   {
    "datum": "2026-12-15",
    "oznaka": "ANT",
@@ -201,6 +191,16 @@
    "izvor": "ova stranica",
    "okvirno": false,
    "id": "a46e76e4bdb5"
+  },
+  {
+   "datum": "2027-03-11",
+   "oznaka": "AVGO",
+   "naziv": "Broadcom",
+   "vrsta": "rezultati",
+   "opis": "Objava rezultata",
+   "izvor": "TradingView",
+   "okvirno": true,
+   "id": "7fb1d9a0f1a6"
   },
   {
    "datum": "2027-03-17",
