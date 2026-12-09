@@ -75,7 +75,10 @@ VIJEST_UZORCI = {
         re.I),
 }
 VIJEST_SUM = re.compile(r"\b(stocks? to buy|should you buy|buy now|is it a buy|best .{0,20}stocks|top \d+"
-                        r"|\d+ (dividend|ai|growth) stocks|millionaire|could make you|prediction)\b", re.I)
+                        r"|\d+ (dividend|ai|growth) stocks|millionaire|could make you|prediction"
+                        r"|when does|what to expect|preview|ahead of|what to watch|set to report|(is|are) (due|scheduled) to"
+                        r"|earnings (date|on deck|this week)|to report (earnings|results)|results this week|earnings approach"
+                        r"|(may|could|might|will) (surge|soar|jump|rise|fall|drop|rebound|crash))\b", re.I)
 VIJEST_NAZIV = {"rezultati": "rezultati", "dividenda": "dividenda/kapital", "uprava": "uprava"}
 
 RAZINA_RX = re.compile(r"^\s*([A-Za-z0-9.]+)\s*(ispod|iznad|<|>)\s*([0-9]+(?:[.,][0-9]+)?)\s*(?:€|eur)?\s*$", re.I)
@@ -283,7 +286,7 @@ def vijesti(con, oznake, danas, sada):
                        "ORDER BY objavljeno DESC", (od,)).fetchall()
     out, vidjeno, n = {}, set(), 0
     for oz, naslov, izvor, link, _ in rows:
-        if oz not in oznake or VIJEST_SUM.search(naslov or ""):
+        if oz not in oznake or VIJEST_SUM.search(naslov or "") or (naslov or "").rstrip().endswith("?"):
             continue
         kat = next((k for k, rx in VIJEST_UZORCI.items() if rx.search(naslov or "")), None)
         if not kat or (oz, kat) in vidjeno:
