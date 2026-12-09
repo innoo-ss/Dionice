@@ -99,20 +99,6 @@
       "opis": "Najveća banka u Hrvatskoj, članica talijanske grupe UniCredit. Pruža usluge građanima, poduzećima i investicijsko bankarstvo."
     },
     {
-      "naziv": "Bosqar Invest",
-      "oznaka": "BSQR",
-      "burza": "ZSE",
-      "tv": "ZSE:BSQR",
-      "yahoo": null,
-      "vijesti": {
-        "hr": [
-          "Bosqar"
-        ],
-        "en": []
-      },
-      "opis": "Hrvatska investicijska grupa nastala iz poslovanja s ljudskim potencijalima i zapošljavanjem (Meritus), koja se preuzimanjima širi i u druge djelatnosti."
-    },
-    {
       "naziv": "NVIDIA",
       "oznaka": "NVDA",
       "burza": "NASDAQ",
