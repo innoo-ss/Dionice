@@ -158,6 +158,37 @@
       "opis": "Američka tvrtka za umjetnu inteligenciju koja razvija Claude modele. Na burzi je od studenog 2026. (Nasdaq: ANT)."
     },
     {
+      "naziv": "Broadcom",
+      "oznaka": "AVGO",
+      "burza": "NASDAQ",
+      "tv": "NASDAQ:AVGO",
+      "yahoo": "AVGO",
+      "vijesti": {
+        "hr": [],
+        "en": [
+          "Broadcom stock",
+          "Broadcom"
+        ]
+      },
+      "opis": "Američki proizvođač poluvodiča i infrastrukturnog softvera. S velikim kupcima poput Googlea razvija čipove po mjeri za umjetnu inteligenciju (npr. Googleove TPU-ove) i proizvodi mrežne čipove za podatkovne centre. Od preuzimanja VMwarea velik dio prihoda donosi i softver."
+    },
+    {
+      "naziv": "Alphabet (Google)",
+      "oznaka": "GOOGL",
+      "burza": "NASDAQ",
+      "tv": "NASDAQ:GOOGL",
+      "yahoo": "GOOGL",
+      "vijesti": {
+        "hr": [],
+        "en": [
+          "Alphabet stock",
+          "Google stock",
+          "Alphabet Inc"
+        ]
+      },
+      "opis": "Matična kompanija Googlea: tražilica i oglašavanje, YouTube, Android i Google Cloud. Razvija vlastite AI modele (Gemini) i vlastite TPU čipove, pa je prisutna u cijelom AI lancu, od čipova i oblaka do krajnjih korisnika. Ovo je dionica klase A (s pravom glasa)."
+    },
+    {
       "naziv": "Cheniere Energy",
       "oznaka": "LNG",
       "burza": "NYSE",
