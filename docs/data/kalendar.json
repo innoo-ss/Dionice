@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-10T08:07+00:00",
+ "azurirano": "2026-12-10T22:53+00:00",
  "danas": "2026-12-10",
  "dogadjaji": [
   {
@@ -21,6 +21,16 @@
    "izvor": "ECB, kalendar sjednica Upravnog vijeća",
    "okvirno": false,
    "id": "9d91f24e3cdb"
+  },
+  {
+   "datum": "2026-12-21",
+   "oznaka": "AVGO",
+   "naziv": "Broadcom",
+   "vrsta": "dividenda",
+   "opis": "Dan bez dividende (0,72 USD): tko želi ovu dividendu, dionicu mora imati prije tog dana",
+   "izvor": "TradingView",
+   "okvirno": false,
+   "id": "5fddc30f49c3"
   },
   {
    "datum": "2026-12-21",
