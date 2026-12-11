@@ -582,6 +582,15 @@ const dilution = v => v == null ? '<span class="muted">–</span>' : `<span clas
 const revTxt = s => s.revizije_gore == null && s.revizije_dolje == null ? '<span class="muted">–</span>' : `<span class="good">↑${s.revizije_gore ?? 0}</span> <span class="bad">↓${s.revizije_dolje ?? 0}</span>`;
 const insTxt = s => s.insider_kupnje == null && s.insider_prodaje == null ? '<span class="muted">–</span>' : `${s.insider_kupnje ?? 0} kupnji · ${s.insider_prodaje ?? 0} prodaja`;
 const eurTxt = v => v == null ? "–" : `${fmt(v)} €`;
+// dionice kojima se na prijelaz mišem preko cijene prikazuje i cijena u izvornoj valuti
+const CIJENA_U_VALUTI = new Set(["NVDA"]);
+const SIMBOL = { USD: "$" };
+const valutaTip = s => {
+  if (!CIJENA_U_VALUTI.has(s.oznaka) || !s.valuta || s.valuta === "EUR" || s.cijena == null) return "";
+  const sim = SIMBOL[s.valuta] || s.valuta, naziv = s.valuta === "USD" ? "u dolarima" : `u ${s.valuta}`;
+  const tecaj = s.eur_tecaj ? ` · tečaj 1 € = ${fmt(1 / s.eur_tecaj, 4)} ${sim}` : "";
+  return ` data-tip="${esc(`Cijena ${naziv}: ${fmt(s.cijena)} ${sim}${tecaj}`)}"`;
+};
 function perCell(s) {
   const v = perfEur(s, period);
   if (v == null) return '<span class="muted">–</span>';
@@ -605,7 +614,7 @@ const ALLCOLS = [
   { k: "ocjena_vrijednosti", t: "Vrijednost", sets: ["pregled", "vrednovanje"], r: s => scoreCell(s.ocjena_vrijednosti, "val") },
   { k: "ocjena_kvalitete", t: "Kvaliteta", sets: ["pregled", "kvaliteta"], r: s => scoreCell(s.ocjena_kvalitete, "kv") },
   { k: "broj_filtara", t: "Investitori", left: true, sets: ["pregled"], r: invBadges },
-  { k: "cijena_eur", t: "Cijena (EUR)", g: true, sets: ["pregled", "vrednovanje", "dividenda", "trziste"], r: s => s.cijena_eur == null ? "–" : `<b>${fmt(s.cijena_eur)} €</b>` },
+  { k: "cijena_eur", t: "Cijena (EUR)", g: true, sets: ["pregled", "vrednovanje", "dividenda", "trziste"], r: s => s.cijena_eur == null ? "–" : `<b${valutaTip(s)}>${fmt(s.cijena_eur)} €</b>` },
   { k: "perX", t: () => `Promjena ${PERIODS[period]}`, tip: "Promjena", sets: ["pregled", "trziste"], r: perCell },
   { k: "vsX", t: "Prema indeksu", sets: ["pregled", "trziste"], r: vsCell },
   { k: "spark", t: "Kretanje", nosort: true, sets: ["pregled"], r: sparkSvg },
@@ -1018,7 +1027,7 @@ async function renderDetail(code) {
           <div class="ticker" style="font-size:13px">${esc(s.oznaka)} ${marketChip(s)} ${pickChip(s)} ${s.sektor ? `<span class="muted">${esc(s.sektor)}</span>` : ""}</div>
         </div>
         <div>
-          <div class="bigprice">${s.cijena_eur == null ? fmt(s.cijena) : fmt(s.cijena_eur)} <small>${s.cijena_eur == null ? esc(s.valuta || "") : "EUR"}</small></div>
+          <div class="bigprice"${valutaTip(s)}>${s.cijena_eur == null ? fmt(s.cijena) : fmt(s.cijena_eur)} <small>${s.cijena_eur == null ? esc(s.valuta || "") : "EUR"}</small></div>
           <div style="text-align:right">${s.valuta && s.valuta !== "EUR" ? `<span class="muted">${fmt(s.cijena)} ${esc(s.valuta)} · </span>` : ""}${pct(s.promjena_1d)} <span class="muted">danas</span></div>
         </div>
       </div>
@@ -1206,7 +1215,7 @@ async function renderForecast() {
     return `<tr class="main" data-o="${esc(t.oznaka)}">
       <td>${medal(i + 1)}</td>
       <td class="left"><div class="name">${esc(t.naziv)}</div><div class="ticker">${esc(t.oznaka)} ${marketChip(s)}</div></td>
-      <td><b>${fmt(danasEur(t))} €</b></td>
+      <td><b${valutaTip(s)}>${fmt(danasEur(t))} €</b></td>
       <td class="group-start">${two(eurOf(t, f.pes), f.pes_pct)}</td>
       <td>${two(eurOf(t, f.realna), f.realna_pct)}</td>
       <td>${two(eurOf(t, f.opt), f.opt_pct)}</td>
