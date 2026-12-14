@@ -1,6 +1,6 @@
 {
- "azurirano": "2026-12-12T07:46+00:00",
- "datum": "2026-12-11",
+ "azurirano": "2026-12-14T22:52+00:00",
+ "datum": "2026-12-14",
  "kvantil": 25,
  "valuta": "EUR",
  "trenutne": [
@@ -9,47 +9,47 @@
    "naziv": "Cheniere Energy",
    "burza": "NYSE",
    "valuta": "USD",
-   "cijena": 309.21,
-   "cijena_eur": 285.77634011090566,
-   "eur_tecaj": 0.9242144177449167,
+   "cijena": 314,
+   "cijena_eur": 291.9843779058955,
+   "eur_tecaj": 0.9298865538404315,
    "info": {
-    "volatilnost_nedavna": 29.65698398914852,
-    "volatilnost_povijesna": 31.980664221595557,
-    "beta": -0.31917766,
+    "volatilnost_nedavna": 27.580401491015788,
+    "volatilnost_povijesna": 32.00531154021848,
+    "beta": -0.23077561,
     "vijesti_raspolozenje": 0.0,
     "vijesti_broj": 10,
     "indeks": "SP:SPX",
     "indeks_naziv": "S&P 500",
-    "tecaj_volatilnost": 5.561985697257551,
-    "tecaj_korelacija": 0.1400612326598703
+    "tecaj_volatilnost": 5.575758823720845,
+    "tecaj_korelacija": 0.14307303637405047
    },
    "horizonti": {
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 271.17262900711734,
-     "realna": 288.5190357335257,
-     "opt": 306.97505970788313,
-     "pes_pct": -5.110189002392862,
-     "realna_pct": 0.9597350226948853,
-     "opt_pct": 7.4179407535104325,
-     "volatilnost": 31.84527932501583,
-     "volatilnost_lokalno": 30.586456082127338,
+     "pes": 277.3782897842311,
+     "realna": 294.4350451222656,
+     "opt": 312.54066734489976,
+     "pes_pct": -5.002352600649019,
+     "realna_pct": 0.8393144982434375,
+     "opt_pct": 7.040201803409296,
+     "volatilnost": 30.648996834624224,
+     "volatilnost_lokalno": 29.350365510696864,
      "indeks_ocekivano_pct": 0.2846393136249459,
-     "prema_indeksu_pct": 0.6750957090699394,
-     "prosjek_pct": 1.3872437312091446,
+     "prema_indeksu_pct": 0.5546751846184916,
+     "prosjek_pct": 1.2347734073458816,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
        0.67
       ],
       [
-       "Kolebanje cijene",
-       -0.43
+       "Momentum",
+       0.4
       ],
       [
-       "Momentum",
-       0.36
+       "Kolebanje cijene",
+       -0.4
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -60,10 +60,6 @@
        0.22
       ],
       [
-       "Revizije prognoza analitičara",
-       0.17
-      ],
-      [
        "Stanje tržišta (S&P 500 u padu)",
        -0.17
       ],
@@ -72,34 +68,34 @@
        -0.06
       ],
       [
+       "Ciljna cijena analitičara",
+       -0.05
+      ],
+      [
        "Ocjena vrijednosti",
        -0.05
       ],
       [
        "Kvaliteta tvrtke",
        0.03
-      ],
-      [
-       "Ciljna cijena analitičara",
-       -0.03
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 263.48590022751563,
-     "realna": 293.81210107974465,
-     "opt": 327.6287295310809,
-     "pes_pct": -7.799959882871843,
-     "realna_pct": 2.8119056202204895,
-     "opt_pct": 14.6451555100513,
-     "volatilnost": 32.30311329045501,
-     "volatilnost_lokalno": 31.05119212861674,
+     "pes": 268.90435641881464,
+     "realna": 299.06324533217855,
+     "opt": 332.6045955511228,
+     "pes_pct": -7.9045398430594656,
+     "realna_pct": 2.4243993726830615,
+     "opt_pct": 13.911777724738062,
+     "volatilnost": 31.519918519257807,
+     "volatilnost_lokalno": 30.235347520537402,
      "indeks_ocekivano_pct": 0.851757463891345,
-     "prema_indeksu_pct": 1.9601481563291445,
-     "prosjek_pct": 4.161731193627434,
+     "prema_indeksu_pct": 1.5726419087917165,
+     "prosjek_pct": 3.7043202220376448,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -107,11 +103,11 @@
       ],
       [
        "Kolebanje cijene",
-       -1.35
+       -1.28
       ],
       [
        "Momentum",
-       1.08
+       1.19
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -122,10 +118,6 @@
        0.65
       ],
       [
-       "Revizije prognoza analitičara",
-       0.5
-      ],
-      [
        "Stanje tržišta (S&P 500 u padu)",
        -0.5
       ],
@@ -134,34 +126,34 @@
        -0.18
       ],
       [
+       "Ciljna cijena analitičara",
+       -0.15
+      ],
+      [
        "Ocjena vrijednosti",
        -0.15
       ],
       [
        "Kvaliteta tvrtke",
        0.1
-      ],
-      [
-       "Ciljna cijena analitičara",
-       -0.09
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 258.15113715213374,
-     "realna": 301.47968078658255,
-     "opt": 352.08056385053374,
-     "pes_pct": -9.666721516571663,
-     "realna_pct": 5.494975780564149,
-     "opt_pct": 23.201439179288386,
-     "volatilnost": 32.53210367367128,
-     "volatilnost_lokalno": 31.283560151861444,
+     "pes": 262.49537074003877,
+     "realna": 305.7114321301343,
+     "opt": 356.04239218227946,
+     "pes_pct": -10.099515384128122,
+     "realna_pct": 4.701297488135814,
+     "opt_pct": 21.93884985758705,
+     "volatilnost": 31.955669083511296,
+     "volatilnost_lokalno": 30.677838525457666,
      "indeks_ocekivano_pct": 1.6970516634059019,
-     "prema_indeksu_pct": 3.7979241171582467,
-     "prosjek_pct": 8.323462387254867,
+     "prema_indeksu_pct": 3.004245824729912,
+     "prosjek_pct": 7.4086404440752895,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -169,11 +161,11 @@
       ],
       [
        "Kolebanje cijene",
-       -2.83
+       -2.71
       ],
       [
        "Momentum",
-       2.16
+       2.38
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -184,10 +176,6 @@
        1.29
       ],
       [
-       "Revizije prognoza analitičara",
-       1.0
-      ],
-      [
        "Stanje tržišta (S&P 500 u padu)",
        -1.0
       ],
@@ -196,34 +184,34 @@
        -0.36
       ],
       [
+       "Ciljna cijena analitičara",
+       -0.31
+      ],
+      [
        "Ocjena vrijednosti",
-       -0.29
+       -0.3
       ],
       [
        "Kvaliteta tvrtke",
        0.2
-      ],
-      [
-       "Ciljna cijena analitičara",
-       -0.18
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 253.29523984457953,
-     "realna": 315.9317807449446,
-     "opt": 394.0575043807232,
-     "pes_pct": -11.365916525392095,
-     "realna_pct": 10.552112404524472,
-     "opt_pct": 37.890178111944174,
-     "volatilnost": 32.76114162249959,
-     "volatilnost_lokalno": 31.515928175106154,
+     "pes": 255.6816929756059,
+     "realna": 318.11448132306646,
+     "opt": 395.7922135516313,
+     "pes_pct": -12.433091520392814,
+     "realna_pct": 8.949144335931747,
+     "opt_pct": 35.55253071765103,
+     "volatilnost": 32.39160240352396,
+     "volatilnost_lokalno": 31.120329530377937,
      "indeks_ocekivano_pct": 3.3683805455034133,
-     "prema_indeksu_pct": 7.183731859021059,
-     "prosjek_pct": 16.646924774509735,
+     "prema_indeksu_pct": 5.580763790428334,
+     "prosjek_pct": 14.817280888150579,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -231,11 +219,11 @@
       ],
       [
        "Kolebanje cijene",
-       -6.09
+       -5.87
       ],
       [
        "Momentum",
-       4.32
+       4.76
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -246,10 +234,6 @@
        2.59
       ],
       [
-       "Revizije prognoza analitičara",
-       2.0
-      ],
-      [
        "Stanje tržišta (S&P 500 u padu)",
        -2.0
       ],
@@ -258,19 +242,19 @@
        -0.71
       ],
       [
+       "Ciljna cijena analitičara",
+       -0.62
+      ],
+      [
        "Ocjena vrijednosti",
-       -0.58
+       -0.6
       ],
       [
        "Kvaliteta tvrtke",
        0.4
-      ],
-      [
-       "Ciljna cijena analitičara",
-       -0.36
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -283,11 +267,11 @@
    "cijena_eur": 1178.0,
    "eur_tecaj": 1.0,
    "info": {
-    "volatilnost_nedavna": 28.043618287401284,
-    "volatilnost_povijesna": 29.021809143700644,
+    "volatilnost_nedavna": 23.835076095297776,
+    "volatilnost_povijesna": 26.91753804764889,
     "beta": null,
-    "vijesti_raspolozenje": 0.0,
-    "vijesti_broj": 3,
+    "vijesti_raspolozenje": -0.2,
+    "vijesti_broj": 4,
     "indeks": "ZSE",
     "indeks_naziv": "Zagrebačka burza"
    },
@@ -295,37 +279,37 @@
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 1124.3294540209197,
-     "realna": 1188.3335541052702,
-     "opt": 1255.9811812829983,
-     "pes_pct": -4.556073512655379,
-     "realna_pct": 0.8772117237071386,
-     "opt_pct": 6.619794675976087,
-     "volatilnost": 28.434894629921033,
-     "volatilnost_lokalno": 28.434894629921033,
-     "indeks_ocekivano_pct": 0.39285715301045077,
-     "prema_indeksu_pct": 0.48435457069668786,
-     "prosjek_pct": 1.217633108265802,
+     "pes": 1128.124280339313,
+     "realna": 1184.5535466599588,
+     "opt": 1243.8054293828761,
+     "pes_pct": -4.233932059481072,
+     "realna_pct": 0.5563282393852953,
+     "opt_pct": 5.586199438274719,
+     "volatilnost": 25.068060876238217,
+     "volatilnost_lokalno": 25.068060876238217,
+     "indeks_ocekivano_pct": 0.3096126611754624,
+     "prema_indeksu_pct": 0.24671557820983292,
+     "prosjek_pct": 0.8199664415991352,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
        0.67
       ],
       [
+       "Vijesti zadnjih dana",
+       -0.3
+      ],
+      [
        "Kolebanje cijene",
-       -0.34
+       -0.26
       ],
       [
        "Momentum",
-       0.25
+       0.23
       ],
       [
        "Kvaliteta tvrtke",
        0.14
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.08
       ],
       [
        "Ocjena vrijednosti",
@@ -340,22 +324,22 @@
        0.03
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 1097.3458086076632,
-     "realna": 1208.5839286770813,
-     "opt": 1331.098274763418,
-     "pes_pct": -6.846705551132148,
-     "realna_pct": 2.5962588011104737,
-     "opt_pct": 12.996457959543118,
-     "volatilnost": 28.630532801180898,
-     "volatilnost_lokalno": 28.630532801180898,
-     "indeks_ocekivano_pct": 1.1757191261178246,
-     "prema_indeksu_pct": 1.420539674992649,
-     "prosjek_pct": 3.6528993247974064,
+     "pes": 1105.239508548617,
+     "realna": 1205.243837067299,
+     "opt": 1314.2967615193684,
+     "pes_pct": -6.176612177536745,
+     "realna_pct": 2.3127196152206153,
+     "opt_pct": 11.570183490608521,
+     "volatilnost": 25.68455326670844,
+     "volatilnost_lokalno": 25.68455326670844,
+     "indeks_ocekivano_pct": 0.9265178474820779,
+     "prema_indeksu_pct": 1.3862017677385374,
+     "prosjek_pct": 3.159899324797406,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -363,23 +347,23 @@
       ],
       [
        "Kolebanje cijene",
-       -1.06
+       -0.85
       ],
       [
        "Momentum",
-       0.75
+       0.7
       ],
       [
        "Kvaliteta tvrtke",
        0.42
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
+       "Ocjena vrijednosti",
        0.25
       ],
       [
-       "Ocjena vrijednosti",
-       0.24
+       "Vijesti zadnjih dana",
+       -0.2
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -390,22 +374,22 @@
        0.08
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 1079.6983560050721,
-     "realna": 1238.248193824214,
-     "opt": 1420.0805076540523,
-     "pes_pct": -8.344791510605088,
-     "realna_pct": 5.1144476930572225,
-     "opt_pct": 20.55012798421496,
-     "volatilnost": 28.72835188681083,
-     "volatilnost_lokalno": 28.72835188681083,
-     "indeks_ocekivano_pct": 2.3429049470523378,
-     "prema_indeksu_pct": 2.7715427460048847,
-     "prosjek_pct": 7.305798649594813,
+     "pes": 1090.4476779842669,
+     "realna": 1234.3659229284635,
+     "opt": 1397.278624595339,
+     "pes_pct": -7.432285400316907,
+     "realna_pct": 4.784883100888249,
+     "opt_pct": 18.614484261064423,
+     "volatilnost": 25.992799461943555,
+     "volatilnost_lokalno": 25.992799461943555,
+     "indeks_ocekivano_pct": 1.8460947288627683,
+     "prema_indeksu_pct": 2.9387883720254804,
+     "prosjek_pct": 6.569798649594812,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -413,19 +397,15 @@
       ],
       [
        "Kolebanje cijene",
-       -2.19
+       -1.78
       ],
       [
        "Momentum",
-       1.49
+       1.4
       ],
       [
        "Kvaliteta tvrtke",
        0.83
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.5
       ],
       [
        "Ocjena vrijednosti",
@@ -438,24 +418,28 @@
       [
        "Ciljna cijena analitičara",
        0.16
+      ],
+      [
+       "Vijesti zadnjih dana",
+       -0.15
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 1066.3268809122408,
-     "realna": 1295.1797515805147,
-     "opt": 1573.1485522235669,
-     "pes_pct": -9.479891263816576,
-     "realna_pct": 9.947347332811084,
-     "opt_pct": 33.544019713375796,
-     "volatilnost": 28.826170972440774,
-     "volatilnost_lokalno": 28.826170972440774,
-     "indeks_ocekivano_pct": 4.651846588570807,
-     "prema_indeksu_pct": 5.295500744240277,
-     "prosjek_pct": 14.611597299189626,
+     "pes": 1080.0975808115995,
+     "realna": 1289.751090699926,
+     "opt": 1540.0996220283216,
+     "pes_pct": -8.310901459117193,
+     "realna_pct": 9.486510246173685,
+     "opt_pct": 30.738507812251402,
+     "volatilnost": 26.30104565717867,
+     "volatilnost_lokalno": 26.30104565717867,
+     "indeks_ocekivano_pct": 3.6645650169805144,
+     "prema_indeksu_pct": 5.821945229193171,
+     "prosjek_pct": 13.339597299189625,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -463,19 +447,15 @@
       ],
       [
        "Kolebanje cijene",
-       -4.66
+       -3.85
       ],
       [
        "Momentum",
-       2.99
+       2.81
       ],
       [
        "Kvaliteta tvrtke",
        1.66
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       1.0
       ],
       [
        "Ocjena vrijednosti",
@@ -488,9 +468,13 @@
       [
        "Ciljna cijena analitičara",
        0.32
+      ],
+      [
+       "Vijesti zadnjih dana",
+       -0.1
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -499,15 +483,15 @@
    "naziv": "Adris grupa (povlaštena)",
    "burza": "ZSE",
    "valuta": "EUR",
-   "cijena": 111,
-   "cijena_eur": 111.0,
+   "cijena": 109,
+   "cijena_eur": 109.0,
    "eur_tecaj": 1.0,
    "info": {
-    "volatilnost_nedavna": 26.12227380638016,
-    "volatilnost_povijesna": 28.061136903190082,
+    "volatilnost_nedavna": 23.041599131793216,
+    "volatilnost_povijesna": 26.52079956589661,
     "beta": null,
     "vijesti_raspolozenje": null,
-    "vijesti_broj": 0,
+    "vijesti_broj": 1,
     "indeks": "ZSE",
     "indeks_naziv": "Zagrebačka burza"
    },
@@ -515,17 +499,17 @@
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 105.55483766190788,
-     "realna": 111.23031087214969,
-     "opt": 117.21094296353479,
-     "pes_pct": -4.905551655938845,
-     "realna_pct": 0.20748727220691876,
-     "opt_pct": 5.595444111292602,
-     "volatilnost": 26.897819045104125,
-     "volatilnost_lokalno": 26.897819045104125,
-     "indeks_ocekivano_pct": 0.39285715301045077,
-     "prema_indeksu_pct": -0.185369880803532,
-     "prosjek_pct": 0.5100238095238092,
+     "pes": 104.12627682456093,
+     "realna": 109.19966710103397,
+     "opt": 114.52025039815804,
+     "pes_pct": -4.4713056655404255,
+     "realna_pct": 0.18318082663666413,
+     "opt_pct": 5.0644499065670034,
+     "volatilnost": 24.433279305434574,
+     "volatilnost_lokalno": 24.433279305434574,
+     "indeks_ocekivano_pct": 0.3096126611754624,
+     "prema_indeksu_pct": -0.12643183453879825,
+     "prosjek_pct": 0.4326904761904758,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -533,7 +517,7 @@
       ],
       [
        "Kolebanje cijene",
-       -0.3
+       -0.25
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -541,37 +525,33 @@
       ],
       [
        "Momentum",
-       0.17
+       0.18
       ],
       [
        "Kvaliteta tvrtke",
        -0.13
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.08
-      ],
-      [
        "Ocjena vrijednosti",
        -0.05
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 101.8386284765115,
-     "realna": 111.65444018178005,
-     "opt": 122.41635810307551,
-     "pes_pct": -8.253487858998643,
-     "realna_pct": 0.5895857493513956,
-     "opt_pct": 10.285007300068028,
-     "volatilnost": 27.285591664466114,
-     "volatilnost_lokalno": 27.285591664466114,
-     "indeks_ocekivano_pct": 1.1757191261178246,
-     "prema_indeksu_pct": -0.586133376766429,
-     "prosjek_pct": 1.5300714285714276,
+     "pes": 100.64555556379334,
+     "realna": 109.54677873373528,
+     "opt": 119.23523759905663,
+     "pes_pct": -7.664627923125378,
+     "realna_pct": 0.5016318658121799,
+     "opt_pct": 9.39012623766664,
+     "volatilnost": 25.12911939225525,
+     "volatilnost_lokalno": 25.12911939225525,
+     "indeks_ocekivano_pct": 0.9265178474820779,
+     "prema_indeksu_pct": -0.424885981669898,
+     "prosjek_pct": 1.2980714285714274,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -579,7 +559,7 @@
       ],
       [
        "Kolebanje cijene",
-       -0.94
+       -0.8
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -587,37 +567,33 @@
       ],
       [
        "Momentum",
-       0.52
+       0.53
       ],
       [
        "Kvaliteta tvrtke",
        -0.39
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.25
-      ],
-      [
        "Ocjena vrijednosti",
-       -0.16
+       -0.15
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 98.46834270526853,
-     "realna": 112.25742839096975,
-     "opt": 127.97747867731147,
-     "pes_pct": -11.289781346604933,
-     "realna_pct": 1.1328183702430161,
-     "opt_pct": 15.295025835415732,
-     "volatilnost": 27.479477974147105,
-     "volatilnost_lokalno": 27.479477974147105,
-     "indeks_ocekivano_pct": 2.3429049470523378,
-     "prema_indeksu_pct": -1.2100865768093216,
-     "prosjek_pct": 3.0601428571428553,
+     "pes": 97.4404870738371,
+     "realna": 110.02977883377213,
+     "opt": 124.24560461232988,
+     "pes_pct": -10.605057730424672,
+     "realna_pct": 0.9447512236441469,
+     "opt_pct": 13.986793222320992,
+     "volatilnost": 25.47703943566559,
+     "volatilnost_lokalno": 25.47703943566559,
+     "indeks_ocekivano_pct": 1.8460947288627683,
+     "prema_indeksu_pct": -0.9013435052186214,
+     "prosjek_pct": 2.596142857142855,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -625,7 +601,7 @@
       ],
       [
        "Kolebanje cijene",
-       -1.93
+       -1.65
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -633,37 +609,33 @@
       ],
       [
        "Momentum",
-       1.04
+       1.06
       ],
       [
        "Kvaliteta tvrtke",
        -0.77
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.5
-      ],
-      [
        "Ocjena vrijednosti",
-       -0.32
+       -0.3
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 94.06522990725378,
-     "realna": 113.36837614410024,
-     "opt": 136.63272520805367,
-     "pes_pct": -15.256549633104699,
-     "realna_pct": 2.1336722018921117,
-     "opt_pct": 23.092545232480788,
-     "volatilnost": 27.6733642838281,
-     "volatilnost_lokalno": 27.6733642838281,
-     "indeks_ocekivano_pct": 4.651846588570807,
-     "prema_indeksu_pct": -2.5181743866786954,
-     "prosjek_pct": 6.1202857142857106,
+     "pes": 93.17081537132005,
+     "realna": 110.89915086220974,
+     "opt": 132.00079459372134,
+     "pes_pct": -14.522187732733904,
+     "realna_pct": 1.7423402405593924,
+     "opt_pct": 21.101646416258113,
+     "volatilnost": 25.824959479075936,
+     "volatilnost_lokalno": 25.824959479075936,
+     "indeks_ocekivano_pct": 3.6645650169805144,
+     "prema_indeksu_pct": -1.922224776421122,
+     "prosjek_pct": 5.19228571428571,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -671,7 +643,7 @@
       ],
       [
        "Kolebanje cijene",
-       -3.99
+       -3.45
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -679,22 +651,18 @@
       ],
       [
        "Momentum",
-       2.09
+       2.11
       ],
       [
        "Kvaliteta tvrtke",
        -1.54
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       1.0
-      ],
-      [
        "Ocjena vrijednosti",
-       -0.64
+       -0.59
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -703,12 +671,12 @@
    "naziv": "Dalekovod",
    "burza": "ZSE",
    "valuta": "EUR",
-   "cijena": 14.3,
-   "cijena_eur": 14.3,
+   "cijena": 14.25,
+   "cijena_eur": 14.25,
    "eur_tecaj": 1.0,
    "info": {
-    "volatilnost_nedavna": 31.992256498705,
-    "volatilnost_povijesna": 30.996128249352502,
+    "volatilnost_nedavna": 28.531951613882036,
+    "volatilnost_povijesna": 29.265975806941018,
     "beta": null,
     "vijesti_raspolozenje": null,
     "vijesti_broj": 0,
@@ -719,17 +687,17 @@
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 13.534145765951276,
-     "realna": 14.3928507390568,
-     "opt": 15.306038222073754,
-     "pes_pct": -5.355624014326743,
-     "realna_pct": 0.64930586753007,
-     "opt_pct": 7.035232322194074,
-     "volatilnost": 31.593805198964002,
-     "volatilnost_lokalno": 31.593805198964002,
-     "indeks_ocekivano_pct": 0.39285715301045077,
-     "prema_indeksu_pct": 0.25644871451961926,
-     "prosjek_pct": 1.0687816091954023,
+     "pes": 13.55095273899305,
+     "realna": 14.333259164950727,
+     "opt": 15.160728713818102,
+     "pes_pct": -4.905594814083858,
+     "realna_pct": 0.5842748417594912,
+     "opt_pct": 6.391078693460361,
+     "volatilnost": 28.82556129110563,
+     "volatilnost_lokalno": 28.82556129110563,
+     "indeks_ocekivano_pct": 0.3096126611754624,
+     "prema_indeksu_pct": 0.2746621805840288,
+     "prosjek_pct": 0.9331149425287357,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -737,19 +705,15 @@
       ],
       [
        "Kolebanje cijene",
-       -0.42
-      ],
-      [
-       "Momentum",
-       0.17
+       -0.35
       ],
       [
        "Kvaliteta tvrtke",
        0.14
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.08
+       "Momentum",
+       0.12
       ],
       [
        "Ocjena vrijednosti",
@@ -760,22 +724,22 @@
        -0.06
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 13.11324551532332,
-     "realna": 14.577794379481718,
-     "opt": 16.205910941125936,
-     "pes_pct": -8.298982410326438,
-     "realna_pct": 1.9426180383336877,
-     "opt_pct": 13.328048539342197,
-     "volatilnost": 31.3945795490935,
-     "volatilnost_lokalno": 31.3945795490935,
-     "indeks_ocekivano_pct": 1.1757191261178246,
-     "prema_indeksu_pct": 0.7668989122158631,
-     "prosjek_pct": 3.206344827586207,
+     "pes": 13.146629388451533,
+     "realna": 14.49600690248604,
+     "opt": 15.983885291655993,
+     "pes_pct": -7.742951659989239,
+     "realna_pct": 1.7263642279722102,
+     "opt_pct": 12.167616081796439,
+     "volatilnost": 28.972366129717425,
+     "volatilnost_lokalno": 28.972366129717425,
+     "indeks_ocekivano_pct": 0.9265178474820779,
+     "prema_indeksu_pct": 0.7998463804901323,
+     "prosjek_pct": 2.799344827586207,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -783,19 +747,15 @@
       ],
       [
        "Kolebanje cijene",
-       -1.26
-      ],
-      [
-       "Momentum",
-       0.51
+       -1.07
       ],
       [
        "Kvaliteta tvrtke",
        0.41
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.25
+       "Momentum",
+       0.35
       ],
       [
        "Ocjena vrijednosti",
@@ -806,22 +766,22 @@
        -0.19
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 12.790116986436207,
-     "realna": 14.84895973372166,
-     "opt": 17.239217233706025,
-     "pes_pct": -10.558622472474088,
-     "realna_pct": 3.838879256794825,
-     "opt_pct": 20.553966669272896,
-     "volatilnost": 31.29496672415825,
-     "volatilnost_lokalno": 31.29496672415825,
-     "indeks_ocekivano_pct": 2.3429049470523378,
-     "prema_indeksu_pct": 1.4959743097424871,
-     "prosjek_pct": 6.412689655172414,
+     "pes": 12.827758551663132,
+     "realna": 14.733757161039934,
+     "opt": 16.92295650921419,
+     "pes_pct": -9.980641742714857,
+     "realna_pct": 3.394787095017082,
+     "opt_pct": 18.757589538345186,
+     "volatilnost": 29.04576854902332,
+     "volatilnost_lokalno": 29.04576854902332,
+     "indeks_ocekivano_pct": 1.8460947288627683,
+     "prema_indeksu_pct": 1.548692366154314,
+     "prosjek_pct": 5.598689655172414,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -829,19 +789,15 @@
       ],
       [
        "Kolebanje cijene",
-       -2.57
-      ],
-      [
-       "Momentum",
-       1.02
+       -2.2
       ],
       [
        "Kvaliteta tvrtke",
        0.82
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.5
+       "Momentum",
+       0.7
       ],
       [
        "Ocjena vrijednosti",
@@ -852,22 +808,22 @@
        -0.38
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 12.451781301324814,
-     "realna": 15.3677806726855,
-     "opt": 18.966658431323292,
-     "pes_pct": -12.924606284441865,
-     "realna_pct": 7.466997711087409,
-     "opt_pct": 32.63397504421883,
-     "volatilnost": 31.195353899223004,
-     "volatilnost_lokalno": 31.195353899223004,
-     "indeks_ocekivano_pct": 4.651846588570807,
-     "prema_indeksu_pct": 2.8151511225166015,
-     "prosjek_pct": 12.825379310344829,
+     "pes": 12.479551259134855,
+     "realna": 15.187872218556874,
+     "opt": 18.483954890474404,
+     "pes_pct": -12.424201690281722,
+     "realna_pct": 6.581559428469297,
+     "opt_pct": 29.711964143680024,
+     "volatilnost": 29.11917096832922,
+     "volatilnost_lokalno": 29.11917096832922,
+     "indeks_ocekivano_pct": 3.6645650169805144,
+     "prema_indeksu_pct": 2.9169944114887825,
+     "prosjek_pct": 11.197379310344829,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -875,30 +831,26 @@
       ],
       [
        "Kolebanje cijene",
-       -5.36
-      ],
-      [
-       "Momentum",
-       2.04
+       -4.62
       ],
       [
        "Kvaliteta tvrtke",
        1.63
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       1.0
+       "Momentum",
+       1.4
       ],
       [
        "Ocjena vrijednosti",
-       0.91
+       0.92
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
        -0.76
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -907,15 +859,15 @@
    "naziv": "Atlantic Grupa",
    "burza": "ZSE",
    "valuta": "EUR",
-   "cijena": 55,
-   "cijena_eur": 55.0,
+   "cijena": 54.5,
+   "cijena_eur": 54.5,
    "eur_tecaj": 1.0,
    "info": {
     "volatilnost_nedavna": 12,
     "volatilnost_povijesna": 21.0,
     "beta": null,
-    "vijesti_raspolozenje": null,
-    "vijesti_broj": 0,
+    "vijesti_raspolozenje": 0.0,
+    "vijesti_broj": 3,
     "indeks": "ZSE",
     "indeks_naziv": "Zagrebačka burza"
    },
@@ -923,17 +875,17 @@
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 53.59902395690987,
-     "realna": 55.252046010775416,
-     "opt": 56.95604813309823,
-     "pes_pct": -2.5472291692547833,
-     "realna_pct": 0.4582654741371206,
-     "opt_pct": 3.5564511510876917,
+     "pes": 53.04855708166586,
+     "realna": 54.68460244794411,
+     "opt": 56.37110431271674,
+     "pes_pct": -2.663198015292001,
+     "realna_pct": 0.3387200879708452,
+     "opt_pct": 3.433218922416037,
      "volatilnost": 15.6,
      "volatilnost_lokalno": 15.6,
-     "indeks_ocekivano_pct": 0.39285715301045077,
-     "prema_indeksu_pct": 0.06540832112666983,
-     "prosjek_pct": 0.5601818181818183,
+     "indeks_ocekivano_pct": 0.3096126611754624,
+     "prema_indeksu_pct": 0.029107426795382807,
+     "prosjek_pct": 0.44051515151515164,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -945,7 +897,7 @@
       ],
       [
        "Momentum",
-       0.14
+       0.1
       ],
       [
        "Kvaliteta tvrtke",
@@ -956,30 +908,26 @@
        -0.1
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.08
-      ],
-      [
        "Ocjena vrijednosti",
-       0.03
+       0.04
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 52.53785105338762,
-     "realna": 55.7130544681369,
-     "opt": 59.08015603865183,
-     "pes_pct": -4.476634448386141,
-     "realna_pct": 1.2964626693398262,
-     "opt_pct": 7.418465524821505,
+     "pes": 51.87642694958228,
+     "realna": 55.01165621177503,
+     "opt": 58.336367732182346,
+     "pes_pct": -4.813895505353615,
+     "realna_pct": 0.9388187372018963,
+     "opt_pct": 7.039206848041002,
      "volatilnost": 17.4,
      "volatilnost_lokalno": 17.4,
-     "indeks_ocekivano_pct": 1.1757191261178246,
-     "prema_indeksu_pct": 0.12074354322200165,
-     "prosjek_pct": 1.6805454545454552,
+     "indeks_ocekivano_pct": 0.9265178474820779,
+     "prema_indeksu_pct": 0.012300889719818464,
+     "prosjek_pct": 1.321545454545455,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -990,42 +938,38 @@
        -0.8
       ],
       [
-       "Momentum",
-       0.43
-      ],
-      [
        "Kolebanje cijene",
        -0.38
+      ],
+      [
+       "Momentum",
+       0.32
       ],
       [
        "Kvaliteta tvrtke",
        -0.31
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.25
-      ],
-      [
        "Ocjena vrijednosti",
-       0.1
+       0.11
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 51.66290427618042,
-     "realna": 56.37463614909649,
-     "opt": 61.51608480919848,
-     "pes_pct": -6.0674467705810535,
-     "realna_pct": 2.4993384529027107,
-     "opt_pct": 11.84742692581542,
+     "pes": 50.837626577171086,
+     "realna": 55.47409192581973,
+     "opt": 60.53340964537101,
+     "pes_pct": -6.719951234548461,
+     "realna_pct": 1.7873246345316174,
+     "opt_pct": 11.070476413524787,
      "volatilnost": 18.299999999999997,
      "volatilnost_lokalno": 18.299999999999997,
-     "indeks_ocekivano_pct": 2.3429049470523378,
-     "prema_indeksu_pct": 0.15643350585037297,
-     "prosjek_pct": 3.3610909090909105,
+     "indeks_ocekivano_pct": 1.8460947288627683,
+     "prema_indeksu_pct": -0.05877009433115088,
+     "prosjek_pct": 2.64309090909091,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -1036,42 +980,38 @@
        -1.59
       ],
       [
-       "Momentum",
-       0.86
-      ],
-      [
        "Kolebanje cijene",
        -0.86
+      ],
+      [
+       "Momentum",
+       0.63
       ],
       [
        "Kvaliteta tvrtke",
        -0.61
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.5
-      ],
-      [
        "Ocjena vrijednosti",
-       0.2
+       0.22
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 50.62563119955608,
-     "realna": 57.62520308291249,
-     "opt": 65.59254574540545,
-     "pes_pct": -7.953397818988939,
-     "realna_pct": 4.773096514386355,
-     "opt_pct": 19.259174082555354,
+     "pes": 49.49039782254503,
+     "realna": 56.33301072211214,
+     "opt": 64.12169302813678,
+     "pes_pct": -9.191930600834809,
+     "realna_pct": 3.3633224258938332,
+     "opt_pct": 17.654482620434454,
      "volatilnost": 19.200000000000003,
      "volatilnost_lokalno": 19.200000000000003,
-     "indeks_ocekivano_pct": 4.651846588570807,
-     "prema_indeksu_pct": 0.1212499258155475,
-     "prosjek_pct": 6.722181818181821,
+     "indeks_ocekivano_pct": 3.6645650169805144,
+     "prema_indeksu_pct": -0.30124259108668117,
+     "prosjek_pct": 5.28618181818182,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -1083,26 +1023,22 @@
       ],
       [
        "Kolebanje cijene",
-       -1.95
+       -1.92
       ],
       [
        "Momentum",
-       1.73
+       1.26
       ],
       [
        "Kvaliteta tvrtke",
        -1.22
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       1.0
-      ],
-      [
        "Ocjena vrijednosti",
-       0.4
+       0.43
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -1111,39 +1047,39 @@
    "naziv": "Palantir",
    "burza": "NASDAQ",
    "valuta": "USD",
-   "cijena": 179.83,
-   "cijena_eur": 166.20147874306838,
-   "eur_tecaj": 0.9242144177449167,
+   "cijena": 175.89,
+   "cijena_eur": 163.5577459549935,
+   "eur_tecaj": 0.9298865538404315,
    "info": {
-    "volatilnost_nedavna": 60.64715028216641,
-    "volatilnost_povijesna": 60.33407022494119,
-    "beta": 2.469935,
-    "vijesti_raspolozenje": -0.1348314606741573,
+    "volatilnost_nedavna": 58.87175685267695,
+    "volatilnost_povijesna": 60.37454018679244,
+    "beta": 2.3554997,
+    "vijesti_raspolozenje": 0.030612244897959183,
     "vijesti_broj": 22,
     "indeks": "SP:SPX",
     "indeks_naziv": "S&P 500",
-    "tecaj_volatilnost": 5.561985697257551,
-    "tecaj_korelacija": -0.004084494926013254
+    "tecaj_volatilnost": 5.575758823720845,
+    "tecaj_korelacija": -0.00798165434823119
    },
    "horizonti": {
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 147.17915113549654,
-     "realna": 165.66113597347822,
-     "opt": 186.46399140295367,
-     "pes_pct": -11.445341973748945,
-     "realna_pct": -0.32511309386450415,
-     "opt_pct": 12.191535727073276,
-     "volatilnost": 60.754328344734695,
-     "volatilnost_lokalno": 60.52191825927632,
+     "pes": 145.62433379757758,
+     "realna": 163.5715368094513,
+     "opt": 183.7306098264928,
+     "pes_pct": -10.964575265270948,
+     "realna_pct": 0.008431795374330697,
+     "opt_pct": 12.333786916487789,
+     "volatilnost": 59.689344439677846,
+     "volatilnost_lokalno": 59.47287018632315,
      "indeks_ocekivano_pct": 0.2846393136249459,
-     "prema_indeksu_pct": -0.60975240748945,
-     "prosjek_pct": 1.2196890432490592,
+     "prema_indeksu_pct": -0.2762075182506152,
+     "prosjek_pct": 1.5041388724652263,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -1.54
+       -1.5
       ],
       [
        "Dugoročni prinos dionica",
@@ -1162,16 +1098,12 @@
        0.21
       ],
       [
-       "Vijesti zadnjih dana",
-       -0.2
-      ],
-      [
        "Stanje tržišta (S&P 500 u padu)",
        -0.17
       ],
       [
        "Ciljna cijena analitičara",
-       0.12
+       0.16
       ],
       [
        "Otkup ili izdavanje dionica",
@@ -1184,28 +1116,32 @@
       [
        "Ocjena vrijednosti",
        0.05
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.05
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 134.68726981290214,
-     "realna": 165.2791972398137,
-     "opt": 202.81956177584078,
-     "pes_pct": -18.961449181137667,
-     "realna_pct": -0.5549177481630196,
-     "opt_pct": 22.032344904331723,
-     "volatilnost": 60.69197554982697,
-     "volatilnost_lokalno": 60.45930224783128,
+     "pes": 133.3510024434612,
+     "realna": 163.2517071560348,
+     "opt": 199.8569144664616,
+     "pes_pct": -18.468549645972953,
+     "realna_pct": -0.1871136075957569,
+     "opt_pct": 22.19348787152926,
+     "volatilnost": 59.988593560712275,
+     "volatilnost_lokalno": 59.77342685314625,
      "indeks_ocekivano_pct": 0.851757463891345,
-     "prema_indeksu_pct": -1.4066752120543757,
-     "prosjek_pct": 4.130977242106728,
+     "prema_indeksu_pct": -1.038871071487113,
+     "prosjek_pct": 4.405273760252822,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -4.69
+       -4.59
       ],
       [
        "Dugoročni prinos dionica",
@@ -1229,7 +1165,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       0.37
+       0.47
       ],
       [
        "Otkup ili izdavanje dionica",
@@ -1245,29 +1181,29 @@
       ],
       [
        "Vijesti zadnjih dana",
-       -0.13
+       0.03
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 123.07984355835869,
-     "realna": 164.37438096943296,
-     "opt": 219.52365503514125,
-     "pes_pct": -25.94539802583322,
-     "realna_pct": -1.0993270261210664,
-     "opt_pct": 32.082853110172294,
-     "volatilnost": 60.660799355720165,
-     "volatilnost_lokalno": 60.42799424210875,
+     "pes": 121.99942396045661,
+     "realna": 162.52589200520856,
+     "opt": 216.51467453363097,
+     "pes_pct": -25.40895984588377,
+     "realna_pct": -0.6308805148665164,
+     "opt_pct": 32.37812325514056,
+     "volatilnost": 60.138223011673055,
+     "volatilnost_lokalno": 59.92370518655778,
      "indeks_ocekivano_pct": 1.6970516634059019,
-     "prema_indeksu_pct": -2.7963786895269793,
-     "prosjek_pct": 8.430493810056154,
+     "prema_indeksu_pct": -2.3279321782724183,
+     "prosjek_pct": 8.772282214383194,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -9.53
+       -9.4
       ],
       [
        "Dugoročni prinos dionica",
@@ -1291,7 +1227,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       0.74
+       0.95
       ],
       [
        "Otkup ili izdavanje dionica",
@@ -1303,33 +1239,33 @@
       ],
       [
        "Ocjena vrijednosti",
-       0.3
+       0.31
       ],
       [
        "Vijesti zadnjih dana",
-       -0.1
+       0.02
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 107.49352764356647,
-     "realna": 161.8016548807046,
-     "opt": 243.5474590520754,
-     "pes_pct": -35.32336267011126,
-     "realna_pct": -2.6472832225310605,
-     "opt_pct": 46.53748022818529,
-     "volatilnost": 60.62962329745694,
-     "volatilnost_lokalno": 60.396686236386245,
+     "pes": 106.71762339197139,
+     "realna": 160.26388206502816,
+     "opt": 240.67732280932296,
+     "pes_pct": -34.75232691129341,
+     "realna_pct": -2.013884375046182,
+     "opt_pct": 47.151283727981074,
+     "volatilnost": 60.28785569056261,
+     "volatilnost_lokalno": 60.073983519969346,
      "indeks_ocekivano_pct": 3.3683805455034133,
-     "prema_indeksu_pct": -6.015663768034473,
-     "prosjek_pct": 16.995819080786465,
+     "prema_indeksu_pct": -5.382264920549595,
+     "prosjek_pct": 17.51395218386843,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -19.64
+       -19.53
       ],
       [
        "Dugoročni prinos dionica",
@@ -1353,7 +1289,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       1.47
+       1.89
       ],
       [
        "Otkup ili izdavanje dionica",
@@ -1365,218 +1301,14 @@
       ],
       [
        "Ocjena vrijednosti",
-       0.6
+       0.62
       ],
       [
        "Vijesti zadnjih dana",
-       -0.07
+       0.02
       ]
      ],
-     "cilj_datum": "2027-12-11"
-    }
-   }
-  },
-  {
-   "oznaka": "ZABA",
-   "naziv": "Zagrebačka banka",
-   "burza": "ZSE",
-   "valuta": "EUR",
-   "cijena": 23.1,
-   "cijena_eur": 23.1,
-   "eur_tecaj": 1.0,
-   "info": {
-    "volatilnost_nedavna": 14.982258018250006,
-    "volatilnost_povijesna": 22.491129009125004,
-    "beta": null,
-    "vijesti_raspolozenje": 0.0,
-    "vijesti_broj": 5,
-    "indeks": "ZSE",
-    "indeks_naziv": "Zagrebačka burza"
-   },
-   "horizonti": {
-    "1m": {
-     "dana": 30,
-     "naziv": "1 mjesec",
-     "pes": 22.323523039493285,
-     "realna": 23.119140019372818,
-     "opt": 23.943113024309536,
-     "pes_pct": -3.3613721234057037,
-     "realna_pct": 0.0828572267221439,
-     "opt_pct": 3.6498399320759045,
-     "volatilnost": 17.985806414600006,
-     "volatilnost_lokalno": 17.985806414600006,
-     "indeks_ocekivano_pct": 0.39285715301045077,
-     "prema_indeksu_pct": -0.30999992628830686,
-     "prosjek_pct": 0.21784704184704165,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       0.67
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -0.46
-      ],
-      [
-       "Momentum",
-       -0.17
-      ],
-      [
-       "Kvaliteta tvrtke",
-       0.14
-      ],
-      [
-       "Kolebanje cijene",
-       -0.13
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.08
-      ],
-      [
-       "Ocjena vrijednosti",
-       -0.05
-      ]
-     ],
-     "cilj_datum": "2027-01-10"
-    },
-    "3m": {
-     "dana": 91,
-     "naziv": "3 mjeseca",
-     "pes": 21.668916757927885,
-     "realna": 23.140855532460762,
-     "opt": 24.712781019766467,
-     "pes_pct": -6.195165550095738,
-     "realna_pct": 0.17686377688641564,
-     "opt_pct": 6.981736016305051,
-     "volatilnost": 19.487580612775005,
-     "volatilnost_lokalno": 19.487580612775005,
-     "indeks_ocekivano_pct": 1.1757191261178246,
-     "prema_indeksu_pct": -0.998855349231409,
-     "prosjek_pct": 0.653541125541125,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       2.0
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -1.37
-      ],
-      [
-       "Momentum",
-       -0.5
-      ],
-      [
-       "Kolebanje cijene",
-       -0.48
-      ],
-      [
-       "Kvaliteta tvrtke",
-       0.43
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.25
-      ],
-      [
-       "Ocjena vrijednosti",
-       -0.15
-      ]
-     ],
-     "cilj_datum": "2027-03-12"
-    },
-    "6m": {
-     "dana": 182,
-     "naziv": "6 mjeseci",
-     "pes": 21.032193135798412,
-     "realna": 23.163525495818973,
-     "opt": 25.51083997427772,
-     "pes_pct": -8.951544866673544,
-     "realna_pct": 0.275002146402481,
-     "opt_pct": 10.436536685184915,
-     "volatilnost": 20.2384677118625,
-     "volatilnost_lokalno": 20.2384677118625,
-     "indeks_ocekivano_pct": 2.3429049470523378,
-     "prema_indeksu_pct": -2.0679028006498568,
-     "prosjek_pct": 1.30708225108225,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       4.0
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -2.75
-      ],
-      [
-       "Kolebanje cijene",
-       -1.03
-      ],
-      [
-       "Momentum",
-       -1.0
-      ],
-      [
-       "Kvaliteta tvrtke",
-       0.85
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.5
-      ],
-      [
-       "Ocjena vrijednosti",
-       -0.3
-      ]
-     ],
-     "cilj_datum": "2027-06-11"
-    },
-    "1g": {
-     "dana": 365,
-     "naziv": "1 godina",
-     "pes": 20.126547459036413,
-     "realna": 23.187440157488123,
-     "opt": 26.71384062027467,
-     "pes_pct": -12.8720889219203,
-     "realna_pct": 0.37852882029489887,
-     "opt_pct": 15.644331689500724,
-     "volatilnost": 20.989354810950005,
-     "volatilnost_lokalno": 20.989354810950005,
-     "indeks_ocekivano_pct": 4.651846588570807,
-     "prema_indeksu_pct": -4.273317768275908,
-     "prosjek_pct": 2.6141645021645,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       8.0
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -5.5
-      ],
-      [
-       "Kolebanje cijene",
-       -2.24
-      ],
-      [
-       "Momentum",
-       -1.99
-      ],
-      [
-       "Kvaliteta tvrtke",
-       1.7
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       1.0
-      ],
-      [
-       "Ocjena vrijednosti",
-       -0.6
-      ]
-     ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -1585,39 +1317,39 @@
    "naziv": "Broadcom",
    "burza": "NASDAQ",
    "valuta": "USD",
-   "cijena": 350.8,
-   "cijena_eur": 324.21441774491683,
-   "eur_tecaj": 0.9242144177449167,
+   "cijena": 348.12,
+   "cijena_eur": 323.712107122931,
+   "eur_tecaj": 0.9298865538404315,
    "info": {
-    "volatilnost_nedavna": 64.3209661246312,
-    "volatilnost_povijesna": 50.051725788157384,
-    "beta": 2.121059,
-    "vijesti_raspolozenje": 0.21649484536082475,
-    "vijesti_broj": 18,
+    "volatilnost_nedavna": 61.60981658626858,
+    "volatilnost_povijesna": 49.72208799936378,
+    "beta": 1.8906318,
+    "vijesti_raspolozenje": 0.04819277108433735,
+    "vijesti_broj": 17,
     "indeks": "SP:SPX",
     "indeks_naziv": "S&P 500",
-    "tecaj_volatilnost": 5.561985697257551,
-    "tecaj_korelacija": -0.008845090020500646
+    "tecaj_volatilnost": 5.575758823720845,
+    "tecaj_korelacija": -0.015099936557904169
    },
    "horizonti": {
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 288.4129165119926,
-     "realna": 323.41471257842045,
-     "opt": 362.6643271638392,
-     "pes_pct": -11.04253829362144,
-     "realna_pct": -0.24665934724887872,
-     "opt_pct": 11.859407637193264,
-     "volatilnost": 58.8275785324508,
-     "volatilnost_lokalno": 58.61326999004167,
+     "pes": 288.1574172054474,
+     "realna": 322.0077651420411,
+     "opt": 359.8345717328693,
+     "pes_pct": -10.98342914433582,
+     "realna_pct": -0.5264993008873398,
+     "opt_pct": 11.158824095578424,
+     "volatilnost": 57.04362584922964,
+     "volatilnost_lokalno": 56.85472515150667,
      "indeks_ocekivano_pct": 0.2846393136249459,
-     "prema_indeksu_pct": -0.5312986608738357,
-     "prosjek_pct": 1.2021561151720217,
+     "prema_indeksu_pct": -0.8111386145122856,
+     "prosjek_pct": 0.8313696704239573,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -1.45
+       -1.36
       ],
       [
        "Dugoročni prinos dionica",
@@ -1628,24 +1360,28 @@
        0.33
       ],
       [
-       "Vijesti zadnjih dana",
-       0.32
-      ],
-      [
-       "Momentum",
-       -0.19
-      ],
-      [
        "Kvaliteta tvrtke",
        0.18
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -0.17
       ],
       [
        "Stanje tržišta (S&P 500 u padu)",
        -0.17
       ],
       [
+       "Momentum",
+       -0.14
+      ],
+      [
        "Ocjena vrijednosti",
        0.12
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.07
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -1660,26 +1396,26 @@
        -0.05
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 265.46907411976076,
-     "realna": 320.63781783621454,
-     "opt": 387.2715138953985,
-     "pes_pct": -18.11928785701792,
-     "realna_pct": -1.1031588087844546,
-     "opt_pct": 19.449195562947885,
-     "volatilnost": 55.98716377485092,
-     "volatilnost_lokalno": 55.75942192274691,
+     "pes": 265.35619395773614,
+     "realna": 319.0895093609306,
+     "opt": 383.70355508044486,
+     "pes_pct": -18.02710244106933,
+     "realna_pct": -1.4279965624655944,
+     "opt_pct": 18.532346068456395,
+     "volatilnost": 54.67795630196034,
+     "volatilnost_lokalno": 54.4771794341257,
      "indeks_ocekivano_pct": 0.851757463891345,
-     "prema_indeksu_pct": -1.9549162726757996,
-     "prosjek_pct": 2.8487363867531785,
+     "prema_indeksu_pct": -2.2797540263569394,
+     "prosjek_pct": 2.325434312476691,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -3.95
+       -3.75
       ],
       [
        "Dugoročni prinos dionica",
@@ -1690,24 +1426,24 @@
        1.0
       ],
       [
-       "Momentum",
-       -0.58
-      ],
-      [
        "Kvaliteta tvrtke",
        0.53
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -0.5
       ],
       [
        "Stanje tržišta (S&P 500 u padu)",
        -0.5
       ],
       [
-       "Ocjena vrijednosti",
-       0.37
+       "Momentum",
+       -0.43
       ],
       [
-       "Vijesti zadnjih dana",
-       0.22
+       "Ocjena vrijednosti",
+       0.37
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -1720,28 +1456,32 @@
       [
        "Otkup ili izdavanje dionica",
        -0.15
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.05
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 244.58426998798376,
-     "realna": 317.2886822677193,
-     "opt": 411.604997738128,
-     "pes_pct": -24.560952073261568,
-     "realna_pct": -2.1361590040842926,
-     "opt_pct": 26.954563156400944,
-     "volatilnost": 54.5674820742678,
-     "volatilnost_lokalno": 54.33249788909953,
+     "pes": 244.21635705961106,
+     "realna": 315.19581025334753,
+     "opt": 406.8048512287578,
+     "pes_pct": -24.55754613871489,
+     "realna_pct": -2.6308243288377775,
+     "opt_pct": 25.668716825062088,
+     "volatilnost": 53.49551640795568,
+     "volatilnost_lokalno": 53.28840657543522,
      "indeks_ocekivano_pct": 1.6970516634059019,
-     "prema_indeksu_pct": -3.8332106674901945,
-     "prosjek_pct": 5.426854216805326,
+     "prema_indeksu_pct": -4.32787599224368,
+     "prosjek_pct": 4.59062766109796,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -7.56
+       -7.22
       ],
       [
        "Dugoročni prinos dionica",
@@ -1752,16 +1492,20 @@
        2.0
       ],
       [
-       "Momentum",
-       -1.16
-      ],
-      [
        "Kvaliteta tvrtke",
        1.07
       ],
       [
+       "Revizije prognoza analitičara",
+       -1.0
+      ],
+      [
        "Stanje tržišta (S&P 500 u padu)",
        -1.0
+      ],
+      [
+       "Momentum",
+       -0.87
       ],
       [
        "Ocjena vrijednosti",
@@ -1781,29 +1525,29 @@
       ],
       [
        "Vijesti zadnjih dana",
-       0.16
+       0.04
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 217.62552673977942,
-     "realna": 311.45501099117416,
-     "opt": 445.73918016291765,
-     "pes_pct": -32.87604905004523,
-     "realna_pct": -3.9354840671463998,
-     "opt_pct": 37.48283721102534,
-     "volatilnost": 53.148188272928905,
-     "volatilnost_lokalno": 52.90557385545215,
+     "pes": 216.49546404761892,
+     "realna": 308.09798675768053,
+     "opt": 438.4589296672606,
+     "pes_pct": -33.12098643088321,
+     "realna_pct": -4.8234588764766055,
+     "opt_pct": 35.44718285768471,
+     "volatilnost": 52.31336356962477,
+     "volatilnost_lokalno": 52.099633716744755,
      "indeks_ocekivano_pct": 3.3683805455034133,
-     "prema_indeksu_pct": -7.303864612649813,
-     "prosjek_pct": 10.637213588249827,
+     "prema_indeksu_pct": -8.191839421980019,
+     "prosjek_pct": 9.133062551111584,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -14.57
+       -13.96
       ],
       [
        "Dugoročni prinos dionica",
@@ -1814,20 +1558,24 @@
        4.0
       ],
       [
-       "Momentum",
-       -2.33
-      ],
-      [
        "Kvaliteta tvrtke",
        2.14
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -2.0
       ],
       [
        "Stanje tržišta (S&P 500 u padu)",
        -2.0
       ],
       [
+       "Momentum",
+       -1.74
+      ],
+      [
        "Ocjena vrijednosti",
-       1.48
+       1.47
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -1843,10 +1591,484 @@
       ],
       [
        "Vijesti zadnjih dana",
-       0.11
+       0.02
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
+    }
+   }
+  },
+  {
+   "oznaka": "ZABA",
+   "naziv": "Zagrebačka banka",
+   "burza": "ZSE",
+   "valuta": "EUR",
+   "cijena": 23,
+   "cijena_eur": 23.0,
+   "eur_tecaj": 1.0,
+   "info": {
+    "volatilnost_nedavna": 14.518482157563342,
+    "volatilnost_povijesna": 22.25924107878167,
+    "beta": null,
+    "vijesti_raspolozenje": 0.0,
+    "vijesti_broj": 6,
+    "indeks": "ZSE",
+    "indeks_naziv": "Zagrebačka burza"
+   },
+   "horizonti": {
+    "1m": {
+     "dana": 30,
+     "naziv": "1 mjesec",
+     "pes": 22.215390714420177,
+     "realna": 22.99053926423867,
+     "opt": 23.792734616069776,
+     "pes_pct": -3.411344719912268,
+     "realna_pct": -0.04113363374491641,
+     "opt_pct": 3.4466722437816344,
+     "volatilnost": 17.614785726050677,
+     "volatilnost_lokalno": 17.614785726050677,
+     "indeks_ocekivano_pct": 0.3096126611754624,
+     "prema_indeksu_pct": -0.3507462949203677,
+     "prosjek_pct": 0.08818037518037498,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       0.67
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -0.46
+      ],
+      [
+       "Momentum",
+       -0.21
+      ],
+      [
+       "Kvaliteta tvrtke",
+       0.14
+      ],
+      [
+       "Kolebanje cijene",
+       -0.13
+      ],
+      [
+       "Ocjena vrijednosti",
+       -0.05
+      ]
+     ],
+     "cilj_datum": "2027-01-13"
+    },
+    "3m": {
+     "dana": 91,
+     "naziv": "3 mjeseca",
+     "pes": 21.518647448150922,
+     "realna": 22.95523252078678,
+     "opt": 24.487724024154065,
+     "pes_pct": -6.440663268909031,
+     "realna_pct": -0.19464121397052558,
+     "opt_pct": 6.468365322408975,
+     "volatilnost": 19.162937510294338,
+     "volatilnost_lokalno": 19.162937510294338,
+     "indeks_ocekivano_pct": 0.9265178474820779,
+     "prema_indeksu_pct": -1.1211590614526035,
+     "prosjek_pct": 0.26454112554112497,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       2.0
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -1.37
+      ],
+      [
+       "Momentum",
+       -0.63
+      ],
+      [
+       "Kolebanje cijene",
+       -0.46
+      ],
+      [
+       "Kvaliteta tvrtke",
+       0.43
+      ],
+      [
+       "Ocjena vrijednosti",
+       -0.15
+      ]
+     ],
+     "cilj_datum": "2027-03-15"
+    },
+    "6m": {
+     "dana": 182,
+     "naziv": "6 mjeseci",
+     "pes": 20.816524726944603,
+     "realna": 22.893063909355234,
+     "opt": 25.176746936987314,
+     "pes_pct": -9.493370752414766,
+     "realna_pct": -0.46493952454246257,
+     "opt_pct": 9.464117117336146,
+     "volatilnost": 19.93701340241617,
+     "volatilnost_lokalno": 19.93701340241617,
+     "indeks_ocekivano_pct": 1.8460947288627683,
+     "prema_indeksu_pct": -2.3110342534052197,
+     "prosjek_pct": 0.5290822510822499,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       4.0
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -2.75
+      ],
+      [
+       "Momentum",
+       -1.27
+      ],
+      [
+       "Kolebanje cijene",
+       -0.99
+      ],
+      [
+       "Kvaliteta tvrtke",
+       0.85
+      ],
+      [
+       "Ocjena vrijednosti",
+       -0.31
+      ]
+     ],
+     "cilj_datum": "2027-06-14"
+    },
+    "1g": {
+     "dana": 365,
+     "naziv": "1 godina",
+     "pes": 19.784100928937157,
+     "realna": 22.750174283828617,
+     "opt": 26.16092749443843,
+     "pes_pct": -13.98216987418628,
+     "realna_pct": -1.0861987659625316,
+     "opt_pct": 13.743163019297523,
+     "volatilnost": 20.711089294538006,
+     "volatilnost_lokalno": 20.711089294538006,
+     "indeks_ocekivano_pct": 3.6645650169805144,
+     "prema_indeksu_pct": -4.7507637829430465,
+     "prosjek_pct": 1.0581645021644999,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       8.0
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -5.5
+      ],
+      [
+       "Momentum",
+       -2.53
+      ],
+      [
+       "Kolebanje cijene",
+       -2.14
+      ],
+      [
+       "Kvaliteta tvrtke",
+       1.7
+      ],
+      [
+       "Ocjena vrijednosti",
+       -0.62
+      ]
+     ],
+     "cilj_datum": "2027-12-14"
+    }
+   }
+  },
+  {
+   "oznaka": "GOOGL",
+   "naziv": "Alphabet (Google)",
+   "burza": "NASDAQ",
+   "valuta": "USD",
+   "cijena": 266.59,
+   "cijena_eur": 247.89845638832062,
+   "eur_tecaj": 0.9298865538404315,
+   "info": {
+    "volatilnost_nedavna": 42.457746620384164,
+    "volatilnost_povijesna": 34.822611086806425,
+    "beta": 1.4305952,
+    "vijesti_raspolozenje": 0.10465116279069768,
+    "vijesti_broj": 23,
+    "indeks": "SP:SPX",
+    "indeks_naziv": "S&P 500",
+    "tecaj_volatilnost": 5.575758823720845,
+    "tecaj_korelacija": -0.10350393931939193
+   },
+   "horizonti": {
+    "1m": {
+     "dana": 30,
+     "naziv": "1 mjesec",
+     "pes": 228.96123676407424,
+     "realna": 247.13101544202647,
+     "opt": 266.74270132607035,
+     "pes_pct": -7.639103486220245,
+     "realna_pct": -0.309578751507833,
+     "opt_pct": 7.601598336792836,
+     "volatilnost": 39.22064883779315,
+     "volatilnost_lokalno": 39.40369240695307,
+     "indeks_ocekivano_pct": 0.2846393136249459,
+     "prema_indeksu_pct": -0.5942180651327789,
+     "prosjek_pct": 0.33143045540371896,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       0.67
+      ],
+      [
+       "Kolebanje cijene",
+       -0.64
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -0.33
+      ],
+      [
+       "Ciljna cijena analitičara",
+       0.33
+      ],
+      [
+       "Momentum",
+       -0.25
+      ],
+      [
+       "Zadnji rezultati prema očekivanjima",
+       -0.25
+      ],
+      [
+       "Stanje tržišta (S&P 500 u padu)",
+       -0.17
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.16
+      ],
+      [
+       "Kvaliteta tvrtke",
+       0.1
+      ],
+      [
+       "Ocjena vrijednosti",
+       0.06
+      ],
+      [
+       "Otkup ili izdavanje dionica",
+       0.04
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -0.03
+      ]
+     ],
+     "cilj_datum": "2027-01-13"
+    },
+    "3m": {
+     "dana": 91,
+     "naziv": "3 mjeseca",
+     "pes": 215.79543622905882,
+     "realna": 245.06035804741,
+     "opt": 278.29401833400726,
+     "pes_pct": -12.950068599448649,
+     "realna_pct": -1.1448632566170125,
+     "opt_pct": 12.261295366064529,
+     "volatilnost": 37.7095827160712,
+     "volatilnost_lokalno": 37.87666530023752,
+     "indeks_ocekivano_pct": 0.851757463891345,
+     "prema_indeksu_pct": -1.9966207205083575,
+     "prosjek_pct": 0.628012296443715,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       2.0
+      ],
+      [
+       "Kolebanje cijene",
+       -1.77
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -1.0
+      ],
+      [
+       "Ciljna cijena analitičara",
+       1.0
+      ],
+      [
+       "Momentum",
+       -0.75
+      ],
+      [
+       "Zadnji rezultati prema očekivanjima",
+       -0.75
+      ],
+      [
+       "Stanje tržišta (S&P 500 u padu)",
+       -0.5
+      ],
+      [
+       "Kvaliteta tvrtke",
+       0.3
+      ],
+      [
+       "Ocjena vrijednosti",
+       0.18
+      ],
+      [
+       "Otkup ili izdavanje dionica",
+       0.13
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.1
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -0.08
+      ]
+     ],
+     "cilj_datum": "2027-03-15"
+    },
+    "6m": {
+     "dana": 182,
+     "naziv": "6 mjeseci",
+     "pes": 203.12426113171543,
+     "realna": 242.27356722508713,
+     "opt": 288.96834405175855,
+     "pes_pct": -18.061506275161566,
+     "realna_pct": -2.269029523290933,
+     "opt_pct": 16.56722202380476,
+     "volatilnost": 36.954541725477604,
+     "volatilnost_lokalno": 37.113151746879744,
+     "indeks_ocekivano_pct": 1.6970516634059019,
+     "prema_indeksu_pct": -3.966081186696835,
+     "prosjek_pct": 1.125210639399058,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       4.0
+      ],
+      [
+       "Kolebanje cijene",
+       -3.39
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -2.0
+      ],
+      [
+       "Ciljna cijena analitičara",
+       2.0
+      ],
+      [
+       "Momentum",
+       -1.5
+      ],
+      [
+       "Zadnji rezultati prema očekivanjima",
+       -1.5
+      ],
+      [
+       "Stanje tržišta (S&P 500 u padu)",
+       -1.0
+      ],
+      [
+       "Kvaliteta tvrtke",
+       0.6
+      ],
+      [
+       "Ocjena vrijednosti",
+       0.36
+      ],
+      [
+       "Otkup ili izdavanje dionica",
+       0.25
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -0.16
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.08
+      ]
+     ],
+     "cilj_datum": "2027-06-14"
+    },
+    "1g": {
+     "dana": 365,
+     "naziv": "1 godina",
+     "pes": 185.78017863736108,
+     "realna": 237.15844423924048,
+     "opt": 302.74557859998754,
+     "pes_pct": -25.05795262139686,
+     "realna_pct": -4.33242397131205,
+     "opt_pct": 22.12483409971364,
+     "volatilnost": 36.19985615375061,
+     "volatilnost_lokalno": 36.349638193521976,
+     "indeks_ocekivano_pct": 3.3683805455034133,
+     "prema_indeksu_pct": -7.700804516815463,
+     "prosjek_pct": 2.1457701160074185,
+     "doprinosi": [
+      [
+       "Dugoročni prinos dionica",
+       8.0
+      ],
+      [
+       "Kolebanje cijene",
+       -6.48
+      ],
+      [
+       "Revizije prognoza analitičara",
+       -4.0
+      ],
+      [
+       "Ciljna cijena analitičara",
+       4.0
+      ],
+      [
+       "Momentum",
+       -3.0
+      ],
+      [
+       "Zadnji rezultati prema očekivanjima",
+       -3.0
+      ],
+      [
+       "Stanje tržišta (S&P 500 u padu)",
+       -2.0
+      ],
+      [
+       "Kvaliteta tvrtke",
+       1.19
+      ],
+      [
+       "Ocjena vrijednosti",
+       0.71
+      ],
+      [
+       "Otkup ili izdavanje dionica",
+       0.5
+      ],
+      [
+       "Isplata dividende (cijena padne za dividendu)",
+       -0.32
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.05
+      ]
+     ],
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -1855,39 +2077,39 @@
    "naziv": "NVIDIA",
    "burza": "NASDAQ",
    "valuta": "USD",
-   "cijena": 127.53,
-   "cijena_eur": 117.86506469500924,
-   "eur_tecaj": 0.9242144177449167,
+   "cijena": 123.62,
+   "cijena_eur": 114.95257578575415,
+   "eur_tecaj": 0.9298865538404315,
    "info": {
-    "volatilnost_nedavna": 75.4265110660801,
-    "volatilnost_povijesna": 51.65270694166879,
-    "beta": 2.1866143,
-    "vijesti_raspolozenje": -0.17647058823529413,
-    "vijesti_broj": 25,
+    "volatilnost_nedavna": 67.2311515937476,
+    "volatilnost_povijesna": 51.7324221498103,
+    "beta": 2.1942499,
+    "vijesti_raspolozenje": -0.09230769230769231,
+    "vijesti_broj": 20,
     "indeks": "SP:SPX",
     "indeks_naziv": "S&P 500",
-    "tecaj_volatilnost": 5.561985697257551,
-    "tecaj_korelacija": -0.02655374937774186
+    "tecaj_volatilnost": 5.575758823720845,
+    "tecaj_korelacija": -0.03174383800898823
    },
    "horizonti": {
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 102.98492882649353,
-     "realna": 117.1081421672533,
-     "opt": 133.16819381378758,
-     "pes_pct": -12.624721249693405,
-     "realna_pct": -0.6421941308177859,
-     "opt_pct": 12.983600491271208,
-     "volatilnost": 66.00389693596921,
-     "volatilnost_lokalno": 65.91698941631557,
+     "pes": 101.78160155333215,
+     "realna": 114.64201151126427,
+     "opt": 129.12737275471352,
+     "pes_pct": -11.457746068230556,
+     "realna_pct": -0.2701673036615504,
+     "opt_pct": 12.330995518863386,
+     "volatilnost": 61.109310820050965,
+     "volatilnost_lokalno": 61.03165981617268,
      "indeks_ocekivano_pct": 0.2846393136249459,
-     "prema_indeksu_pct": -0.9268334444427317,
-     "prosjek_pct": 1.1778317174750401,
+     "prema_indeksu_pct": -0.5548066172864963,
+     "prosjek_pct": 1.2937427280331097,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -1.82
+       -1.56
       ],
       [
        "Dugoročni prinos dionica",
@@ -1902,12 +2124,8 @@
        0.32
       ],
       [
-       "Vijesti zadnjih dana",
-       -0.26
-      ],
-      [
        "Momentum",
-       -0.26
+       -0.27
       ],
       [
        "Kvaliteta tvrtke",
@@ -1926,6 +2144,10 @@
        0.14
       ],
       [
+       "Vijesti zadnjih dana",
+       -0.14
+      ],
+      [
        "Isplata dividende (cijena padne za dividendu)",
        -0.03
       ],
@@ -1934,26 +2156,26 @@
        0.03
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 95.2658421675097,
-     "realna": 117.13092242349256,
-     "opt": 144.01439881940502,
-     "pes_pct": -19.17380912315102,
-     "realna_pct": -0.6228667276570565,
-     "opt_pct": 22.185822569274862,
-     "volatilnost": 61.26734529516457,
-     "volatilnost_lokalno": 61.16222859143331,
+     "pes": 94.43758543445698,
+     "realna": 114.84912532528625,
+     "opt": 139.67237225837223,
+     "pes_pct": -17.846481656515923,
+     "realna_pct": -0.08999403428828767,
+     "opt_pct": 21.504343250811743,
+     "volatilnost": 58.02317041861339,
+     "volatilnost_lokalno": 57.93191392738522,
      "indeks_ocekivano_pct": 0.851757463891345,
-     "prema_indeksu_pct": -1.4746241915484015,
-     "prosjek_pct": 4.15114221124865,
+     "prema_indeksu_pct": -0.9417514981796327,
+     "prosjek_pct": 4.2043051071762525,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -4.77
+       -4.29
       ],
       [
        "Dugoročni prinos dionica",
@@ -1969,7 +2191,7 @@
       ],
       [
        "Momentum",
-       -0.77
+       -0.8
       ],
       [
        "Kvaliteta tvrtke",
@@ -1988,38 +2210,38 @@
        0.42
       ],
       [
-       "Vijesti zadnjih dana",
-       -0.18
-      ],
-      [
        "Isplata dividende (cijena padne za dividendu)",
        -0.1
+      ],
+      [
+       "Vijesti zadnjih dana",
+       -0.09
       ],
       [
        "Otkup ili izdavanje dionica",
        0.09
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 88.56034609572643,
-     "realna": 117.28424971638978,
-     "opt": 155.32454239358788,
-     "pes_pct": -24.862938543420366,
-     "realna_pct": -0.4927795866590201,
-     "opt_pct": 31.78166303604022,
-     "volatilnost": 58.900169836637474,
-     "volatilnost_lokalno": 58.78484817899218,
+     "pes": 87.98729235349086,
+     "realna": 115.18841175890114,
+     "opt": 150.79871023002036,
+     "pes_pct": -23.45774616005173,
+     "realna_pct": 0.20515936379410515,
+     "opt_pct": 31.183411245238535,
+     "volatilnost": 56.4806590092721,
+     "volatilnost_lokalno": 56.38204098299149,
      "indeks_ocekivano_pct": 1.6970516634059019,
-     "prema_indeksu_pct": -2.189831250064922,
-     "prosjek_pct": 8.522872657791417,
+     "prema_indeksu_pct": -1.4918922996117967,
+     "prosjek_pct": 8.52399482973712,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -9.02
+       -8.32
       ],
       [
        "Dugoročni prinos dionica",
@@ -2035,7 +2257,7 @@
       ],
       [
        "Momentum",
-       -1.53
+       -1.6
       ],
       [
        "Kvaliteta tvrtke",
@@ -2063,29 +2285,29 @@
       ],
       [
        "Vijesti zadnjih dana",
-       -0.13
+       -0.07
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 80.42482004856623,
-     "realna": 117.75872935920998,
-     "opt": 172.42336795931539,
-     "pes_pct": -31.765345179527426,
-     "realna_pct": -0.09021785723735132,
-     "opt_pct": 46.28878235080314,
-     "volatilnost": 56.53385082676991,
-     "volatilnost_lokalno": 56.40746776655106,
+     "pes": 79.93825810412898,
+     "realna": 115.79362738229236,
+     "opt": 167.73150254141717,
+     "pes_pct": -30.459793912651435,
+     "realna_pct": 0.7316509358657131,
+     "opt_pct": 45.91365299550236,
+     "volatilnost": 54.9385619679239,
+     "volatilnost_lokalno": 54.832168038597764,
      "indeks_ocekivano_pct": 3.3683805455034133,
-     "prema_indeksu_pct": -3.4585984027407646,
-     "prosjek_pct": 17.222215903818128,
+     "prema_indeksu_pct": -2.6367296096377,
+     "prosjek_pct": 17.140297351781932,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -17.31
+       -16.41
       ],
       [
        "Dugoročni prinos dionica",
@@ -2101,7 +2323,7 @@
       ],
       [
        "Momentum",
-       -3.06
+       -3.19
       ],
       [
        "Kvaliteta tvrtke",
@@ -2117,7 +2339,7 @@
       ],
       [
        "Ocjena vrijednosti",
-       1.67
+       1.68
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2129,296 +2351,10 @@
       ],
       [
        "Vijesti zadnjih dana",
-       -0.09
+       -0.05
       ]
      ],
-     "cilj_datum": "2027-12-11"
-    }
-   }
-  },
-  {
-   "oznaka": "GOOGL",
-   "naziv": "Alphabet (Google)",
-   "burza": "NASDAQ",
-   "valuta": "USD",
-   "cijena": 268.85,
-   "cijena_eur": 248.47504621072088,
-   "eur_tecaj": 0.9242144177449167,
-   "info": {
-    "volatilnost_nedavna": 44.394570727838754,
-    "volatilnost_povijesna": 34.81482496138544,
-    "beta": 1.4175395,
-    "vijesti_raspolozenje": -0.3181818181818182,
-    "vijesti_broj": 28,
-    "indeks": "SP:SPX",
-    "indeks_naziv": "S&P 500",
-    "tecaj_volatilnost": 5.561985697257551,
-    "tecaj_korelacija": -0.10130000319409832
-   },
-   "horizonti": {
-    "1m": {
-     "dana": 30,
-     "naziv": "1 mjesec",
-     "pes": 227.3302494784022,
-     "realna": 245.92519000048483,
-     "opt": 266.04114153545794,
-     "pes_pct": -8.509827065043263,
-     "realna_pct": -1.0262021273853117,
-     "opt_pct": 7.069561146128134,
-     "volatilnost": 40.38016460131852,
-     "volatilnost_lokalno": 40.56267242125743,
-     "indeks_ocekivano_pct": 0.2846393136249459,
-     "prema_indeksu_pct": -1.3108414410102576,
-     "prosjek_pct": -0.35148568272172154,
-     "doprinosi": [
-      [
-       "Kolebanje cijene",
-       -0.67
-      ],
-      [
-       "Dugoročni prinos dionica",
-       0.67
-      ],
-      [
-       "Vijesti zadnjih dana",
-       -0.48
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -0.33
-      ],
-      [
-       "Ciljna cijena analitičara",
-       0.33
-      ],
-      [
-       "Momentum",
-       -0.3
-      ],
-      [
-       "Zadnji rezultati prema očekivanjima",
-       -0.25
-      ],
-      [
-       "Stanje tržišta (S&P 500 u padu)",
-       -0.17
-      ],
-      [
-       "Kvaliteta tvrtke",
-       0.1
-      ],
-      [
-       "Ocjena vrijednosti",
-       0.06
-      ],
-      [
-       "Otkup ili izdavanje dionica",
-       0.04
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -0.03
-      ]
-     ],
-     "cilj_datum": "2027-01-10"
-    },
-    "3m": {
-     "dana": 91,
-     "naziv": "3 mjeseca",
-     "pes": 214.35628803805332,
-     "realna": 244.06195254103935,
-     "opt": 277.8842516043668,
-     "pes_pct": -13.731261425637452,
-     "realna_pct": -1.7760711737383028,
-     "opt_pct": 11.835878830546731,
-     "volatilnost": 38.48318492412394,
-     "volatilnost_lokalno": 38.64672326796676,
-     "indeks_ocekivano_pct": 0.851757463891345,
-     "prema_indeksu_pct": -2.627828637629648,
-     "prosjek_pct": 0.059179315471199145,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       2.0
-      ],
-      [
-       "Kolebanje cijene",
-       -1.84
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -1.0
-      ],
-      [
-       "Ciljna cijena analitičara",
-       1.0
-      ],
-      [
-       "Momentum",
-       -0.89
-      ],
-      [
-       "Zadnji rezultati prema očekivanjima",
-       -0.75
-      ],
-      [
-       "Stanje tržišta (S&P 500 u padu)",
-       -0.5
-      ],
-      [
-       "Vijesti zadnjih dana",
-       -0.32
-      ],
-      [
-       "Kvaliteta tvrtke",
-       0.3
-      ],
-      [
-       "Ocjena vrijednosti",
-       0.18
-      ],
-      [
-       "Otkup ili izdavanje dionica",
-       0.13
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -0.08
-      ]
-     ],
-     "cilj_datum": "2027-03-12"
-    },
-    "6m": {
-     "dana": 182,
-     "naziv": "6 mjeseci",
-     "pes": 201.59229118086438,
-     "realna": 241.11338998989896,
-     "opt": 288.38239047674205,
-     "pes_pct": -18.868194510807047,
-     "realna_pct": -2.962734621881835,
-     "opt_pct": 16.060906265886143,
-     "volatilnost": 37.53541770262039,
-     "volatilnost_lokalno": 37.688748691321436,
-     "indeks_ocekivano_pct": 1.6970516634059019,
-     "prema_indeksu_pct": -4.659786285287737,
-     "prosjek_pct": 0.516085903669671,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       4.0
-      ],
-      [
-       "Kolebanje cijene",
-       -3.48
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -2.0
-      ],
-      [
-       "Ciljna cijena analitičara",
-       2.0
-      ],
-      [
-       "Momentum",
-       -1.79
-      ],
-      [
-       "Zadnji rezultati prema očekivanjima",
-       -1.5
-      ],
-      [
-       "Stanje tržišta (S&P 500 u padu)",
-       -1.0
-      ],
-      [
-       "Kvaliteta tvrtke",
-       0.6
-      ],
-      [
-       "Ocjena vrijednosti",
-       0.35
-      ],
-      [
-       "Otkup ili izdavanje dionica",
-       0.25
-      ],
-      [
-       "Vijesti zadnjih dana",
-       -0.24
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -0.16
-      ]
-     ],
-     "cilj_datum": "2027-06-11"
-    },
-    "1g": {
-     "dana": 365,
-     "naziv": "1 godina",
-     "pes": 184.01868601293734,
-     "realna": 235.52589035858514,
-     "opt": 301.4500659205028,
-     "pes_pct": -25.940778030128985,
-     "realna_pct": -5.211451230057973,
-     "opt_pct": 21.320056286399126,
-     "volatilnost": 36.58818214799766,
-     "volatilnost_lokalno": 36.73077411467611,
-     "indeks_ocekivano_pct": 3.3683805455034133,
-     "prema_indeksu_pct": -8.579831775561386,
-     "prosjek_pct": 1.3503536255211601,
-     "doprinosi": [
-      [
-       "Dugoročni prinos dionica",
-       8.0
-      ],
-      [
-       "Kolebanje cijene",
-       -6.56
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -4.0
-      ],
-      [
-       "Ciljna cijena analitičara",
-       4.0
-      ],
-      [
-       "Momentum",
-       -3.58
-      ],
-      [
-       "Zadnji rezultati prema očekivanjima",
-       -3.0
-      ],
-      [
-       "Stanje tržišta (S&P 500 u padu)",
-       -2.0
-      ],
-      [
-       "Kvaliteta tvrtke",
-       1.19
-      ],
-      [
-       "Ocjena vrijednosti",
-       0.7
-      ],
-      [
-       "Otkup ili izdavanje dionica",
-       0.5
-      ],
-      [
-       "Isplata dividende (cijena padne za dividendu)",
-       -0.32
-      ],
-      [
-       "Vijesti zadnjih dana",
-       -0.16
-      ]
-     ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -2427,8 +2363,8 @@
    "naziv": "Podravka",
    "burza": "ZSE",
    "valuta": "EUR",
-   "cijena": 144,
-   "cijena_eur": 144.0,
+   "cijena": 143.5,
+   "cijena_eur": 143.5,
    "eur_tecaj": 1.0,
    "info": {
     "volatilnost_nedavna": 12,
@@ -2443,17 +2379,17 @@
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 140.0251776000734,
-     "realna": 144.34362763109343,
-     "opt": 148.795260929509,
-     "pes_pct": -2.760293333282371,
-     "realna_pct": 0.23863029937043478,
-     "opt_pct": 3.3300423121590317,
+     "pes": 139.5028921084298,
+     "realna": 143.80523458053617,
+     "opt": 148.24026355446003,
+     "pes_pct": -2.7854410394217433,
+     "realna_pct": 0.2127070247638807,
+     "opt_pct": 3.3033195501463553,
      "volatilnost": 15.6,
      "volatilnost_lokalno": 15.6,
-     "indeks_ocekivano_pct": 0.39285715301045077,
-     "prema_indeksu_pct": -0.15422685364001598,
-     "prosjek_pct": 0.34032382039573816,
+     "indeks_ocekivano_pct": 0.3096126611754624,
+     "prema_indeksu_pct": -0.09690563641158167,
+     "prosjek_pct": 0.31437424625713956,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -2461,7 +2397,7 @@
       ],
       [
        "Momentum",
-       -0.32
+       -0.27
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2476,10 +2412,6 @@
        -0.1
       ],
       [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.08
-      ],
-      [
        "Kvaliteta tvrtke",
        -0.05
       ],
@@ -2488,22 +2420,22 @@
        0.04
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 136.66137336955097,
-     "realna": 144.92070736755517,
-     "opt": 153.67920653863368,
-     "pes_pct": -5.0962684933673845,
-     "realna_pct": 0.6393801163577573,
-     "opt_pct": 6.721671207384494,
+     "pes": 136.08190647705428,
+     "realna": 144.3062195288473,
+     "opt": 153.02758121057926,
+     "pes_pct": -5.169403151878549,
+     "realna_pct": 0.5618254556427171,
+     "opt_pct": 6.639429415037812,
      "volatilnost": 17.4,
      "volatilnost_lokalno": 17.4,
-     "indeks_ocekivano_pct": 1.1757191261178246,
-     "prema_indeksu_pct": -0.5363390097600673,
-     "prosjek_pct": 1.0209714611872145,
+     "indeks_ocekivano_pct": 0.9265178474820779,
+     "prema_indeksu_pct": -0.36469239183936075,
+     "prosjek_pct": 0.9431227387714187,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -2511,7 +2443,7 @@
       ],
       [
        "Momentum",
-       -0.97
+       -0.82
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2523,11 +2455,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       0.32
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.25
+       0.34
       ],
       [
        "Kvaliteta tvrtke",
@@ -2538,22 +2466,22 @@
        0.13
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 133.53658148608582,
-     "realna": 145.71531158272765,
-     "opt": 159.0047595449628,
-     "pes_pct": -7.2662628568848415,
-     "realna_pct": 1.1911885991164217,
-     "opt_pct": 10.419971906224168,
+     "pes": 132.86986773962423,
+     "realna": 144.98779257467024,
+     "opt": 158.2108897471764,
+     "pes_pct": -7.407757672735727,
+     "realna_pct": 1.036789250641279,
+     "opt_pct": 10.251491113014911,
      "volatilnost": 18.299999999999997,
      "volatilnost_lokalno": 18.299999999999997,
-     "indeks_ocekivano_pct": 2.3429049470523378,
-     "prema_indeksu_pct": -1.151716347935916,
-     "prosjek_pct": 2.041942922374429,
+     "indeks_ocekivano_pct": 1.8460947288627683,
+     "prema_indeksu_pct": -0.8093054782214892,
+     "prosjek_pct": 1.8862454775428374,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -2561,7 +2489,7 @@
       ],
       [
        "Momentum",
-       -1.94
+       -1.63
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2573,11 +2501,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       0.65
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       0.5
+       0.68
       ],
       [
        "Kvaliteta tvrtke",
@@ -2588,22 +2512,22 @@
        0.26
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 129.2703890947754,
-     "realna": 147.14349723028968,
-     "opt": 167.48776675597807,
-     "pes_pct": -10.228896461961535,
-     "realna_pct": 2.1829841877011757,
-     "opt_pct": 16.310949136095875,
+     "pes": 128.43612937249665,
+     "realna": 146.19389157044705,
+     "opt": 166.40686726493934,
+     "pes_pct": -10.49747082055983,
+     "realna_pct": 1.8772763557122207,
+     "opt_pct": 15.962973703790473,
      "volatilnost": 19.200000000000003,
      "volatilnost_lokalno": 19.200000000000003,
-     "indeks_ocekivano_pct": 4.651846588570807,
-     "prema_indeksu_pct": -2.4688624008696314,
-     "prosjek_pct": 4.083885844748858,
+     "indeks_ocekivano_pct": 3.6645650169805144,
+     "prema_indeksu_pct": -1.7872886612682937,
+     "prosjek_pct": 3.772490955085675,
      "doprinosi": [
       [
        "Dugoročni prinos dionica",
@@ -2611,7 +2535,7 @@
       ],
       [
        "Momentum",
-       -3.89
+       -3.26
       ],
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2623,11 +2547,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       1.29
-      ],
-      [
-       "Stanje tržišta (Zagrebačka burza u rastu)",
-       1.0
+       1.36
       ],
       [
        "Kvaliteta tvrtke",
@@ -2638,7 +2558,7 @@
        0.52
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -2647,15 +2567,15 @@
    "naziv": "Mercedes-Benz Group",
    "burza": "XETRA",
    "valuta": "EUR",
-   "cijena": 36.72,
-   "cijena_eur": 36.72,
+   "cijena": 37.385,
+   "cijena_eur": 37.385,
    "eur_tecaj": 1.0,
    "info": {
-    "volatilnost_nedavna": 27.96189437773489,
-    "volatilnost_povijesna": 25.178785251600956,
-    "beta": 0.7649131,
-    "vijesti_raspolozenje": -0.07692307692307693,
-    "vijesti_broj": 20,
+    "volatilnost_nedavna": 27.184568747306926,
+    "volatilnost_povijesna": 25.283765913576634,
+    "beta": 0.75860864,
+    "vijesti_raspolozenje": -0.07352941176470588,
+    "vijesti_broj": 19,
     "indeks": "XETR:DAX",
     "indeks_naziv": "DAX"
    },
@@ -2663,17 +2583,17 @@
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 34.630671657234494,
-     "realna": 36.48920038466721,
-     "opt": 38.447471013293196,
-     "pes_pct": -5.689892000995389,
-     "realna_pct": -0.6285392574422399,
-     "opt_pct": 4.704441757334421,
-     "volatilnost": 26.848650727281314,
-     "volatilnost_lokalno": 26.848650727281314,
+     "pes": 35.2186855130442,
+     "realna": 37.07811914145269,
+     "opt": 39.03572490116278,
+     "pes_pct": -5.794608765429443,
+     "realna_pct": -0.8208662793829369,
+     "opt_pct": 4.415473856259955,
+     "volatilnost": 26.424247613814806,
+     "volatilnost_lokalno": 26.424247613814806,
      "indeks_ocekivano_pct": 0.5593461366804497,
-     "prema_indeksu_pct": -1.1878853941227008,
-     "prosjek_pct": -0.32962423845995514,
+     "prema_indeksu_pct": -1.3802124160633755,
+     "prosjek_pct": -0.5319006180667858,
      "doprinosi": [
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2684,12 +2604,16 @@
        0.67
       ],
       [
+       "Revizije prognoza analitičara",
+       -0.33
+      ],
+      [
        "Momentum",
-       -0.34
+       -0.33
       ],
       [
        "Kolebanje cijene",
-       -0.3
+       -0.29
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -2697,15 +2621,11 @@
       ],
       [
        "Ciljna cijena analitičara",
-       0.17
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -0.14
+       0.14
       ],
       [
        "Vijesti zadnjih dana",
-       -0.12
+       -0.11
       ],
       [
        "Kvaliteta tvrtke",
@@ -2720,22 +2640,22 @@
        0.01
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 33.07539731018681,
-     "realna": 36.142094633834,
-     "opt": 39.493131171509866,
-     "pes_pct": -9.925388588815876,
-     "realna_pct": -1.5738163566612173,
-     "opt_pct": 7.552100140277407,
-     "volatilnost": 26.292028902054533,
-     "volatilnost_lokalno": 26.292028902054533,
+     "pes": 33.49796429063823,
+     "realna": 36.57324705591732,
+     "opt": 39.93085635317213,
+     "pes_pct": -10.397313653502128,
+     "realna_pct": -2.171333272924103,
+     "opt_pct": 6.80983376533939,
+     "volatilnost": 26.044087047068746,
+     "volatilnost_lokalno": 26.044087047068746,
      "indeks_ocekivano_pct": 1.6741216833893624,
-     "prema_indeksu_pct": -3.247938040050591,
-     "prosjek_pct": -0.7196419461490962,
+     "prema_indeksu_pct": -3.8454549563134766,
+     "prosjek_pct": -1.338348913023887,
      "doprinosi": [
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2746,12 +2666,16 @@
        2.0
       ],
       [
+       "Revizije prognoza analitičara",
+       -1.0
+      ],
+      [
        "Momentum",
-       -1.03
+       -0.99
       ],
       [
        "Kolebanje cijene",
-       -0.85
+       -0.83
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -2759,11 +2683,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       0.5
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -0.43
+       0.42
       ],
       [
        "Kvaliteta tvrtke",
@@ -2771,7 +2691,7 @@
       ],
       [
        "Vijesti zadnjih dana",
-       -0.08
+       -0.07
       ],
       [
        "Otkup ili izdavanje dionica",
@@ -2779,25 +2699,25 @@
       ],
       [
        "Ocjena vrijednosti",
-       0.04
+       0.03
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 31.463009477922526,
-     "realna": 35.619078648250465,
-     "opt": 40.324138879356326,
-     "pes_pct": -14.316422990407062,
-     "realna_pct": -2.9981518293832665,
-     "opt_pct": 9.815193026569524,
-     "volatilnost": 26.013717989441133,
-     "volatilnost_lokalno": 26.013717989441133,
+     "pes": 31.6603113558411,
+     "realna": 35.815151347584134,
+     "opt": 40.51523851529351,
+     "pes_pct": -15.31279562433837,
+     "realna_pct": -4.199140437116123,
+     "opt_pct": 8.37297984564267,
+     "volatilnost": 25.85400676369572,
+     "volatilnost_lokalno": 25.85400676369572,
      "indeks_ocekivano_pct": 3.336525383431499,
-     "prema_indeksu_pct": -6.334677212814754,
-     "prosjek_pct": -1.3431300461443463,
+     "prema_indeksu_pct": -7.535665820547622,
+     "prosjek_pct": -2.584786061341892,
      "doprinosi": [
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2808,12 +2728,16 @@
        4.0
       ],
       [
+       "Revizije prognoza analitičara",
+       -2.0
+      ],
+      [
        "Momentum",
-       -2.06
+       -1.98
       ],
       [
        "Kolebanje cijene",
-       -1.66
+       -1.61
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -2821,11 +2745,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       1.01
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -0.86
+       0.84
       ],
       [
        "Kvaliteta tvrtke",
@@ -2837,29 +2757,29 @@
       ],
       [
        "Ocjena vrijednosti",
-       0.07
+       0.06
       ],
       [
        "Vijesti zadnjih dana",
        -0.06
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 29.08386291795167,
-     "realna": 34.59697202017421,
-     "opt": 41.15514078516419,
-     "pes_pct": -20.79558028880264,
-     "realna_pct": -5.781666611725999,
-     "opt_pct": 12.078270112102917,
-     "volatilnost": 25.735407076827745,
-     "volatilnost_lokalno": 25.735407076827745,
+     "pes": 28.873735135521702,
+     "realna": 34.33045690753716,
+     "opt": 40.81842082253939,
+     "pes_pct": -22.766523644451773,
+     "realna_pct": -8.170504460245652,
+     "opt_pct": 9.183952982584964,
+     "volatilnost": 25.663926480322697,
+     "volatilnost_lokalno": 25.663926480322697,
      "indeks_ocekivano_pct": 6.626409731751393,
-     "prema_indeksu_pct": -12.408076343477392,
-     "prosjek_pct": -2.6093370153656155,
+     "prema_indeksu_pct": -14.796914191997034,
+     "prosjek_pct": -5.096042710919078,
      "doprinosi": [
       [
        "Isplata dividende (cijena padne za dividendu)",
@@ -2870,12 +2790,16 @@
        8.0
       ],
       [
+       "Revizije prognoza analitičara",
+       -4.0
+      ],
+      [
        "Momentum",
-       -4.12
+       -3.96
       ],
       [
        "Kolebanje cijene",
-       -3.17
+       -3.07
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -2883,11 +2807,7 @@
       ],
       [
        "Ciljna cijena analitičara",
-       2.02
-      ],
-      [
-       "Revizije prognoza analitičara",
-       -1.71
+       1.67
       ],
       [
        "Kvaliteta tvrtke",
@@ -2899,14 +2819,14 @@
       ],
       [
        "Ocjena vrijednosti",
-       0.14
+       0.13
       ],
       [
        "Vijesti zadnjih dana",
        -0.04
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   },
@@ -2915,43 +2835,47 @@
    "naziv": "Anthropic",
    "burza": "NASDAQ",
    "valuta": "USD",
-   "cijena": 121.64,
-   "cijena_eur": 112.42144177449167,
-   "eur_tecaj": 0.9242144177449167,
+   "cijena": 123.21,
+   "cijena_eur": 114.57132229867956,
+   "eur_tecaj": 0.9298865538404315,
    "info": {
     "volatilnost_nedavna": 90,
     "volatilnost_povijesna": 60.0,
-    "beta": null,
-    "vijesti_raspolozenje": 0.04054054054054054,
-    "vijesti_broj": 21,
+    "beta": -0.014091891,
+    "vijesti_raspolozenje": 0.17142857142857143,
+    "vijesti_broj": 19,
     "indeks": "SP:SPX",
     "indeks_naziv": "S&P 500",
-    "tecaj_volatilnost": 5.561985697257551,
+    "tecaj_volatilnost": 5.575758823720845,
     "tecaj_korelacija": 0.0
    },
    "horizonti": {
     "1m": {
      "dana": 30,
      "naziv": "1 mjesec",
-     "pes": 94.33954243742942,
-     "realna": 109.85470434712909,
-     "opt": 127.92150306642907,
-     "pes_pct": -16.084030814453598,
-     "realna_pct": -2.2831386849772373,
-     "opt_pct": 13.787459978523732,
-     "volatilnost": 78.19805422704901,
+     "pes": 96.31244923186405,
+     "realna": 112.15229126914252,
+     "opt": 130.5972025136417,
+     "pes_pct": -15.936687035186592,
+     "realna_pct": -2.1113756749972623,
+     "opt_pct": 13.987688972624191,
+     "volatilnost": 78.19903507371623,
      "volatilnost_lokalno": 78.0,
      "indeks_ocekivano_pct": 0.2846393136249459,
-     "prema_indeksu_pct": -2.567777998602183,
-     "prosjek_pct": 0.23856806240020023,
+     "prema_indeksu_pct": -2.396014988622208,
+     "prosjek_pct": 0.4148278157501132,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -2.52
+       -2.53
       ],
       [
        "Dugoročni prinos dionica",
        0.67
+      ],
+      [
+       "Vijesti zadnjih dana",
+       0.26
       ],
       [
        "Zadnji rezultati prema očekivanjima",
@@ -2966,34 +2890,30 @@
        -0.11
       ],
       [
-       "Vijesti zadnjih dana",
-       0.06
-      ],
-      [
        "Ciljna cijena analitičara",
-       0.03
+       0.01
       ],
       [
        "Otkup ili izdavanje dionica",
        -0.0
       ]
      ],
-     "cilj_datum": "2027-01-10"
+     "cilj_datum": "2027-01-13"
     },
     "3m": {
      "dana": 91,
      "naziv": "3 mjeseca",
-     "pes": 83.03398397896365,
-     "realna": 105.93118751892179,
-     "opt": 135.14245555183615,
-     "pes_pct": -26.140438453437454,
-     "realna_pct": -5.773146254954464,
-     "opt_pct": 20.210569637526078,
-     "volatilnost": 72.21451159494536,
+     "pes": 84.68087266237191,
+     "realna": 108.03260427407034,
+     "opt": 137.82384639292846,
+     "pes_pct": -26.088945328208133,
+     "realna_pct": -5.707115789030725,
+     "opt_pct": 20.295239356347096,
+     "volatilnost": 72.21557371135606,
      "volatilnost_lokalno": 72.0,
      "indeks_ocekivano_pct": 0.851757463891345,
-     "prema_indeksu_pct": -6.624903718845809,
-     "prosjek_pct": 0.5738122953087088,
+     "prema_indeksu_pct": -6.55887325292207,
+     "prosjek_pct": 0.6444834472503398,
      "doprinosi": [
       [
        "Kolebanje cijene",
@@ -3016,11 +2936,11 @@
        -0.32
       ],
       [
-       "Ciljna cijena analitičara",
-       0.1
+       "Vijesti zadnjih dana",
+       0.17
       ],
       [
-       "Vijesti zadnjih dana",
+       "Ciljna cijena analitičara",
        0.04
       ],
       [
@@ -3028,22 +2948,22 @@
        -0.0
       ]
      ],
-     "cilj_datum": "2027-03-12"
+     "cilj_datum": "2027-03-15"
     },
     "6m": {
      "dana": 182,
      "naziv": "6 mjeseci",
-     "pes": 72.47289252302308,
-     "realna": 100.82295430198117,
-     "opt": 140.26303850022404,
-     "pes_pct": -35.534635226972235,
-     "realna_pct": -10.316970934936176,
-     "opt_pct": 24.76537952749296,
-     "volatilnost": 69.22380865639,
+     "pes": 73.84187920849193,
+     "realna": 102.72800624557324,
+     "opt": 142.91406692662986,
+     "pes_pct": -35.54942220533055,
+     "realna_pct": -10.33706848755015,
+     "opt_pct": 24.73807935467718,
+     "volatilnost": 69.22491665910692,
      "volatilnost_lokalno": 69.0,
      "indeks_ocekivano_pct": 1.6970516634059019,
-     "prema_indeksu_pct": -12.014022598342077,
-     "prosjek_pct": 1.096948914941742,
+     "prema_indeksu_pct": -12.034120150956053,
+     "prosjek_pct": 1.0746811802149652,
      "doprinosi": [
       [
        "Kolebanje cijene",
@@ -3063,41 +2983,41 @@
       ],
       [
        "Ocjena vrijednosti",
-       -0.63
-      ],
-      [
-       "Ciljna cijena analitičara",
-       0.2
+       -0.64
       ],
       [
        "Vijesti zadnjih dana",
-       0.03
+       0.13
+      ],
+      [
+       "Ciljna cijena analitičara",
+       0.09
       ],
       [
        "Otkup ili izdavanje dionica",
        -0.0
       ]
      ],
-     "cilj_datum": "2027-06-11"
+     "cilj_datum": "2027-06-14"
     },
     "1g": {
      "dana": 365,
      "naziv": "1 godina",
-     "pes": 58.99612230136282,
-     "realna": 92.2233082088918,
-     "opt": 144.16436615183738,
-     "pes_pct": -47.52235750569338,
-     "realna_pct": -17.96644238571117,
-     "opt_pct": 28.235649602341397,
-     "volatilnost": 66.2339466202679,
+     "pes": 60.02015086529545,
+     "realna": 93.82481238672212,
+     "opt": 146.66899853618472,
+     "pes_pct": -47.61328606400558,
+     "realna_pct": -18.107943153412087,
+     "opt_pct": 28.015454123701854,
+     "volatilnost": 66.23510463840381,
      "volatilnost_lokalno": 66.0,
      "indeks_ocekivano_pct": 3.3683805455034133,
-     "prema_indeksu_pct": -21.334822931214582,
-     "prosjek_pct": 2.153357289342943,
+     "prema_indeksu_pct": -21.4763236989155,
+     "prosjek_pct": 1.9779337890013589,
      "doprinosi": [
       [
        "Kolebanje cijene",
-       -20.12
+       -20.09
       ],
       [
        "Dugoročni prinos dionica",
@@ -3113,22 +3033,22 @@
       ],
       [
        "Ocjena vrijednosti",
-       -1.26
+       -1.28
       ],
       [
        "Ciljna cijena analitičara",
-       0.4
+       0.17
       ],
       [
        "Vijesti zadnjih dana",
-       0.02
+       0.09
       ],
       [
        "Otkup ili izdavanje dionica",
        -0.0
       ]
      ],
-     "cilj_datum": "2027-12-11"
+     "cilj_datum": "2027-12-14"
     }
    }
   }
@@ -3197,8 +3117,8 @@
  },
  "dospjele": [],
  "arhiva": {
-  "sluzbenih_prognoza": 52,
-  "dana": 1,
+  "sluzbenih_prognoza": 104,
+  "dana": 2,
   "od": "2026-12-08"
  }
 }
