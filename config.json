@@ -380,5 +380,35 @@
         "izvor": "ECB, kalendar sjednica Upravnog vijeća"
       }
     ]
+  },
+  "podjele": {
+    "_opis": "Najavljene podjele dionica (split). simbol = TradingView oznaka, oznaka = naša oznaka ako dionicu pratimo, omjer = koliko novih dionica dobiva vlasnik jedne stare. Kad je poznat prvi dan trgovanja podijeljenim dionicama, upiši ga u 'datum' (YYYY-MM-DD). Ako ostane null, agent taj dan prepozna sam po padu cijene za omjer podjele. Tog dana se sve spremljene cijene i prognoze preračunaju na nove dionice.",
+    "popis": [
+      {
+        "simbol": "ZSE:KOEI",
+        "oznaka": "KOEI",
+        "omjer": 10,
+        "izglasano": "2026-12-10",
+        "datum": null,
+        "izvor": "Glavna skupština 10. 12. 2026. (newsletter Ivice Brkljače „Makro pogled”)",
+        "napomena": "Prvi dan trgovanja podijeljenim dionicama još nije poznat: odluku treba upisati u sudski registar i provesti u SKDD-u, što vjerojatno traje mjesec do dva."
+      },
+      {
+        "simbol": "ZSE:KODT",
+        "omjer": 40,
+        "izglasano": "2026-12-10",
+        "datum": null,
+        "izvor": "Glavna skupština 10. 12. 2026. (newsletter Ivice Brkljače „Makro pogled”)",
+        "napomena": "Končar D&ST; dio prosjeka Zagrebačke burze. Prvi dan trgovanja podijeljenim dionicama još nije poznat: odluku treba upisati u sudski registar i provesti u SKDD-u, što vjerojatno traje mjesec do dva."
+      },
+      {
+        "simbol": "ZSE:KOTR",
+        "omjer": 40,
+        "izglasano": "2026-12-10",
+        "datum": null,
+        "izvor": "Glavna skupština 10. 12. 2026. (newsletter Ivice Brkljače „Makro pogled”)",
+        "napomena": "Končar – Mjerni transformatori. Prvi dan trgovanja podijeljenim dionicama još nije poznat: odluku treba upisati u sudski registar i provesti u SKDD-u, što vjerojatno traje mjesec do dva."
+      }
+    ]
   }
 }

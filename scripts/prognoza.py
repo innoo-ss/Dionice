@@ -312,6 +312,8 @@ def index_return(con, key, d0, d1):
         # prosjek Zagrebačke burze: portfelj s ponderima s početnog dana
         s0, s1 = json.loads(a[1]), json.loads(b[1])
         par = [(w, s1[k][0] / p0) for k, (p0, w) in s0.items() if k in s1 and p0 and s1[k][0]]
+        # promjena veća od 3× u bilo kojem smjeru gotovo je sigurno podjela dionica ili greška u podacima
+        par = [(w, x) for w, x in par if 1 / 3 <= x <= 3]
         tot = sum(w for w, _ in par)
         return (sum(w * x for w, x in par) / tot - 1) * 100 if tot else None
     if a[0] and b[0]:

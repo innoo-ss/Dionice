@@ -15,6 +15,8 @@ from pathlib import Path
 
 import requests
 
+import podjele
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 DB_PATH = ROOT / "data" / "dionice.db"
@@ -1037,6 +1039,12 @@ def main():
             con.execute("INSERT OR REPLACE INTO indeksi VALUES (?,?,?,?)",
                         (datum, key, idx.get("razina"), json.dumps(sastav) if sastav else None))
     con.commit()
+
+    # podjele dionica (split): prije čitanja povijesti, da ni graf ni volatilnost ne vide lažni pad
+    podjele.primijeni(con, CONFIG, datum)
+    stanje_podjela = podjele.stanje(con, CONFIG, datum)
+    for r in records:
+        r["podjela"] = stanje_podjela.get(r["oznaka"])
 
     # Vlastita povijest dnevnih zapisa iz baze
     vlastita = {}

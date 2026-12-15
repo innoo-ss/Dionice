@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from fetch_prices import CONFIG, DB_PATH, HIST_DIR, OUT_PATH, ZSE_MIN_PROMET, trading_date
+import podjele
 
 OCFG = {
     "stranica": "https://innoo-ss.github.io/Dionice/",
@@ -332,6 +333,34 @@ def osobne(con, records, danas, razine):
     return out, stanje
 
 
+PODJELA_DANA = 7  # toliko dana nakon podjele dionica šute pravila koja gledaju cijenu i volumen
+PODJELA_TISINA = {"dnevni", "tjedni", "volumen", "52t", "trend", "razina"}
+
+
+def podjele_dogadjaji(con, svi, oznake, danas_d):
+    """Nakon podjele dionica (split) TradingView neko vrijeme može uspoređivati s cijenama prije podjele, pa bi
+    pravila javila lažni pad, novi minimum, prolazak ispod prosjeka 200 dana ili 10× veći volumen. Zato ta
+    pravila tjedan dana šute, a jednom se javlja što se dogodilo."""
+    podjele.init_db(con)
+    od = (danas_d - timedelta(days=PODJELA_DANA)).isoformat()
+    for oz, d, omjer, c0, c1 in con.execute(
+            "SELECT oznaka, datum, omjer, cijena_prije, cijena_poslije FROM podjele "
+            "WHERE oznaka IS NOT NULL AND datum>=? AND datum<=?", (od, danas_d.isoformat())).fetchall():
+        if oz not in oznake:
+            continue
+        svi[oz] = [e for e in svi.get(oz, []) if e["pravilo"] not in PODJELA_TISINA]
+        if not zadnja(con, oz, "podjela", d, poslano=1):
+            m = g(omjer)
+            cijene = f" ({broj(c0, 2)} → {broj(c1, 2)})" if c0 and c1 else ""
+            svi[oz].append({"pravilo": "podjela", "kljuc": d, "red": -2, "salji": True, "tekst": (
+                f"✂️ podjela dionica 1:{m} od {int(d[8:])}. {int(d[5:7])}. {d[:4]}.: svaka dionica postala je {m} novih, "
+                f"pa je cijena jedne dionice oko {m} puta niža{cijene}. Vrijednost udjela se ne mijenja. "
+                f"Spremljene cijene i prognoze su prilagođene, a pravila koja gledaju cijenu šute tjedan dana. "
+                f"Ako imaš osobnu razinu za ovu dionicu, podijeli je s {m}.")})
+        if not svi[oz]:
+            del svi[oz]
+
+
 # ---------- poruka ----------
 
 def kalendar_podsjetnik(con, danas_lok, sve=False, dana=14):
@@ -450,6 +479,7 @@ def main():
     osobni, stanje_razina = osobne(con, records, danas, razine)
     for oz, evs in osobni.items():
         svi.setdefault(oz, []).extend(evs)
+    podjele_dogadjaji(con, svi, oznake, danas_d)
     # isti događaj istog dana se ne ponavlja (npr. kad se večernje pokretanje ponovi)
     for oz in list(svi):
         svi[oz] = [e for e in svi[oz] if e.get("osobno") or not con.execute(

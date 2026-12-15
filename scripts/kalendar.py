@@ -55,6 +55,12 @@ def dogadjaji(danas):
             dodaj(r["div_sljedeca_datum"], oz, "dividenda",
                   opis + ": tko želi ovu dividendu, dionicu mora imati prije tog dana", "TradingView")
 
+        pod = r.get("podjela") or {}
+        if pod.get("status") == "najavljena" and pod.get("datum"):
+            m = f"{pod['omjer']:g}"
+            dodaj(pod["datum"], oz, "dionice", f"Podjela dionica 1:{m}: prvi dan trgovanja podijeljenim dionicama. "
+                  f"Cijena jedne dionice bit će oko {m} puta niža, a vrijednost udjela ostaje ista", "glavna skupština")
+
     for e in CONFIG.get("kalendar", {}).get("dogadjaji", []):
         dodaj(e["datum"], e.get("oznaka"), e.get("vrsta", "dogadjaj"), e["opis"], e.get("izvor", ""),
               e.get("okvirno", False))

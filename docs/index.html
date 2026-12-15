@@ -582,6 +582,17 @@ const dilution = v => v == null ? '<span class="muted">–</span>' : `<span clas
 const revTxt = s => s.revizije_gore == null && s.revizije_dolje == null ? '<span class="muted">–</span>' : `<span class="good">↑${s.revizije_gore ?? 0}</span> <span class="bad">↓${s.revizije_dolje ?? 0}</span>`;
 const insTxt = s => s.insider_kupnje == null && s.insider_prodaje == null ? '<span class="muted">–</span>' : `${s.insider_kupnje ?? 0} kupnji · ${s.insider_prodaje ?? 0} prodaja`;
 const eurTxt = v => v == null ? "–" : `${fmt(v)} €`;
+const datumHr = d => d ? `${+d.slice(8, 10)}. ${+d.slice(5, 7)}. ${d.slice(0, 4)}.` : "";
+function podjelaBox(s) {
+  const p = s.podjela;
+  if (!p) return "";
+  const m = p.omjer;
+  if (p.status === "provedena") {
+    if ((Date.now() - new Date(p.datum)) / 864e5 > 60) return "";
+    return `<div class="about-box"><h3>✂ Podjela dionica 1:${m}</h3><p>Od ${datumHr(p.datum)} svaka stara dionica vrijedi kao ${m} novih. Sve starije cijene i prognoze na stranici preračunate su na nove dionice, pa grafovi i postotci nemaju lažni skok.</p></div>`;
+  }
+  return `<div class="about-box"><h3>✂ Najavljena podjela dionica 1:${m}</h3><p>Dioničari su ${p.izglasano ? datumHr(p.izglasano) + " " : ""}izglasali podjelu: svaka dionica postat će ${m} novih, pa će cijena jedne dionice biti oko ${m} puta niža. Vrijednost udjela se ne mijenja. ${p.datum ? `Prvi dan trgovanja podijeljenim dionicama: <b>${datumHr(p.datum)}</b>` : esc(p.napomena || "Datum još nije poznat.")} Agent će taj dan sam preračunati povijest cijena i prognoze.</p></div>`;
+}
 // dionice kojima se na prijelaz mišem preko cijene prikazuje i cijena u izvornoj valuti
 const CIJENA_U_VALUTI = new Set(["NVDA"]);
 const SIMBOL = { USD: "$" };
@@ -1033,6 +1044,7 @@ async function renderDetail(code) {
       </div>
       <div class="about">
         ${s.opis ? `<div class="about-box"><h3>O tvrtki</h3><p>${esc(s.opis)}</p></div>` : ""}
+        ${podjelaBox(s)}
         ${s.odabrao_agent ? `<div class="about-box pick-box"><h3>★ Zašto ju je agent odabrao</h3><p>${esc(s.razlog_odabira || "Dodana kao dionica s izrazito visokom ocjenom u odnosu na ostale.")}</p></div>` : ""}
       </div>
       <div class="tiles" style="margin-top:16px">${tiles.map(([l, val, h]) => `<div class="tile"><div class="lbl"${tipAttr(l)}>${l}</div><div class="val">${val}</div><div class="hint">${h}</div></div>`).join("")}</div>
