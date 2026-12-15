@@ -1,5 +1,5 @@
 {
- "azurirano": "2026-12-15T06:57+00:00",
+ "azurirano": "2026-12-15T08:06+00:00",
  "dionice": [
   {
    "cijena": 314,
@@ -417,9 +417,9 @@
     "skupina": "Electrical Products",
     "broj_tvrtki": 281,
     "medijani": {
-     "pe": 26.99,
-     "fwd_pe": 21.63,
-     "pb": 3.3,
+     "pe": 27.01,
+     "fwd_pe": 21.55,
+     "pb": 3.29,
      "ps": 2.21,
      "ev_ebitda": 14.01,
      "p_fcf": 23.89,
@@ -544,8 +544,8 @@
      "eur": 663.120530572427
     },
     "pe_industrije": {
-     "iznos": 2133.135435147889,
-     "eur": 2133.135435147889
+     "iznos": 2134.716120909392,
+     "eur": 2134.716120909392
     },
     "analiticari": {
      "iznos": 1379.966667,
@@ -999,7 +999,7 @@
     }
    },
    "vrijednost_skupine": {
-    "vrednovanje": 34.2,
+    "vrednovanje": 34.3,
     "rast": 78.4,
     "profitabilnost": 75.5,
     "fin_snaga": 86.8
@@ -1007,7 +1007,7 @@
    "percentili": {
     "pe_eff": 29,
     "ps": 23,
-    "pb_eff": 14,
+    "pb_eff": 15,
     "ev_ebitda_eff": 49,
     "p_fcf_eff": 55,
     "rast_prihoda": 71,
@@ -1256,11 +1256,11 @@
     "broj_tvrtki": 30,
     "medijani": {
      "pe": 18.78,
-     "fwd_pe": 15.79,
+     "fwd_pe": 15.92,
      "pb": 2.32,
      "ps": 1.33,
      "ev_ebitda": 9.96,
-     "p_fcf": 15.66,
+     "p_fcf": 15.62,
      "rast_prihoda": 4.2,
      "rast_eps": -4.52,
      "neto_marza": 7.35,
@@ -1277,7 +1277,7 @@
     "rast": 64.6,
     "profitabilnost": 29.2,
     "fin_snaga": 47.2,
-    "analiticari": 29.3
+    "analiticari": 29.4
    },
    "percentili": {
     "pe_eff": 75,
@@ -1533,12 +1533,12 @@
     "skupina": "Packaged Software",
     "broj_tvrtki": 333,
     "medijani": {
-     "pe": 33.57,
+     "pe": 33.25,
      "fwd_pe": 23.68,
      "pb": 4.75,
      "ps": 4.81,
      "ev_ebitda": 16.44,
-     "p_fcf": 22.39,
+     "p_fcf": 22.38,
      "rast_prihoda": 15.11,
      "rast_eps": 15.11,
      "neto_marza": 7.93,
@@ -1660,17 +1660,17 @@
      "eur": 9.260570443928788
     },
     "pe_industrije": {
-     "iznos": 47.897676000000004,
-     "eur": 44.539404872605544
+     "iznos": 47.441100000000006,
+     "eur": 44.1148409893993
     },
     "analiticari": {
      "iznos": 224.46875,
      "eur": 208.73047238236936
     }
    },
-   "fer_vrijednost": 47.897676000000004,
-   "fer_vrijednost_eur": 44.539404872605544,
-   "do_fer_vrijednosti": -72.7683916083916,
+   "fer_vrijednost": 47.441100000000006,
+   "fer_vrijednost_eur": 44.1148409893993,
+   "do_fer_vrijednosti": -73.02797202797203,
    "indeks": "S&P 500",
    "vs_indeks": {
     "promjena_1d": -1.0363015026686349,
@@ -1818,12 +1818,12 @@
     "skupina": "Semiconductors",
     "broj_tvrtki": 282,
     "medijani": {
-     "pe": 39.22,
+     "pe": 39.18,
      "fwd_pe": 31.87,
      "pb": 4.86,
      "ps": 5.26,
      "ev_ebitda": 15.73,
-     "p_fcf": 44.46,
+     "p_fcf": 44.8,
      "rast_prihoda": 24.14,
      "rast_eps": 40.76,
      "neto_marza": 10.82,
@@ -1836,7 +1836,7 @@
     }
    },
    "vrijednost_skupine": {
-    "vrednovanje": 48.5,
+    "vrednovanje": 48.4,
     "rast": 82.8,
     "profitabilnost": 93.4,
     "fin_snaga": 41.7,
@@ -1847,7 +1847,7 @@
     "fwd_pe_eff": 80,
     "ps": 13,
     "ev_ebitda_eff": 30,
-    "p_fcf_eff": 58,
+    "p_fcf_eff": 57,
     "rast_prihoda": 82,
     "rast_eps": 74,
     "rast_prihoda_prognoza": 96,
@@ -1940,17 +1940,17 @@
    "broj_filtara": 0,
    "fer_procjene": {
     "pe_industrije": {
-     "iznos": 365.17742,
-     "eur": 339.57357262413984
+     "iznos": 364.80498,
+     "eur": 339.22724567602756
     },
     "analiticari": {
      "iznos": 502.42062300000003,
      "eur": 467.19418169983265
     }
    },
-   "fer_vrijednost": 433.7990215,
-   "fer_vrijednost_eur": 403.3838771619862,
-   "do_fer_vrijednosti": 24.61192160749166,
+   "fer_vrijednost": 433.61280150000005,
+   "fer_vrijednost_eur": 403.21071368793014,
+   "do_fer_vrijednosti": 24.558428559117562,
    "indeks": "S&P 500",
    "vs_indeks": {
     "promjena_1d": 0.39068855147538095,
@@ -2367,7 +2367,7 @@
     "skupina": "Internet Software/Services",
     "broj_tvrtki": 67,
     "medijani": {
-     "pe": 25.01,
+     "pe": 25.09,
      "fwd_pe": 21.04,
      "pb": 3.9,
      "ps": 4.82,
@@ -2385,7 +2385,7 @@
     }
    },
    "vrijednost_skupine": {
-    "vrednovanje": 44.9,
+    "vrednovanje": 45.1,
     "rast": 63.6,
     "profitabilnost": 64.2,
     "fin_snaga": 68.9,
@@ -2395,7 +2395,7 @@
     "pe_eff": 87,
     "fwd_pe_eff": 83,
     "ps": 28,
-    "pb_eff": 30,
+    "pb_eff": 31,
     "ev_ebitda_eff": 39,
     "p_fcf_eff": 3,
     "rast_prihoda": 78,
@@ -2413,7 +2413,7 @@
     "roa": 93,
     "bruto_marza": 51
    },
-   "ocjena_vrijednosti": 58.8,
+   "ocjena_vrijednosti": 58.9,
    "rang_vrijednosti": 5,
    "ocjena_kvalitete": 69.9,
    "rang_kvalitete": 7,
@@ -2494,8 +2494,8 @@
      "eur": 113.1476321288546
     },
     "pe_industrije": {
-     "iznos": 479.0615480000001,
-     "eur": 445.4728919471825
+     "iznos": 480.59393200000005,
+     "eur": 446.8978352241027
     },
     "analiticari": {
      "iznos": 387.545323,
@@ -2657,12 +2657,12 @@
     "skupina": "Semiconductors",
     "broj_tvrtki": 282,
     "medijani": {
-     "pe": 39.22,
+     "pe": 39.18,
      "fwd_pe": 31.87,
      "pb": 4.86,
      "ps": 5.26,
      "ev_ebitda": 15.73,
-     "p_fcf": 44.46,
+     "p_fcf": 44.8,
      "rast_prihoda": 24.14,
      "rast_eps": 40.76,
      "neto_marza": 10.82,
@@ -2784,8 +2784,8 @@
      "eur": 34.23202968829024
     },
     "pe_industrije": {
-     "iznos": 365.00485199999997,
-     "eur": 339.4131039613167
+     "iznos": 364.632588,
+     "eur": 339.06694067323787
     },
     "analiticari": {
      "iznos": 231.144328,
@@ -2948,11 +2948,11 @@
     "broj_tvrtki": 30,
     "medijani": {
      "pe": 18.78,
-     "fwd_pe": 15.79,
+     "fwd_pe": 15.92,
      "pb": 2.32,
      "ps": 1.33,
      "ev_ebitda": 9.96,
-     "p_fcf": 15.66,
+     "p_fcf": 15.62,
      "rast_prihoda": 4.2,
      "rast_eps": -4.52,
      "neto_marza": 7.35,
@@ -3228,11 +3228,11 @@
     "broj_tvrtki": 87,
     "medijani": {
      "pe": 13.66,
-     "fwd_pe": 12.46,
+     "fwd_pe": 12.45,
      "pb": 1.43,
      "ps": 0.74,
      "ev_ebitda": 9.41,
-     "p_fcf": 11.98,
+     "p_fcf": 12.0,
      "rast_prihoda": 7.36,
      "rast_eps": 13.55,
      "neto_marza": 4.2,
@@ -3267,7 +3267,7 @@
     "fcf_marza": 53,
     "dug_kapital": 26,
     "tekuca_likvidnost": 45,
-    "potencijal": 54,
+    "potencijal": 55,
     "preporuka_eff": 19,
     "roic_eff": 36,
     "roa": 37,
@@ -3517,12 +3517,12 @@
     "skupina": "Packaged Software",
     "broj_tvrtki": 333,
     "medijani": {
-     "pe": 33.57,
+     "pe": 33.25,
      "fwd_pe": 23.68,
      "pb": 4.75,
      "ps": 4.81,
      "ev_ebitda": 16.44,
-     "p_fcf": 22.39,
+     "p_fcf": 22.38,
      "rast_prihoda": 15.11,
      "rast_eps": 15.11,
      "neto_marza": 7.93,
