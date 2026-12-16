@@ -1,17 +1,7 @@
 {
- "azurirano": "2026-12-15T22:51+00:00",
- "danas": "2026-12-15",
+ "azurirano": "2026-12-16T07:05+00:00",
+ "danas": "2026-12-16",
  "dogadjaji": [
-  {
-   "datum": "2026-12-15",
-   "oznaka": "ANT",
-   "naziv": "Anthropic",
-   "vrsta": "dionice",
-   "opis": "Za prodaju se oslobađa do 303 mil. dionica dosadašnjih vlasnika (istek zabrane prodaje)",
-   "izvor": "Nenad Bakić, tjedni AI newsletter",
-   "okvirno": false,
-   "id": "dca94f1b96e4"
-  },
   {
    "datum": "2026-12-17",
    "oznaka": null,
