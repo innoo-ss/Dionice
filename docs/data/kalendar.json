@@ -1,6 +1,6 @@
 {
- "azurirano": "2026-12-16T22:15+00:00",
- "danas": "2026-12-16",
+ "azurirano": "2026-12-17T07:07+00:00",
+ "danas": "2026-12-17",
  "dogadjaji": [
   {
    "datum": "2026-12-17",
@@ -143,16 +143,6 @@
    "id": "d1804391961f"
   },
   {
-   "datum": "2027-03-02",
-   "oznaka": "ATGR",
-   "naziv": "Atlantic Grupa",
-   "vrsta": "rezultati",
-   "opis": "Objava rezultata",
-   "izvor": "TradingView",
-   "okvirno": true,
-   "id": "36c2acf21ff3"
-  },
-  {
    "datum": "2027-03-03",
    "oznaka": "ADRS2",
    "naziv": "Adris grupa (povlaštena)",
@@ -161,26 +151,6 @@
    "izvor": "TradingView",
    "okvirno": true,
    "id": "0ad9b4561c15"
-  },
-  {
-   "datum": "2027-03-03",
-   "oznaka": "KOEI",
-   "naziv": "Končar - Elektroindustrija",
-   "vrsta": "rezultati",
-   "opis": "Objava rezultata",
-   "izvor": "TradingView",
-   "okvirno": true,
-   "id": "fd6c56ff05fc"
-  },
-  {
-   "datum": "2027-03-04",
-   "oznaka": "PODR",
-   "naziv": "Podravka",
-   "vrsta": "rezultati",
-   "opis": "Objava rezultata",
-   "izvor": "TradingView",
-   "okvirno": true,
-   "id": "dc64bfa695e8"
   },
   {
    "datum": "2027-03-09",
