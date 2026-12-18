@@ -1,17 +1,7 @@
 {
- "azurirano": "2026-12-17T22:11+00:00",
- "danas": "2026-12-17",
+ "azurirano": "2026-12-18T07:09+00:00",
+ "danas": "2026-12-18",
  "dogadjaji": [
-  {
-   "datum": "2026-12-17",
-   "oznaka": null,
-   "naziv": null,
-   "vrsta": "kamate",
-   "opis": "ECB: sjednica o kamatama (odluka 17. ili 18. 12.)",
-   "izvor": "ECB, kalendar sjednica Upravnog vijeća",
-   "okvirno": false,
-   "id": "9d91f24e3cdb"
-  },
   {
    "datum": "2026-12-21",
    "oznaka": "AVGO",
