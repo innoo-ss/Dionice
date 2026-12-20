@@ -192,6 +192,72 @@ def razine_iz_tajne(oznake):
 
 # ---------- pravila ----------
 
+def vlastiti_prosjek_volumena(con, oznaka, danas, dana=30, najmanje=10):
+    """(prosječni dnevni volumen, broj dana) iz naših dnevnih zapisa prije zadanog dana."""
+    v = [json.loads(p).get("volumen") for (p,) in con.execute(
+        "SELECT podaci FROM cijene WHERE oznaka=? AND datum<? ORDER BY datum DESC LIMIT ?", (oznaka, danas, dana))]
+    v = [x for x in v if x]
+    return (statistics.mean(v), len(v)) if len(v) >= najmanje else (None, None)
+
+
+def dan_isteka_opcija(d):
+    """Treći petak u ožujku, lipnju, rujnu i prosincu: istječu opcije i terminski ugovori, a S&P i Nasdaq
+    prilagođavaju indekse (triple witching). Promet je tada na cijeloj američkoj burzi višestruko veći."""
+    return d.month in (3, 6, 9, 12) and d.weekday() == 4 and 15 <= d.day <= 21
+
+
+# Mogući razlog velikog pomaka ili prometa: najvažnija vijest dana o toj dionici (redom važnosti)
+RAZLOG_UZORCI = [
+    ("ulazak u indeks", re.compile(
+        r"\b(join(s|ing)?|added to|add(s|ed|ing)? to|enter(s|ing)?|entry|inclusion|moves? (onto|into)|addition|"
+        r"removed from|drop(s|ped)? from|exit(s|ing)?)\b.{0,40}\b(S&P ?500|S&P ?400|S&P ?600|Nasdaq[- ]?100|"
+        r"Dow Jones|Russell [123]000)"
+        r"|\b(S&P ?500|Nasdaq[- ]?100|Dow Jones)\b.{0,30}\b(addition|entry|inclusion|join|rebalanc)", re.I)),
+    ("rezultati", VIJEST_UZORCI["rezultati"]),
+    ("uprava", VIJEST_UZORCI["uprava"]),
+    ("analitičari", re.compile(r"\b(upgrade[sd]?|downgrade[sd]?|price target|initiat\w* coverage|"
+                               r"(raises?|cuts?|lowers?) .{0,20}target)\b", re.I)),
+    ("regulativa", re.compile(r"\b(approv\w*|FDA|FERC|antitrust|lawsuit|probe|investigation|DOJ|SEC|"
+                              r"indict\w*|fine[sd]?|ban(s|ned)?|tariff\w*|sanction\w*)\b", re.I)),
+    ("posao", re.compile(r"\b(acqui\w+|merger|takeover|buyout|to buy|deal|agreement|contract|partnership|"
+                         r"stake|financing|offering|buyback)\b", re.I)),
+    ("dividenda", VIJEST_UZORCI["dividenda"]),
+]
+
+
+def moguci_razlog(con, oznaka, sada, sati=30):
+    """(vrsta, naslov, izvor, link) najvažnije vijesti o dionici u zadnjih `sati` sati ili None."""
+    od = (sada - timedelta(hours=sati)).isoformat(timespec="minutes")
+    rows = [(n, i, l) for n, i, l in con.execute(
+        "SELECT naslov, izvor, link FROM vijesti WHERE oznaka=? AND objavljeno>=? ORDER BY objavljeno DESC",
+        (oznaka, od)) if n and not VIJEST_SUM.search(n) and not n.rstrip().endswith("?")]
+    for vrsta, rx in RAZLOG_UZORCI:
+        for n, i, l in rows:
+            if rx.search(n):
+                return vrsta, n, i, l
+    return None
+
+
+def dodaj_razloge(con, svi, records, danas_d, sada):
+    """Velikom dnevnom pomaku ili prometu dodaje mogući razlog: vijest dana i/ili dan isteka opcija."""
+    po = {r["oznaka"]: r for r in records}
+    istek = dan_isteka_opcija(danas_d)
+    for oz, evs in svi.items():
+        e = next((e for e in evs if e["pravilo"] in ("dnevni", "volumen") and e["salji"]), None)
+        if not e:
+            continue
+        rz = moguci_razlog(con, oz, sada)
+        vec = {x.get("javno", "") for x in evs if x["pravilo"] == "vijest"}
+        if rz and not any(rz[1] in j for j in vec):
+            vrsta, naslov, izvor, link = rz
+            e["tekst"] += (f'\n↳ mogući razlog ({vrsta}): <a href="{esc(link)}">{esc(naslov)}</a>'
+                           + (f" ({esc(izvor)})" if izvor else ""))
+        ev = next((e for e in evs if e["pravilo"] == "volumen" and e["salji"]), None)
+        if istek and ev and po.get(oz, {}).get("burza") in ("NYSE", "NASDAQ", "AMEX"):
+            ev["tekst"] += ("\n↳ danas je dan isteka opcija i prilagodbe indeksa (triple witching), "
+                            "kad je promet na američkoj burzi inače višestruko veći")
+
+
 def dogadjaji(con, records, danas):
     """Vraća {oznaka: [događaj, ...]}. Događaj: dict(pravilo, kljuc, red, tekst, salji); salji=False se samo bilježi."""
     o = OCFG
@@ -247,10 +313,13 @@ def dogadjaji(con, records, danas):
                 dodaj(r, "tjedni", smjer, 1, f"{'▲' if w > 0 else '▼'} {pct(w)} u zadnjih tjedan dana "
                                              f"(uobičajeno ±{broj(sigma * math.sqrt(5))} % tjedno)")
 
-        # 3. volumen
-        vol, avg = r.get("volumen"), r.get("prosj_volumen_30d")
+        # 3. volumen (ako TradingView nema prosjek, npr. kod tek uvrštene dionice, računamo ga iz naših zapisa)
+        vol, avg, avg_dana = r.get("volumen"), r.get("prosj_volumen_30d"), None
+        if vol and not avg:
+            avg, avg_dana = vlastiti_prosjek_volumena(con, oz, danas)
         if vol and avg and not zastarjelo and likvidno_danas and vol >= o["volumen_puta"] * avg:
             dodaj(r, "volumen", "", 3, f"• volumen {broj(vol / avg)}× veći od prosjeka"
+                                       + (f" zadnjih {avg_dana} dana" if avg_dana else "")
                                        + (f" (promet {broj(promet_danas, 0)} €)" if zse else ""))
 
         # 4. novi 52-tjedni maksimum ili minimum
@@ -480,6 +549,7 @@ def main():
     for oz, evs in osobni.items():
         svi.setdefault(oz, []).extend(evs)
     podjele_dogadjaji(con, svi, oznake, danas_d)
+    dodaj_razloge(con, svi, records, danas_d, sada)
     # isti događaj istog dana se ne ponavlja (npr. kad se večernje pokretanje ponovi)
     for oz in list(svi):
         svi[oz] = [e for e in svi[oz] if e.get("osobno") or not con.execute(
