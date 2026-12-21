@@ -1005,7 +1005,7 @@ function zaradaRows(s) {
   const nd2 = s.naplata_dani || [];
   if (nd2.length) {
     const z = nd2[nd2.length - 1], u = s.naplata_usporedba, p = s.naplata_promjena;
-    rows.push(kv("Naplata potraživanja", `${fmt(z[1], 0)} dana${u ? ` <span class="muted">(${fmtDate(u[0])}: ${fmt(u[1], 0)} dana)</span>` : ""}${p != null && p >= 15 ? ' <span class="warn">kupci plaćaju sporije</span>' : p != null && p <= -15 ? ' <span class="good">kupci plaćaju brže</span>' : ""}`));
+    rows.push(kv("Naplata potraživanja", `${fmt(z[1], 0)} dana${u ? ` <span class="muted">(${fmtDate(u[0])}: ${fmt(u[1], 0)} dana)</span>` : ""}${p != null && p >= 15 && u && z[1] - u[1] >= 5 ? ' <span class="warn">kupci plaćaju sporije</span>' : p != null && p <= -15 && u && u[1] - z[1] >= 5 ? ' <span class="good">kupci plaćaju brže</span>' : ""}`));
   } else rows.push(kv("Naplata potraživanja", s.burza === "ZSE" ? '<span class="muted">samo za strane dionice</span>' : "–"));
   return rows.join("");
 }

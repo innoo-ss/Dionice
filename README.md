@@ -14,6 +14,10 @@ Uz velik dnevni pomak ili promet obavijest dodaje **mogući razlog**: najvažnij
 
 **Podjele dionica** (`scripts/podjele.py`, `config.json` pod `podjele`): kad se dionica podijeli (npr. 1:10), sve spremljene cijene, prognoze i sastav prosjeka ZSE-a prije toga dana preračunaju se na nove dionice, pa nema lažnog pada od 90 %. Ako prvi dan trgovanja nije upisan, agent ga prepozna sam po padu cijene za omjer podjele. Telegram tada jednom javi podjelu, a pravila koja gledaju cijenu i volumen te dionice šute tjedan dana.
 
+**Kvaliteta zarade** (stranica dionice): pretvara li se dobit u novac. *Dobit u novcu* = novac iz poslovanja / neto dobit (ispod 0,8× dio dobiti postoji samo u knjigama), *slobodni novac / dobit* (nisko kad tvrtka gotovo sav novac ulaže), *operativna / neto marža* (neto osjetno viša znači dobit izvan poslovanja, npr. rast vrijednosti udjela) i *naplata potraživanja* (koliko dana kupci plaćaju, uspoređeno s istim tromjesečjem prošle godine). Strane dionice s Yahooa (tromjesečni izvještaji), domaće s TradingViewa; za banke se ne računa. Samo za prikaz, ne ulazi u prognozu.
+
+**Nestanak dionice s TradingViewa:** ako TradingView prestane vraćati dionicu, dohvat je potraži po oznaci i nazivu, u zapisu ispiše kandidate i, ako je novi simbol jednoznačan, privremeno ga koristi (tada ažuriraj `tv` u `config.json`).
+
 **Kalendar događaja** (`scripts/kalendar.py` → `docs/data/kalendar.json`): objave rezultata i nadolazeći dani bez dividende s TradingViewa, ručno upisani događaji i sjednice ECB-a i Feda (`config.json` pod `kalendar`) te prve provjere prognoza. Prikazuje se na stranici, a Telegram podsjeća večer prije (petkom za cijeli sljedeći tjedan).
 
 Za rangiranje vijesti pomoću Claudea dodaj tajnu `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions). Bez nje se vijesti rangiraju po ključnim riječima.
