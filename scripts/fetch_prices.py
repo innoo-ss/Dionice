@@ -187,6 +187,38 @@ def fetch_tradingview(stocks):
     return result
 
 
+def _ascii(t):
+    import unicodedata
+    return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().upper()
+
+
+def trazi_simbol(s):
+    """Dionica bez podataka: potraži je na TradingViewu po oznaci i nazivu (oznake se znaju promijeniti).
+    Ispiše kandidate; vrati novi simbol samo ako je kandidat jednoznačan (dionica iste oznake s cijenom)."""
+    burza, kod = s["tv"].split(":")
+    stupci = ["name", "description", "type", "close", "currency", "exchange"]
+    upiti = [[{"left": "name", "operation": "match", "right": kod}],
+             [{"left": "description", "operation": "match", "right": _ascii(s["naziv"].split()[0])}]]
+    nadjeno = {}
+    for f in upiti:
+        try:
+            r = requests.post(TV_URL, json={"filter": f, "columns": stupci, "range": [0, 15]},
+                              headers=HEADERS, timeout=30)
+            r.raise_for_status()
+            for x in r.json().get("data", []):
+                nadjeno[x["s"]] = dict(zip(stupci, x["d"]))
+        except Exception as e:
+            print(f"  pretraga {f[0]['right']}: {e}", file=sys.stderr)
+    for sym, d in nadjeno.items():
+        print(f"  kandidat za {s['tv']}: {sym} · {d.get('description')} · {d.get('type')} · {d.get('close')} {d.get('currency')}",
+              file=sys.stderr)
+    ok = [sym for sym, d in nadjeno.items() if d.get("type") == "stock" and d.get("close") is not None
+          and str(d.get("name") or "").upper().startswith(kod.upper()) and d.get("exchange") in (burza, None)]
+    if not nadjeno:
+        print(f"  TradingView nema ništa za {kod} ni {s['naziv']}", file=sys.stderr)
+    return ok[0] if len(ok) == 1 and ok[0] != s["tv"] else None
+
+
 # Polja koja TradingView možda nema za sve dionice. Traže se zasebno, da greška ne pokrene provjeru
 # svih polja jedno po jedno u glavnom upitu.
 TV_EXTRA = {"dividend_ex_date_upcoming": "div_sljedeca_datum", "dividend_amount_upcoming": "div_sljedeca_iznos",
@@ -1018,6 +1050,19 @@ def main():
         print(f"TradingView nedostupan: {e}", file=sys.stderr)
         tv = {}
     if tv:
+        # dionice koje TradingView odjednom ne vraća: potraži jesu li promijenile oznaku
+        for s in stocks:
+            if (tv.get(s["tv"]) or {}).get("cijena") is None and not s.get("yahoo"):
+                print(f"TradingView ne vraća {s['tv']}; tražim novu oznaku", file=sys.stderr)
+                novi = trazi_simbol(s)
+                if novi:
+                    try:
+                        zamjena = fetch_tradingview([dict(s, tv=novi)])
+                        if (zamjena.get(novi) or {}).get("cijena") is not None:
+                            tv[s["tv"]] = zamjena[novi]
+                            print(f"  koristim {novi} umjesto {s['tv']} (ažuriraj config.json)", file=sys.stderr)
+                    except Exception as e:
+                        print(f"  {novi}: {e}", file=sys.stderr)
         for sym, extra in fetch_tv_extra(stocks).items():
             if sym in tv:
                 tv[sym].update(extra)
