@@ -189,7 +189,9 @@ def fetch_tradingview(stocks):
 
 # Polja koja TradingView možda nema za sve dionice. Traže se zasebno, da greška ne pokrene provjeru
 # svih polja jedno po jedno u glavnom upitu.
-TV_EXTRA = {"dividend_ex_date_upcoming": "div_sljedeca_datum", "dividend_amount_upcoming": "div_sljedeca_iznos"}
+TV_EXTRA = {"dividend_ex_date_upcoming": "div_sljedeca_datum", "dividend_amount_upcoming": "div_sljedeca_iznos",
+            # kvaliteta zarade: novac iz poslovanja (TTM) i operativna marža
+            "cash_f_operating_activities_ttm": "novac_poslovanje", "operating_margin_ttm": "operativna_marza"}
 
 
 def fetch_tv_extra(stocks):
@@ -786,7 +788,71 @@ def yahoo_extras(symbol):
                 out["razvodnjavanje"] = (float(sh.iloc[0]) / float(sh.iloc[1]) - 1) * 100
     except Exception as e:
         print(f"  dionice {symbol}: {e}", file=sys.stderr)
+    try:
+        out.update(yahoo_kvaliteta_zarade(t))
+    except Exception as e:
+        print(f"  kvaliteta zarade {symbol}: {e}", file=sys.stderr)
     return out
+
+
+def _redak(df, nazivi):
+    """Prvi postojeći redak izvještaja (yfinance mijenja nazive redaka)."""
+    if df is None or df.empty:
+        return None
+    for n in nazivi:
+        if n in df.index:
+            return df.loc[n]
+    return None
+
+
+def yahoo_kvaliteta_zarade(t):
+    """Pretvara li se dobit u novac: novac iz poslovanja i slobodni novac prema neto dobiti (zadnja
+    4 tromjesečja) te koliko dana kupci u prosjeku plaćaju (DSO = potraživanja / prihod tromjesečja × 91)."""
+    out = {}
+    cf = t.quarterly_cashflow
+    ocf = _redak(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"])
+    ni = _redak(cf, ["Net Income From Continuing Operations", "Net Income"])
+    fcf = _redak(cf, ["Free Cash Flow"])
+    if ocf is not None and ni is not None:
+        par = [(o, n) for o, n in zip(ocf.iloc[:4], ni.iloc[:4]) if o == o and n == n]
+        if len(par) == 4:
+            dobit = sum(n for _, n in par)
+            out["novac_dobit"] = sum(o for o, _ in par) / dobit if dobit > 0 else None
+            if fcf is not None:
+                f4 = [x for x in fcf.iloc[:4] if x == x]
+                out["slobodni_novac_dobit"] = sum(f4) / dobit if dobit > 0 and len(f4) == 4 else None
+    bs, inc = t.quarterly_balance_sheet, t.quarterly_income_stmt
+    pot = _redak(bs, ["Accounts Receivable", "Receivables", "Gross Accounts Receivable"])
+    pri = _redak(inc, ["Total Revenue", "Operating Revenue"])
+    if pot is not None and pri is not None:
+        dani = []
+        for d, a in pot.items():
+            r = pri.get(d)
+            if a == a and r is not None and r == r and r > 0:
+                dani.append((str(d)[:10], round(float(a) / float(r) * 91.25, 1)))
+        dani.sort()
+        if dani:
+            out["naplata_dani"] = [list(x) for x in dani[-6:]]
+            zadnji = datetime.fromisoformat(dani[-1][0])
+            # usporedba s istim tromjesečjem prošle godine (sezonalnost), inače s najstarijim dostupnim
+            prije = [x for x in dani if 300 <= (zadnji - datetime.fromisoformat(x[0])).days <= 430]
+            prije = prije[-1] if prije else (dani[0] if (zadnji - datetime.fromisoformat(dani[0][0])).days >= 170 else None)
+            if prije and prije[1] > 0:
+                out["naplata_usporedba"] = list(prije)
+                out["naplata_promjena"] = (dani[-1][1] / prije[1] - 1) * 100
+    return out
+
+
+def kvaliteta_zarade(r):
+    """Isto iz podataka TradingViewa (za sve dionice; strane dionice kasnije dobiju točnije s Yahooa)."""
+    if r.get("banka"):  # novčani tok banke (depoziti, krediti) ne govori o kvaliteti dobiti
+        r["novac_dobit"] = r["slobodni_novac_dobit"] = None
+        return
+    nm, pr, ocf = r.get("neto_marza"), r.get("prihodi"), r.get("novac_poslovanje")
+    dobit = nm / 100 * pr if nm is not None and pr else None
+    r["novac_dobit"] = ocf / dobit if ocf is not None and dobit and dobit > 0 else None
+    fm = r.get("fcf_marza")
+    r["slobodni_novac_dobit"] = fm / nm if fm is not None and nm and nm > 0 else None
 
 
 def max_drawdown(rows):
@@ -997,6 +1063,7 @@ def main():
         if not r.get("div_sljedeca_datum") or (r.get("valuta_fundamenta") and r.get("valuta_fundamenta") != r.get("valuta")):
             r["div_sljedeca_iznos"] = None  # iznos je u valuti izvještaja; bez preračuna ga ne prikazujemo
         value_inputs(r, tec)
+        kvaliteta_zarade(r)
         if r.get("banka"):
             r["altman_z"] = None  # Altmanov Z-score nije primjenjiv na banke
         eur_returns(r, now)
@@ -1080,6 +1147,9 @@ def main():
         for r in records:
             if r["oznaka"] == s["oznaka"]:
                 dividend_info(r, div, tecaji)
+                if r.get("banka"):
+                    for k in ("novac_dobit", "slobodni_novac_dobit"):
+                        extra.pop(k, None)
                 r.update(extra)
                 r["max_pad_1g"] = max_drawdown(rows[-260:]) if len(rows) >= 120 else None
         (HIST_DIR / f"{s['oznaka']}.json").write_text(

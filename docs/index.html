@@ -419,6 +419,10 @@ const TIPS = {
   "Najveći pad (1 g.)": "Najveći pad cijene od prethodnog vrha u zadnjih godinu dana. Pokazuje koliko je dionica znala pasti.",
   "Pad od vrha": "Koliko je cijena danas ispod najviše cijene u zadnja 52 tjedna.",
   "Razvodnjavanje": "Promjena broja dionica u zadnjoj godini. Plus = tvrtka izdaje nove dionice pa se tvoj udio smanjuje.",
+  "Dobit u novcu": "Novac iz poslovanja podijeljen s neto dobiti, zadnjih 12 mjeseci. Oko 1× ili više: dobit stvarno stiže kao novac. Ispod 0,8×: dio dobiti postoji samo u knjigama, npr. kupci kasne s plaćanjem, zalihe rastu ili je dobit od revalorizacije udjela u drugim tvrtkama. Ne primjenjuje se na banke.",
+  "Slobodni novac / dobit": "Slobodni novčani tok (novac iz poslovanja minus ulaganja u opremu i zgrade) podijeljen s neto dobiti. Nisko uz dobar novac iz poslovanja znači da tvrtka gotovo sav novac ulaže, npr. u podatkovne centre, pa malo ostaje za dividende i otkup dionica.",
+  "Operativna / neto marža": "Operativna marža je dobit iz samog poslovanja, a neto marža konačna dobit, oboje kao % prihoda. Kad je neto marža osjetno viša od operativne, dio dobiti dolazi izvan poslovanja (npr. rast vrijednosti udjela u drugim tvrtkama) i ne mora se ponoviti.",
+  "Naplata potraživanja": "Koliko dana kupci u prosjeku plaćaju račune (potraživanja / prihod tromjesečja × 91). Ako se rok osjetno produljuje, tvrtka svojim kupcima zapravo daje kredit, a prihod raste brže od novca.",
   "Promet/dan": "Prosječni dnevni promet dionicom u eurima (30 dana). Nizak promet = teže kupiti ili prodati bez utjecaja na cijenu.",
   "Free float": "Udio dionica koje su slobodno u trgovanju (nisu kod većinskih vlasnika). Nizak udio = slabija likvidnost.",
   "Omjer isplate": "Koliki dio dobiti tvrtka isplaćuje kao dividendu. Iznad ~80 % dividenda može biti ugrožena.",
@@ -578,6 +582,7 @@ const fscoreTxt = v => v == null ? "" : v >= 8 ? "izvrsno" : v >= 6 ? "dobro" : 
 const altman = s => s.banka ? '<span class="muted">banka</span>' : s.altman_z == null ? "–" : `<span class="${s.altman_z >= 3 ? "good" : s.altman_z < 1.8 ? "bad" : "warn"}">${fmt(s.altman_z, 1)}</span>`;
 const altmanTxt = s => s.banka ? "ne primjenjuje se na banke" : s.altman_z == null ? "" : s.altman_z >= 3 ? "sigurna zona" : s.altman_z < 1.8 ? "povećan rizik" : "siva zona";
 const ndebt = v => v == null ? "–" : v < 0 ? `<span class="good">${fmt(v, 1)}</span>` : `<span class="${v > 3 ? "bad" : ""}">${fmt(v, 1)}</span>`;
+const novacTxt = v => v == null ? '<span class="muted">–</span>' : `<span class="${v < 0.8 ? "bad" : v >= 1 ? "good" : ""}">${fmt(v, 2)}×</span>`;
 const dilution = v => v == null ? '<span class="muted">–</span>' : `<span class="${v > 2 ? "bad" : v < -1 ? "good" : ""}">${v > 0 ? "+" : ""}${fmt(v, 1)} %</span>`;
 const revTxt = s => s.revizije_gore == null && s.revizije_dolje == null ? '<span class="muted">–</span>' : `<span class="good">↑${s.revizije_gore ?? 0}</span> <span class="bad">↓${s.revizije_dolje ?? 0}</span>`;
 const insTxt = s => s.insider_kupnje == null && s.insider_prodaje == null ? '<span class="muted">–</span>' : `${s.insider_kupnje ?? 0} kupnji · ${s.insider_prodaje ?? 0} prodaja`;
@@ -649,6 +654,7 @@ const ALLCOLS = [
   { k: "roe", t: "ROE", sets: ["kvaliteta"], r: s => pctTxt(s.roe) },
   { k: "roic_eff", t: "ROIC", sets: ["kvaliteta"], r: s => pctTxt(s.roic_eff) },
   { k: "neto_marza", t: "Neto marža", sets: ["kvaliteta"], r: s => pctTxt(s.neto_marza) },
+  { k: "novac_dobit", t: "Dobit u novcu", sets: ["kvaliteta"], r: s => s.banka ? '<span class="muted">banka</span>' : s.neto_marza != null && s.neto_marza <= 0 ? '<span class="muted">gubitak</span>' : novacTxt(s.novac_dobit) },
   { k: "neto_dug_ebitda", t: "Neto dug / EBITDA", sets: ["kvaliteta"], r: s => ndebt(s.neto_dug_ebitda) },
   { k: "rast_prihoda", t: "Rast prihoda", sets: ["kvaliteta"], r: s => pct(s.rast_prihoda) },
   { k: "rast_eps", t: "Rast dobiti", sets: ["kvaliteta"], r: s => pct(s.rast_eps) },
@@ -984,6 +990,25 @@ function healthRows(s) {
     kv("Razvodnjavanje", dilution(s.razvodnjavanje)),
   ].join("");
 }
+function zaradaRows(s) {
+  if (s.banka) return kv("Dobit u novcu", '<span class="muted">ne primjenjuje se na banke</span>');
+  const gubitak = s.neto_marza != null && s.neto_marza <= 0;
+  const nd = s.novac_dobit, sd = s.slobodni_novac_dobit, om = s.operativna_marza, nm = s.neto_marza;
+  const rows = [
+    kv("Dobit u novcu", gubitak ? '<span class="muted">tvrtka je u gubitku</span>' : nd == null ? "–"
+      : `${novacTxt(nd)} <span class="muted">${nd < 0.8 ? "dio dobiti nije stigao kao novac" : "dobit je pokrivena novcem"}</span>`),
+    kv("Slobodni novac / dobit", gubitak || sd == null ? "–"
+      : `<span class="${sd < 0.5 ? "warn" : ""}">${fmt(sd, 2)}×</span>${sd < 0.5 ? ' <span class="muted">nakon ulaganja ostaje malo novca</span>' : ""}`),
+    kv("Operativna / neto marža", om == null || nm == null ? "–"
+      : `${fmt(om, 1)} % / ${fmt(nm, 1)} %${nm - om > 5 ? ' <span class="warn">dio dobiti nije iz poslovanja</span>' : ""}`),
+  ];
+  const nd2 = s.naplata_dani || [];
+  if (nd2.length) {
+    const z = nd2[nd2.length - 1], u = s.naplata_usporedba, p = s.naplata_promjena;
+    rows.push(kv("Naplata potraživanja", `${fmt(z[1], 0)} dana${u ? ` <span class="muted">(${fmtDate(u[0])}: ${fmt(u[1], 0)} dana)</span>` : ""}${p != null && p >= 15 ? ' <span class="warn">kupci plaćaju sporije</span>' : p != null && p <= -15 ? ' <span class="good">kupci plaćaju brže</span>' : ""}`));
+  } else rows.push(kv("Naplata potraživanja", s.burza === "ZSE" ? '<span class="muted">samo za strane dionice</span>' : "–"));
+  return rows.join("");
+}
 function divRows(s) {
   if (!s.ima_dividendu) return kv("Dividenda", "ne isplaćuje") + kv("Isplaćuje zaredom", "–");
   return [
@@ -1077,6 +1102,7 @@ async function renderDetail(code) {
     <section>
       <div class="grid3">
         <div class="kvl"><h3>Zdravlje i rizik</h3>${healthRows(s)}</div>
+        <div class="kvl"><h3>Kvaliteta zarade</h3>${zaradaRows(s)}</div>
         <div class="kvl"><h3>Dividenda</h3>${divRows(s)}</div>
         <div class="kvl"><h3>Tržište i kalendar</h3>${marketRows(s)}</div>
       </div>
