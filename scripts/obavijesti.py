@@ -40,6 +40,7 @@ OCFG = {
     "volumen_puta": 3.0,
     "zse_min_promet": ZSE_MIN_PROMET,
     "vijesti": True, "vijesti_max": 5, "vijesti_sati": 30,
+    "podaci_dana": 2,  # upozorenje kad dionica toliko dana trgovanja nema svježih podataka
 }
 OCFG.update({k: v for k, v in CONFIG.get("obavijesti", {}).items() if not k.startswith("_")})
 
@@ -430,6 +431,189 @@ def podjele_dogadjaji(con, svi, oznake, danas_d):
             del svi[oz]
 
 
+# ---------- svježina podataka ----------
+
+TRZISTE_GRUPA = {"NYSE": "US", "NASDAQ": "US", "AMEX": "US", "XETRA": "DE", "ZSE": "ZSE"}
+GRUPA_INDEKS = {"US": "SP:SPX", "DE": "XETR:DAX", "ZSE": "ZSE"}
+
+
+def kratko(d):
+    return f"{int(d[8:])}. {int(d[5:7])}."
+
+
+def isti_zapis(a, b):
+    """Dva dnevna zapisa s istim podacima: blagdan (burza zatvorena) ili zastarjeli podaci izvora.
+    Dan bez ijedne transakcije (promjena 0 i volumen 0) nije zastario."""
+    if any(a.get(k) != b.get(k) for k in ("cijena", "promjena_1d", "volumen")):
+        return False
+    return bool(a.get("promjena_1d") or a.get("volumen"))
+
+
+def stanje_dana(con, oznaka, d):
+    """'svjeze', 'staro' (isti podaci kao prethodni zapis) ili 'nema' (izvor nije vratio dionicu)."""
+    rows = con.execute("SELECT datum, podaci FROM cijene WHERE oznaka=? AND datum<=? AND cijena IS NOT NULL "
+                       "ORDER BY datum DESC LIMIT 2", (oznaka, d)).fetchall()
+    if not rows or rows[0][0] != d:
+        return "nema"
+    if len(rows) == 2 and isti_zapis(json.loads(rows[0][1]), json.loads(rows[1][1])):
+        return "staro"
+    return "svjeze"
+
+
+def trziste_radi(con, grupa, ostale, d):
+    """Je li se toga dana trgovalo na burzi: promijenio se indeks (za ZSE cijene u sastavu prosjeka)
+    ili barem jedna druga praćena dionica s iste burze ima svježe podatke. Inače je blagdan."""
+    rows = con.execute("SELECT datum, razina, sastav FROM indeksi WHERE oznaka=? AND datum<=? "
+                       "ORDER BY datum DESC LIMIT 2", (GRUPA_INDEKS.get(grupa), d)).fetchall()
+    if len(rows) == 2 and rows[0][0] == d:
+        (_, ra, sa), (_, rb, sb) = rows
+        if ra is not None and rb is not None:
+            if ra != rb:
+                return True
+        elif sa and sb:
+            a, b = json.loads(sa), json.loads(sb)
+            if any(a[k][0] != b[k][0] for k in a.keys() & b.keys()):
+                return True
+    return any(stanje_dana(con, o, d) == "svjeze" for o in ostale)
+
+
+def prekid_podataka(con, oznaka, grupa, ostale, danas_d, najvise=30):
+    """(dana trgovanja zaredom bez svježih podataka, zadnji dan sa svježim podacima ili None).
+    Blagdani se ne broje i ne prekidaju niz."""
+    prvi = con.execute("SELECT MIN(datum) FROM cijene WHERE oznaka=? AND cijena IS NOT NULL", (oznaka,)).fetchone()[0]
+    n, d, k = 0, danas_d, 0
+    while k < najvise:
+        if d.weekday() < 5:
+            ds = d.isoformat()
+            if prvi is None or ds < prvi:
+                return n, None
+            if stanje_dana(con, oznaka, ds) == "svjeze":
+                return n, ds
+            if trziste_radi(con, grupa, ostale, ds):
+                n += 1
+            k += 1
+        d -= timedelta(days=1)
+    return n, None
+
+
+def podaci_dogadjaji(con, svi, records, danas_d):
+    """Upozorenje kad dionica ostane bez svježih podataka (izvor je ne vraća ili ponavlja staru cijenu)
+    i obavijest kad se podaci vrate. Dok traje prekid, pravila koja gledaju cijenu šute."""
+    grupe = {}
+    for r in records:
+        grupe.setdefault(TRZISTE_GRUPA.get(r.get("burza")), []).append(r["oznaka"])
+    danas = danas_d.isoformat()
+    for r in records:
+        oz = r["oznaka"]
+        grupa = TRZISTE_GRUPA.get(r.get("burza"))
+        n, svjez = prekid_podataka(con, oz, grupa, [o for o in grupe.get(grupa, []) if o != oz], danas_d)
+        r["_prekid"] = n
+        if n >= OCFG["podaci_dana"]:
+            svi[oz] = [e for e in svi.get(oz, []) if e["pravilo"] not in PODJELA_TISINA]
+            kljuc = f"prekid:{svjez or '-'}"
+            if not zadnja(con, oz, "podaci", kljuc, poslano=1):
+                razlog = ("izvor (TradingView) ne vraća ovu dionicu" if stanje_dana(con, oz, danas) == "nema"
+                          else "izvor (TradingView) ponavlja staru cijenu")
+                svi[oz].append({"pravilo": "podaci", "kljuc": kljuc, "red": -3, "salji": True, "tekst": (
+                    f"⚠️ nema svježih podataka{f' od {kratko(svjez)}' if svjez else ''} ({n} dana trgovanja): {razlog}. "
+                    "Dok se podaci ne vrate, prognoza i obavijesti za ovu dionicu stoje.")})
+        elif svjez == danas:
+            z = zadnja(con, oz, "podaci", poslano=1)
+            juc = danas_d - timedelta(days=1)
+            while juc.weekday() >= 5:
+                juc -= timedelta(days=1)
+            if (z and z[1].startswith("prekid:") and z[1][7:] < danas
+                    and prekid_podataka(con, oz, grupa, [o for o in grupe.get(grupa, []) if o != oz], juc)[0] >= 1):
+                x = z[1][7:]
+                if not zadnja(con, oz, "podaci", f"povratak:{x}", poslano=1):
+                    od = f" (zadnji svježi bili su {kratko(x)})" if x != "-" else ""
+                    svi.setdefault(oz, []).append({"pravilo": "podaci", "kljuc": f"povratak:{x}", "red": -3, "salji": True,
+                        "tekst": f"✅ podaci ponovno stižu{od}. Današnja promjena može obuhvaćati sve dane od tada."})
+        if oz in svi and not svi[oz]:
+            del svi[oz]
+
+
+# ---------- sažetak kretanja cijene ----------
+
+def _cj(v):
+    return broj(v, 0 if abs(v) >= 1000 else 1 if abs(v) >= 100 else 2)
+
+
+def sazetak(con, r, danas):
+    """Dva retka uz obavijest: cijene zadnjih 5 dana trgovanja i trend cijene riječima."""
+    rows = [(d, json.loads(p)) for d, p in con.execute(
+        "SELECT datum, podaci FROM cijene WHERE oznaka=? AND datum<=? AND cijena IS NOT NULL "
+        "ORDER BY datum DESC LIMIT 20", (r["oznaka"], danas))]
+    # bez blagdana i zastarjelih ponavljanja (ostaje dan kad je cijena stvarno nastala)
+    dani = [(d, p) for i, (d, p) in enumerate(rows) if not (i + 1 < len(rows) and isti_zapis(p, rows[i + 1][1]))]
+    redovi = []
+
+    def eur(p):
+        return p.get("cijena_eur") if p.get("cijena_eur") is not None else (
+            p["cijena"] * p["eur_tecaj"] if p.get("cijena") is not None and p.get("eur_tecaj") else None)
+
+    put = [(d, eur(p)) for d, p in dani[:5][::-1] if eur(p) is not None]
+    if len(put) >= 2:
+        tocke = " · ".join(f"{int(d[8:])}.{int(d[5:7])}. {_cj(v)}" for d, v in put)
+        redovi.append(f"📊 Zadnjih {len(put)} dana: {tocke} € ({pct((put[-1][1] / put[0][1] - 1) * 100)})")
+
+    dijelovi = []
+    niz, smjer = 0, 0
+    for _, p in dani:
+        ch = p.get("promjena_1d")
+        z = (ch > 0) - (ch < 0) if ch else 0
+        if z == 0 or (smjer and z != smjer):
+            break
+        smjer, niz = z, niz + 1
+    if niz >= 3:
+        dijelovi.append(f"{'raste' if smjer > 0 else 'pada'} {niz} dana zaredom")
+    pe = r.get("perf_eur") or {}
+    razd = [(n, pe.get(k)) for n, k in (("tjedan", "perf_1t"), ("mjesec", "perf_1m"), ("3 mj.", "perf_3m"))]
+    razd = [f"{n} {pct(v)}" for n, v in razd if v is not None and v != 0]  # točna nula je kod izvora znak greške
+    if razd:
+        dijelovi.append(", ".join(razd))
+    recenice = ["; ".join(dijelovi)] if dijelovi else []
+
+    c, s50, s200 = r.get("cijena"), r.get("sma50"), r.get("sma200")
+    ikona = "➡️"
+    if c and s50 and s200:
+        x = abs(c / s200 - 1) * 100
+        od200 = f"{'tik' if x < 1 else broj(x, 0) + ' %'} {'iznad' if c > s200 else 'ispod'} prosjeka 200 dana"
+        if c > s50 > s200:
+            t, ikona = f"Uzlazni trend: cijena je iznad prosjeka 50 dana i {od200}", "📈"
+        elif c < s50 < s200:
+            t, ikona = f"Silazni trend: cijena je ispod prosjeka 50 dana i {od200}", "📉"
+        elif s200 < c < s50:
+            t = f"Kratkoročno slabi (ispod prosjeka 50 dana), ali je dugoročni trend još uzlazan: {od200}"
+        elif s50 < c < s200:
+            t = f"Oporavlja se (iznad prosjeka 50 dana), ali je još {od200}"
+        elif c > s200:
+            t = f"Oporavak: cijena je iznad oba prosjeka ({od200}), ali prosjek 50 dana još nije prešao prosjek 200 dana"
+        else:
+            t = f"Slabi: cijena je pala ispod oba prosjeka ({od200}), iako je prosjek 50 dana još iznad prosjeka 200 dana"
+        recenice.append(t)
+    hi, lo = r.get("max_52t"), r.get("min_52t")
+    if c and hi:
+        od_vrha = (c / hi - 1) * 100
+        if od_vrha > -3:
+            recenice.append("Blizu je godišnjeg vrha")
+        elif lo and (c / lo - 1) * 100 < 5:
+            recenice.append("Blizu je godišnjeg dna")
+        else:
+            recenice.append(f"{broj(abs(od_vrha), 0)} % ispod godišnjeg vrha")
+    vs = (r.get("vs_indeks") or {}).get("perf_1m")
+    if vs is not None and abs(vs) >= 2 and r.get("indeks"):
+        n = round(abs(vs))
+        bod = "postotni bod" if n % 10 == 1 and n % 100 != 11 else (
+            "postotna boda" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "postotnih bodova")
+        ind = "prosjeka Zagrebačke burze" if r["indeks"].startswith("Zagreb") else esc(r["indeks"])
+        recenice.append(f"U mjesec dana {n} {bod} {'bolje' if vs > 0 else 'lošije'} od {ind}")
+    if recenice:
+        tekst = ". ".join(x[0].upper() + x[1:] for x in recenice) + "."
+        redovi.append(f"{ikona} {tekst}")
+    return "\n".join(f"<i>{x}</i>" for x in redovi)
+
+
 # ---------- poruka ----------
 
 def kalendar_podsjetnik(con, danas_lok, sve=False, dana=14):
@@ -460,7 +644,7 @@ def kalendar_podsjetnik(con, danas_lok, sve=False, dana=14):
     return f"<b>{naslov}</b>\n" + "\n".join(redovi), pravilo, izbor
 
 
-def poruka(records, svi, danas_d, naslov=None, dodatak=None):
+def poruka(records, svi, danas_d, naslov=None, dodatak=None, sazeci=None):
     po = {r["oznaka"]: r for r in records}
     blokovi = []
     for oz, evs in svi.items():
@@ -473,9 +657,13 @@ def poruka(records, svi, danas_d, naslov=None, dodatak=None):
         cijena = f"{broj(c_eur, 2)} €" if c_eur is not None else ""
         if r.get("valuta") and r["valuta"] != "EUR":
             cijena += f" ({broj(r['cijena'], 2)} {r['valuta']})"
-        zag = (f'<b><a href="{OCFG["stranica"]}#/{oz}">{oz}</a></b> · {esc(r.get("naziv"))} · {cijena}')
+        zag = (f'<b><a href="{OCFG["stranica"]}#/{oz}">{oz}</a></b> · {esc(r.get("naziv"))}' + (f" · {cijena}" if cijena else ""))
         tez = min(e["red"] for e in evs)
-        blokovi.append((tez, -abs(r.get("promjena_1d") or 0), zag + "\n" + "\n".join(e["tekst"] for e in evs)))
+        tijelo = "\n".join(e["tekst"] for e in evs)
+        prekid = any(e["pravilo"] == "podaci" and e["kljuc"].startswith("prekid:") for e in evs)
+        if sazeci and sazeci.get(oz) and not prekid:
+            tijelo += "\n" + sazeci[oz]
+        blokovi.append((tez, -abs(r.get("promjena_1d") or 0), zag + "\n" + tijelo))
     if not blokovi and not dodatak:
         return None
     blokovi.sort(key=lambda b: (b[0], b[1]))
@@ -549,6 +737,7 @@ def main():
     for oz, evs in osobni.items():
         svi.setdefault(oz, []).extend(evs)
     podjele_dogadjaji(con, svi, oznake, danas_d)
+    podaci_dogadjaji(con, svi, records, danas_d)
     dodaj_razloge(con, svi, records, danas_d, sada)
     # isti događaj istog dana se ne ponavlja (npr. kad se večernje pokretanje ponovi)
     for oz in list(svi):
@@ -579,7 +768,14 @@ def main():
     kal_txt, kal_pravilo, kal_evs = kalendar_podsjetnik(con, danas_lok)
     for e in kal_evs:
         print(f"  📅 {e['datum']} {e.get('oznaka') or '—'}: {e['opis']}")
-    tekst = poruka(records, svi, danas_d, dodatak=kal_txt)
+    po = {r["oznaka"]: r for r in records}
+    sazeci = {}
+    for oz in svi:
+        try:
+            sazeci[oz] = sazetak(con, po[oz], danas)
+        except Exception as e:  # sažetak je dodatak; obavijest mora otići i bez njega
+            print(f"  sažetak {oz}: {e}", file=sys.stderr)
+    tekst = poruka(records, svi, danas_d, dodatak=kal_txt, sazeci=sazeci)
 
     if nacin == "proba":
         if not token:
@@ -603,11 +799,14 @@ def main():
                 f"• volumen barem {g(o['volumen_puta'])}× veći od prosjeka\n"
                 "• važne vijesti: rezultati, dividende, promjene uprave\n"
                 f"• ZSE: samo uz promet od barem {broj(o['zse_min_promet'], 0)} €\n"
-                "• kalendar: podsjetnik večer prije događaja, a petkom pregled cijelog sljedećeg tjedna")
+                "• kalendar: podsjetnik večer prije događaja, a petkom pregled cijelog sljedećeg tjedna\n"
+                f"• upozorenje kad dionica {g(o['podaci_dana'])} dana trgovanja ostane bez svježih podataka\n"
+                "Uz svaku dionicu: cijene zadnjih 5 dana i kratak opis trenda.")
         if stanje_razina:
             uvod += "\n\n<b>Tvoje razine</b>\n" + "\n".join(esc(s) for s in stanje_razina)
         primjer = poruka(records, svi, danas_d, dodatak=kalendar_podsjetnik(con, danas_lok, sve=True)[0],
-                         naslov=f"<b>Ovako bi izgledala poruka za {danas_d.day}. {MJESECI[danas_d.month - 1]} {danas_d.year}.</b>")
+                         naslov=f"<b>Ovako bi izgledala poruka za {danas_d.day}. {MJESECI[danas_d.month - 1]} {danas_d.year}.</b>",
+                         sazeci=sazeci)
         posalji(uvod + "\n\n" + (primjer or "Danas nema značajnih promjena."), token, chat)
         print("Probna poruka poslana.")
         return

@@ -12,6 +12,10 @@ Svaki radni dan automatski prikuplja cijene i pokazatelje praćenih dionica (Zag
 
 Uz velik dnevni pomak ili promet obavijest dodaje **mogući razlog**: najvažniju vijest dana o toj dionici (redom: ulazak u indeks, rezultati, uprava, analitičari, regulativa, poslovi, dividenda) i napomenu kad je dan isteka opcija i prilagodbe indeksa (treći petak u ožujku, lipnju, rujnu i prosincu). Ako TradingView nema prosjek volumena (tek uvrštene dionice), računa se iz naših dnevnih zapisa (barem 10 dana).
 
+Uz svaku dionicu u poruci stoji i **kratak opis kretanja**: cijene zadnjih 5 dana trgovanja (u eurima, s datumima) i trend riječima: niz rasta ili pada, tjedan, mjesec i 3 mjeseca, položaj prema prosjecima 50 i 200 dana, udaljenost od godišnjeg vrha i usporedba s tržištem.
+
+**Upozorenje o podacima:** kad dionica 2 dana trgovanja zaredom nema svježih podataka (TradingView je ne vraća ili ponavlja staru cijenu), stiže jedno upozorenje, a kad se podaci vrate, jedna obavijest. Blagdani se prepoznaju po tome što se toga dana nije promijenio ni indeks burze, pa se ne broje. Prag je `podaci_dana` u `config.json` pod `obavijesti`.
+
 **Podjele dionica** (`scripts/podjele.py`, `config.json` pod `podjele`): kad se dionica podijeli (npr. 1:10), sve spremljene cijene, prognoze i sastav prosjeka ZSE-a prije toga dana preračunaju se na nove dionice, pa nema lažnog pada od 90 %. Ako prvi dan trgovanja nije upisan, agent ga prepozna sam po padu cijene za omjer podjele. Telegram tada jednom javi podjelu, a pravila koja gledaju cijenu i volumen te dionice šute tjedan dana.
 
 **Kvaliteta zarade** (stranica dionice): pretvara li se dobit u novac. *Dobit u novcu* = novac iz poslovanja / neto dobit (ispod 0,8× dio dobiti postoji samo u knjigama), *slobodni novac / dobit* (nisko kad tvrtka gotovo sav novac ulaže), *operativna / neto marža* (neto osjetno viša znači dobit izvan poslovanja, npr. rast vrijednosti udjela) i *naplata potraživanja* (koliko dana kupci plaćaju, uspoređeno s istim tromjesečjem prošle godine). Strane dionice s Yahooa (tromjesečni izvještaji), domaće s TradingViewa; za banke se ne računa. Samo za prikaz, ne ulazi u prognozu.
