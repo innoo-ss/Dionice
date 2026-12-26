@@ -804,6 +804,14 @@ def main():
                 "Uz svaku dionicu: cijene zadnjih 5 dana i kratak opis trenda.")
         if stanje_razina:
             uvod += "\n\n<b>Tvoje razine</b>\n" + "\n".join(esc(s) for s in stanje_razina)
+        if not any(e["salji"] for evs in svi.values() for e in evs):
+            # mirno razdoblje: pokaži izgled opisa kretanja na dvije dionice s najvećim tjednim pomakom
+            mirne = sorted((r for r in records if r.get("cijena") is not None and not r.get("greska")),
+                           key=lambda r: -abs((r.get("perf_eur") or {}).get("perf_1t") or 0))[:2]
+            for r in mirne:
+                svi[r["oznaka"]] = [{"pravilo": "primjer", "kljuc": "-", "red": 9, "salji": True,
+                                     "tekst": "ℹ️ primjer: danas nema događaja, ovako izgleda opis kretanja uz obavijest"}]
+                sazeci[r["oznaka"]] = sazetak(con, r, danas)
         primjer = poruka(records, svi, danas_d, dodatak=kalendar_podsjetnik(con, danas_lok, sve=True)[0],
                          naslov=f"<b>Ovako bi izgledala poruka za {danas_d.day}. {MJESECI[danas_d.month - 1]} {danas_d.year}.</b>",
                          sazeci=sazeci)
