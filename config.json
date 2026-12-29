@@ -382,32 +382,48 @@
     ]
   },
   "podjele": {
-    "_opis": "Najavljene podjele dionica (split). simbol = TradingView oznaka, oznaka = naša oznaka ako dionicu pratimo, omjer = koliko novih dionica dobiva vlasnik jedne stare. Kad je poznat prvi dan trgovanja podijeljenim dionicama, upiši ga u 'datum' (YYYY-MM-DD). Ako ostane null, agent taj dan prepozna sam po padu cijene za omjer podjele. Tog dana se sve spremljene cijene i prognoze preračunaju na nove dionice.",
+    "_opis": "Najavljene podjele dionica (split). simbol = TradingView oznaka, oznaka = naša oznaka ako dionicu pratimo, omjer = koliko novih dionica dobiva vlasnik jedne stare. 'datum' = prvi dan trgovanja podijeljenim dionicama (YYYY-MM-DD) ako je poznat; podjela se ni tada ne primjenjuje dok i cijena ne potvrdi omjer (zaštita od zastarjelih podataka). Ako ostane null, agent dan prepozna sam po padu cijene za omjer podjele. Tog dana se sve spremljene cijene i prognoze preračunaju na nove dionice.",
     "popis": [
       {
         "simbol": "ZSE:KOEI",
         "oznaka": "KOEI",
         "omjer": 10,
         "izglasano": "2026-12-10",
-        "datum": null,
-        "izvor": "Glavna skupština 10. 12. 2026. (newsletter Ivice Brkljače „Makro pogled”)",
-        "napomena": "Prvi dan trgovanja podijeljenim dionicama još nije poznat: odluku treba upisati u sudski registar i provesti u SKDD-u, što vjerojatno traje mjesec do dva."
+        "datum": "2026-12-30",
+        "izvor": "Obavijest o provedbi korporativne akcije (29. 12. 2026.): zadnji dan trgovanja starim dionicama 29. 12., trgovanje novim količinama i novim ISIN oznakama od 30. 12. 2026. (izglasano na glavnoj skupštini 10. 12. 2026.)",
+        "napomena": "Prvi dan trgovanja podijeljenim dionicama je 30. 12. 2026. Nove količine u SKDD-u evidentiraju se 4. 1. 2027., pa do tada stanje u banci i SKDD-u može privremeno odstupati."
       },
       {
         "simbol": "ZSE:KODT",
         "omjer": 40,
         "izglasano": "2026-12-10",
-        "datum": null,
-        "izvor": "Glavna skupština 10. 12. 2026. (newsletter Ivice Brkljače „Makro pogled”)",
-        "napomena": "Končar D&ST; dio prosjeka Zagrebačke burze. Prvi dan trgovanja podijeljenim dionicama još nije poznat: odluku treba upisati u sudski registar i provesti u SKDD-u, što vjerojatno traje mjesec do dva."
+        "datum": "2026-12-30",
+        "izvor": "Obavijest o provedbi korporativne akcije (29. 12. 2026.): zadnji dan trgovanja starim dionicama 29. 12., trgovanje novim količinama i novim ISIN oznakama od 30. 12. 2026. (izglasano na glavnoj skupštini 10. 12. 2026.)",
+        "napomena": "Končar D&ST, redovna dionica; dio prosjeka Zagrebačke burze. Prvi dan trgovanja podijeljenim dionicama je 30. 12. 2026. Nove količine u SKDD-u evidentiraju se 4. 1. 2027., pa do tada stanje u banci i SKDD-u može privremeno odstupati."
       },
       {
         "simbol": "ZSE:KOTR",
         "omjer": 40,
         "izglasano": "2026-12-10",
-        "datum": null,
-        "izvor": "Glavna skupština 10. 12. 2026. (newsletter Ivice Brkljače „Makro pogled”)",
-        "napomena": "Končar – Mjerni transformatori. Prvi dan trgovanja podijeljenim dionicama još nije poznat: odluku treba upisati u sudski registar i provesti u SKDD-u, što vjerojatno traje mjesec do dva."
+        "datum": "2026-12-30",
+        "izvor": "Obavijest o provedbi korporativne akcije (29. 12. 2026.): zadnji dan trgovanja starim dionicama 29. 12., trgovanje novim količinama i novim ISIN oznakama od 30. 12. 2026. (izglasano na glavnoj skupštini 10. 12. 2026.)",
+        "napomena": "Končar – Mjerni transformatori, redovna dionica. Prvi dan trgovanja podijeljenim dionicama je 30. 12. 2026. Nove količine u SKDD-u evidentiraju se 4. 1. 2027., pa do tada stanje u banci i SKDD-u može privremeno odstupati."
+      },
+      {
+        "simbol": "ZSE:KODT2",
+        "omjer": 40,
+        "izglasano": "2026-12-10",
+        "datum": "2026-12-30",
+        "izvor": "Obavijest o provedbi korporativne akcije (29. 12. 2026.): zadnji dan trgovanja starim dionicama 29. 12., trgovanje novim količinama i novim ISIN oznakama od 30. 12. 2026. (izglasano na glavnoj skupštini 10. 12. 2026.)",
+        "napomena": "Končar D&ST, povlaštena dionica. Prvi dan trgovanja podijeljenim dionicama je 30. 12. 2026. Nove količine u SKDD-u evidentiraju se 4. 1. 2027., pa do tada stanje u banci i SKDD-u može privremeno odstupati."
+      },
+      {
+        "simbol": "ZSE:KOTR2",
+        "omjer": 40,
+        "izglasano": "2026-12-10",
+        "datum": "2026-12-30",
+        "izvor": "Obavijest o provedbi korporativne akcije (29. 12. 2026.): zadnji dan trgovanja starim dionicama 29. 12., trgovanje novim količinama i novim ISIN oznakama od 30. 12. 2026. (izglasano na glavnoj skupštini 10. 12. 2026.)",
+        "napomena": "Končar – Mjerni transformatori, povlaštena dionica. Prvi dan trgovanja podijeljenim dionicama je 30. 12. 2026. Nove količine u SKDD-u evidentiraju se 4. 1. 2027., pa do tada stanje u banci i SKDD-u može privremeno odstupati."
       }
     ]
   }

@@ -557,6 +557,16 @@ def sazetak(con, r, danas):
         tocke = " · ".join(f"{int(d[8:])}.{int(d[5:7])}. {_cj(v)}" for d, v in put)
         redovi.append(f"📊 Zadnjih {len(put)} dana: {tocke} € ({pct((put[-1][1] / put[0][1] - 1) * 100)})")
 
+    # Nakon podjele dionica TradingView zna nekoliko dana davati prosjeke, godišnji vrh i prinose iz cijena prije
+    # podjele. Tada bi opis trenda bio besmislen ("89 % ispod prosjeka 200 dana"), pa izostaje.
+    pod = con.execute("SELECT omjer FROM podjele WHERE oznaka=? AND datum<=? AND datum>=? ORDER BY datum DESC LIMIT 1",
+                      (r["oznaka"], danas, (date.fromisoformat(danas) - timedelta(days=30)).isoformat())).fetchone()
+    c = r.get("cijena")
+    ref = r.get("sma200") or r.get("sma50") or r.get("max_52t")
+    if pod and c and ref and c / ref < 2 / pod[0]:
+        redovi.append("ℹ️ TradingView još nije preračunao starije cijene nakon podjele dionica, pa opis trenda izostaje.")
+        return "\n".join(f"<i>{x}</i>" for x in redovi)
+
     dijelovi = []
     niz, smjer = 0, 0
     for _, p in dani:
@@ -593,7 +603,7 @@ def sazetak(con, r, danas):
             t = f"Slabi: cijena je pala ispod oba prosjeka ({od200}), iako je prosjek 50 dana još iznad prosjeka 200 dana"
         recenice.append(t)
     hi, lo = r.get("max_52t"), r.get("min_52t")
-    if c and hi:
+    if c and hi and c < hi * 1.5 and (not lo or lo < c * 1.5):  # inače raspon i cijena nisu na istoj osnovi
         od_vrha = (c / hi - 1) * 100
         if od_vrha > -3:
             recenice.append("Blizu je godišnjeg vrha")

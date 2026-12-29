@@ -13,6 +13,7 @@ i sastavu prosjeka ZSE-a), a volumeni se množe omjerom. Postotci (prinosi, prog
 Svaka podjela se primjenjuje samo jednom (tablica podjele).
 """
 import json
+import sys
 from datetime import datetime, timezone
 
 # podaci po dionici koji se dijele omjerom (cijene i iznosi po dionici)
@@ -112,18 +113,19 @@ def primijeni(con, config, datum):
         if primijenjena(con, n):
             continue
         omjer = float(n["omjer"])
+        # Upisani datum samo kaže od kada podjela vrijedi. Primjenjuje se tek kad i cijena potvrdi omjer:
+        # izvor zna kasniti ili ponavljati staru cijenu, a krivo primijenjena podjela pokvarila bi povijest.
+        if n.get("datum") and datum < n["datum"]:
+            continue
         danas, prije = _cijena(con, n, datum, prije=False), _cijena(con, n, datum, prije=True)
-        if n.get("datum"):
-            if datum < n["datum"]:
-                continue
-            dan = n["datum"]
-            prije = _cijena(con, n, dan, prije=True)
-        else:
-            if not danas or not prije or not prije[1]:
-                continue
-            if abs(danas[1] / prije[1] * omjer - 1) > TOLERANCIJA:
-                continue
-            dan = datum
+        if not danas or not prije or not prije[1]:
+            continue
+        if abs(danas[1] / prije[1] * omjer - 1) > TOLERANCIJA:
+            if n.get("datum"):
+                print(f"Podjela {n['simbol']} vrijedi od {n['datum']}, ali cijena ({danas[1]:g} prema {prije[1]:g}) "
+                      "još ne pokazuje omjer; čekam", file=sys.stderr)
+            continue
+        dan = datum
         prilagodi(con, n["simbol"], n.get("oznaka"), omjer, dan)
         con.execute("INSERT OR REPLACE INTO podjele VALUES (?,?,?,?,?,?,?)",
                     (n["simbol"], dan, omjer, n.get("oznaka"), prije[1] if prije else None,
