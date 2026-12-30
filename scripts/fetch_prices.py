@@ -11,6 +11,7 @@ import statistics
 import sys
 from bisect import bisect_left, bisect_right
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import requests
@@ -449,6 +450,15 @@ def trading_date(now):
     while d.weekday() >= 5:
         d -= timedelta(days=1)
     return d
+
+
+def europa_trguje(now):
+    """Jutarnje pokretanje (podaci idu pod datum prethodnog trgovinskog dana), a Zagrebačka burza i Xetra danas
+    već trguju (od 8:30 po našem vremenu, s predotvaranjem). Tada bi se njihove današnje cijene upisale kao
+    jučerašnje zatvaranje, a pravo zatvaranje bi se izgubilo."""
+    lok = now.astimezone(ZoneInfo("Europe/Zagreb"))
+    return (trading_date(now).date() < now.date() and now.weekday() < 5
+            and lok.hour * 60 + lok.minute >= 8 * 60 + 30)
 
 
 def rsi14(close):
@@ -1044,6 +1054,10 @@ def init_db(con):
 def main():
     stocks = CONFIG["dionice"]
     now = datetime.now(timezone.utc)
+    if europa_trguje(now):
+        print("Europske burze danas već trguju, a podaci bi se upisali pod jučerašnji datum. Cijene se ne mijenjaju; "
+              "pokreni nakon 12:00 UTC ili pričekaj večernje ažuriranje.", file=sys.stderr)
+        return
     try:
         tv = fetch_tradingview(stocks)
     except Exception as e:

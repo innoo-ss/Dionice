@@ -5,8 +5,10 @@ on:
     # 21:37 UTC (22:37 po hrvatskom zimskom vremenu), pon-pet, nakon zatvaranja ZSE, XETRA i SAD burzi (SAD zatvara u 21:00 UTC zimi, 20:00 UTC ljeti)
     # Ovo pokretanje šalje i Telegram obavijesti.
     - cron: "37 21 * * 1-5"
-    # 06:17 UTC, uto-sub: konačne cijene SAD burzi od prethodnog dana i jutarnje vijesti
-    - cron: "17 6 * * 2-6"
+    # 04:23 UTC, uto-sub: konačne cijene SAD burzi od prethodnog dana i jutarnje vijesti. Mora završiti prije
+    # otvaranja europskih burzi (8:30 po našem vremenu, i ljeti i uz kašnjenje GitHuba), inače bi se njihove
+    # današnje cijene upisale kao jučerašnje; fetch_prices.py takvo pokretanje ionako preskače.
+    - cron: "23 4 * * 2-6"
   workflow_dispatch: {}
 
 permissions:
