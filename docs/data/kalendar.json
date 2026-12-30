@@ -1,17 +1,7 @@
 {
- "azurirano": "2026-12-30T07:16+00:00",
+ "azurirano": "2026-12-30T12:05+00:00",
  "danas": "2026-12-30",
  "dogadjaji": [
-  {
-   "datum": "2026-12-30",
-   "oznaka": "KOEI",
-   "naziv": "Končar - Elektroindustrija",
-   "vrsta": "dionice",
-   "opis": "Podjela dionica 1:10: prvi dan trgovanja podijeljenim dionicama. Cijena jedne dionice bit će oko 10 puta niža, a vrijednost udjela ostaje ista",
-   "izvor": "glavna skupština",
-   "okvirno": false,
-   "id": "757b9be4c2f4"
-  },
   {
    "datum": "2027-01-05",
    "oznaka": "ANT",
