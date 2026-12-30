@@ -110,7 +110,12 @@ def primijeni(con, config, datum):
     init_db(con)
     provedene = []
     for n in najave(config):
-        if primijenjena(con, n):
+        row = primijenjena(con, n)
+        if row:
+            if row[0] == datum:  # kasnije pokretanje istog dana: zapamti zadnju cijenu (zatvaranje), ne onu iz sredine dana
+                danas = _cijena(con, n, datum, prije=False)
+                if danas and danas[1]:
+                    con.execute("UPDATE podjele SET cijena_poslije=? WHERE simbol=? AND datum=?", (danas[1], n["simbol"], datum))
             continue
         omjer = float(n["omjer"])
         # Upisani datum samo kaže od kada podjela vrijedi. Primjenjuje se tek kad i cijena potvrdi omjer:
