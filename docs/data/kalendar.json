@@ -1,6 +1,6 @@
 {
- "azurirano": "2026-12-29T22:14+00:00",
- "danas": "2026-12-29",
+ "azurirano": "2026-12-30T07:16+00:00",
+ "danas": "2026-12-30",
  "dogadjaji": [
   {
    "datum": "2026-12-30",
@@ -211,6 +211,16 @@
    "izvor": "Federal Reserve, okvirni raspored za 2027. (12. 11. 2026.)",
    "okvirno": false,
    "id": "f1d283e315b4"
+  },
+  {
+   "datum": "2027-04-29",
+   "oznaka": null,
+   "naziv": null,
+   "vrsta": "kamate",
+   "opis": "ECB: odluka o kamatama (14:15)",
+   "izvor": "ECB, kalendar sjednica Upravnog vijeća",
+   "okvirno": false,
+   "id": "3856e6c908c6"
   }
  ]
 }
