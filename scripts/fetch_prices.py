@@ -744,7 +744,7 @@ def fair_value(r):
         r["fer_vrijednost"] = r["fer_vrijednost_eur"] = r["do_fer_vrijednosti"] = None
 
 
-def fetch_indices():
+def fetch_indices(aktivne_podjele=None, datum=None):
     """Prinosi usporednih indeksa; za Zagrebačku burzu tržišni prosjek svih dionica (približno CROBEX).
     Vraća i popis dionica Zagrebačke burze (za usporedbu momentuma)."""
     out, zse_dionice = {}, []
@@ -765,12 +765,18 @@ def fetch_indices():
         r.raise_for_status()
         data = r.json().get("data", [])
         rows = [x["d"][:len(polja) + 3] for x in data]
-        for x in data:
+        for x, row in zip(data, rows):
             d = {c: clean(v) for c, v in zip(stupci, x["d"])}
             rec = {n: d.get(k) for k, n in PERF_POLJA}
             rec.update({"oznaka_tv": x["s"], "cijena": d.get("close"), "sma50": d.get("SMA50"),
-                        "sma200": d.get("SMA200"),
-                        "promet_eur": (d.get("average_volume_30d_calc") or 0) * (d.get("close") or 0)})
+                        "sma200": d.get("SMA200")})
+            if (aktivne_podjele or {}).get(x["s"]):
+                ispr = podjele.ispravi(rec, aktivne_podjele[x["s"]], datum)
+                if ispr:
+                    print(f"Podjela {x['s']} (prosjek ZSE): preračunato {', '.join(ispr)}", file=sys.stderr)
+                    for i, (_, n) in enumerate(PERF_POLJA):  # prinosi ulaze u prosjek tržišta
+                        row[2 + i] = rec.get(n)
+            rec["promet_eur"] = (d.get("average_volume_30d_calc") or 0) * (d.get("close") or 0)
             rec["trend"] = trend_score(rec)
             momentum_inputs(rec)
             zse_dionice.append(rec)
@@ -1081,6 +1087,18 @@ def main():
             if sym in tv:
                 tv[sym].update(extra)
 
+    # podjele dionica: TradingView zna danima davati podatke na osnovi prije podjele
+    datum = trading_date(now).strftime("%Y-%m-%d")
+    aktivne_podjele = {}
+    if DB_PATH.exists():
+        with sqlite3.connect(DB_PATH) as con0:
+            aktivne_podjele = podjele.aktivne(con0, CONFIG, datum)
+    for sym, info in aktivne_podjele.items():
+        polja = podjele.ispravi(tv.get(sym), info, datum)
+        if polja:
+            print(f"Podjela {sym}: TradingView još daje podatke prije podjele; preračunato: {', '.join(polja)}",
+                  file=sys.stderr)
+
     records = []
     for s in stocks:
         rec = tv.get(s["tv"])
@@ -1128,7 +1146,7 @@ def main():
         eur_returns(r, now)
 
     universe = fetch_universe(tec)
-    indeksi, zse_dionice = fetch_indices()
+    indeksi, zse_dionice = fetch_indices(aktivne_podjele, datum)
     ref = build_ref(universe, records, zse_dionice)
     records = rank(records, ref)
     industry_context(records, ref)
@@ -1149,7 +1167,6 @@ def main():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(DB_PATH)
     init_db(con)
-    datum = trading_date(now).strftime("%Y-%m-%d")
     for r in records:
         if r.get("cijena") is None:
             continue

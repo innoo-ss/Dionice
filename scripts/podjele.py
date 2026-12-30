@@ -13,8 +13,9 @@ i sastavu prosjeka ZSE-a), a volumeni se množe omjerom. Postotci (prinosi, prog
 Svaka podjela se primjenjuje samo jednom (tablica podjele).
 """
 import json
+import math
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 # podaci po dionici koji se dijele omjerom (cijene i iznosi po dionici)
 POLJA_PO_DIONICI = (
@@ -25,6 +26,15 @@ POLJA_PO_DIONICI = (
 )
 POLJA_VOLUMEN = ("volumen", "prosj_volumen_30d")  # broj dionica: množi se omjerom
 TOLERANCIJA = 0.25  # cijena/prethodna × omjer mora biti unutar 1 ± 0,25
+
+# TradingView zna nekoliko dana nakon podjele davati podatke izračunate iz cijena i iznosa prije podjele.
+PRATI_DANA = 90
+POLJA_POVIJEST = ("sma50", "sma200", "max_52t")  # iz povijesti cijena
+POLJA_PROMJENE = {"perf_1t": 7, "perf_1m": 30, "perf_3m": 91, "perf_6m": 182, "perf_1g": 365, "perf_3g": 1095,
+                  "perf_5g": 1826, "perf_ytd": None}  # prinos u %, iz cijene prije toliko dana
+POLJA_IZNOSI = ("eps", "eps_razrijedjeni", "eps_prognoza", "ciljna_cijena", "div_zadnja_iznos", "div_po_dionici_god",
+                "div_po_dionici_kv", "div_sljedeca_iznos")  # iznosi po dionici iz izvještaja i procjena analitičara
+POLJA_OMJERI_CIJENE = ("pe", "pb", "ps", "p_fcf")  # nova cijena / stari iznos po dionici: omjer puta premali
 
 
 def init_db(con):
@@ -140,6 +150,108 @@ def primijeni(con, config, datum):
         print(f"Podjela dionica {n['simbol']} 1:{omjer:g} od {dan}: spremljeni podaci prilagođeni")
     con.commit()
     return provedene
+
+
+def aktivne(con, config, datum):
+    """Podjele za koje TradingView možda još daje podatke na staroj osnovi: provedene u zadnjih PRATI_DANA dana
+    i najavljene koje su možda stupile na snagu danas. {simbol TradingViewa: podaci za ispravi()}"""
+    init_db(con)
+    out = {}
+    od = (date.fromisoformat(datum) - timedelta(days=PRATI_DANA)).isoformat()
+    for n in najave(config):
+        omjer = float(n["omjer"])
+        row = primijenjena(con, n)
+        if row:
+            if not od <= row[0] <= datum:
+                continue
+            dan, b = row[0], 1.0  # spremljeni zapisi prije podjele već su preračunati
+        else:
+            if n.get("datum") and datum < n["datum"]:
+                continue
+            dan, b = datum, omjer  # podjela bi stupila na snagu danas; zapisi su još na staroj osnovi
+        prije = _cijena(con, n, dan, prije=True)
+        ref = None
+        if n.get("oznaka"):
+            r = con.execute("SELECT podaci FROM cijene WHERE oznaka=? AND datum<? ORDER BY datum DESC LIMIT 1",
+                            (n["oznaka"], dan)).fetchone()
+            ref = json.loads(r[0]) if r else None
+        out[n["simbol"]] = {"omjer": omjer, "dan": dan, "provedena": bool(row), "b": b, "ref": ref,
+                            "cijena_prije": prije[1] / b if prije and prije[1] else None}
+    return out
+
+
+def ispravi(rec, info, datum):
+    """Podatke TradingViewa koji su još na osnovi prije podjele preračunaj na nove dionice (mijenja rec).
+    Povijest cijena (prosjeci, godišnji raspon, prinosi) prepoznaje se po tome što je prosjek oko omjer puta
+    veći od cijene; iznosi po dionici (EPS, dividenda, ciljna cijena) i omjeri (P/E, P/B, P/FCF) po usporedbi
+    sa zadnjim zapisom prije podjele. Vraća popis ispravljenih polja."""
+    c = rec.get("cijena") if rec else None
+    if not info or not c:
+        return []
+    m, ref, b = info["omjer"], info.get("ref") or {}, info["b"]
+    granica = math.sqrt(m)  # između "isto" (1) i "omjer puta" (m)
+    p = info.get("cijena_prije")  # zadnja cijena prije podjele, preračunata na nove dionice
+    if not info["provedena"]:  # podjela još nije zabilježena: cijena mora potvrditi omjer
+        if not p or abs(c / p - 1) > TOLERANCIJA:
+            return []
+    elif p and c > p * granica:  # izvor opet daje staru cijenu: ne ispravljaj napola
+        return []
+
+    def num(d, k):
+        v = d.get(k)
+        return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+    out = []
+    # 1. povijest cijena
+    stara = False
+    for k in POLJA_POVIJEST:
+        v = num(rec, k)
+        if v and v > c * granica:
+            rec[k], stara = v / m, True
+            out.append(k)
+    if stara:
+        v, r_min = num(rec, "min_52t"), num(ref, "min_52t")
+        kand = [x for x in ((v / m if v and v > c * granica else v), (r_min / b if r_min else None)) if x]
+        if kand:
+            rec["min_52t"] = min(kand)
+            out.append("min_52t")
+        if datum == info["dan"] and info.get("cijena_prije") and num(rec, "promjena_1d") is not None:
+            rec["promjena_1d"] = (c / info["cijena_prije"] - 1) * 100
+            out.append("promjena_1d")
+        d0, dan = date.fromisoformat(datum), info["dan"]
+        for k, dana in POLJA_PROMJENE.items():
+            v = num(rec, k)
+            pocetak = f"{d0.year - 1}-12-31" if dana is None else (d0 - timedelta(days=dana)).isoformat()
+            if v is not None and v > -100 and pocetak < dan:
+                rec[k] = ((1 + v / 100) * m - 1) * 100
+                out.append(k)
+        for k in ("rsi", "tehnicka_preporuka"):  # ne mogu se preračunati
+            if rec.get(k) is not None:
+                rec[k] = None
+                out.append(k)
+    # 2. iznosi po dionici i omjeri s cijenom (samo za praćene dionice, uz zapis prije podjele)
+    for k in POLJA_IZNOSI:
+        v, r = num(rec, k), num(ref, k)
+        if v and r and v / (r / b) > granica:
+            rec[k] = v / m
+            out.append(k)
+            if k == "ciljna_cijena":
+                rec["potencijal"] = (rec[k] / c - 1) * 100
+                out.append("potencijal")
+    for k in POLJA_OMJERI_CIJENE:
+        v, r = num(rec, k), num(ref, k)
+        if v and r and v / r > 0 and v / r < 1 / granica:
+            rec[k] = v * m
+            out.append(k)
+    v, r = num(rec, "div_prinos"), num(ref, "div_prinos")
+    if v and r and v / r > granica:
+        rec["div_prinos"] = v / m
+        out.append("div_prinos")
+    v, r = num(rec, "prosj_volumen_30d"), num(ref, "prosj_volumen_30d")
+    if v and r and v / (r * b) < 1 / granica:
+        rec["prosj_volumen_30d"] = v * m
+        out.append("prosj_volumen_30d")
+    return out
 
 
 def stanje(con, config, datum):
